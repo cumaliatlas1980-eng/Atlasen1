@@ -30,7 +30,8 @@ const directions = [
 
 export default async function HomePage() {
   const catalog = await getProducts({ page: 1, pageSize: 4, sort: 'newest' });
-  const featured = catalog.status === 'ok' ? catalog.products.slice(0, 4) : [];
+  const catalogAvailable = catalog.status === 'ok';
+  const featured = catalogAvailable ? catalog.products.slice(0, 4) : [];
 
   return (
     <main className="site-shell">
@@ -85,7 +86,7 @@ export default async function HomePage() {
       <section className="featured-section" aria-labelledby="featured-title">
         <div className="section-label"><span>THE FIRST EDITION</span><span>03 / SELECTED PIECES</span></div>
         <div className="featured-heading"><h2 id="featured-title">Seçili<br /><i>parçalar.</i></h2><Link className="underlined-link" href="/products">Tüm koleksiyonu gör <span aria-hidden="true">↗</span></Link></div>
-        {featured.length > 0 ? <div className="featured-grid">
+        {!catalogAvailable ? <div className="featured-empty"><span className="eyebrow">COLLECTION STATUS / 001</span><h3>Koleksiyon şu anda yüklenemiyor.</h3><p>Ürün bilgileri geçici olarak alınamıyor. Lütfen kısa süre sonra yeniden deneyin.</p><Link className="underlined-link" href="/">Yeniden dene <span aria-hidden="true">↗</span></Link></div> : featured.length > 0 ? <div className="featured-grid">
           {featured.map((product, index) => {
             const variant = product.variants.find((item) => item.price !== null);
             const price = variant?.price;
