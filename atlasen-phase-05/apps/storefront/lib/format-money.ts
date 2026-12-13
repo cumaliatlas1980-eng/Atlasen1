@@ -6,11 +6,11 @@ const EXPONENTS: Readonly<Record<string, number>> = {
 
 /** Formats arbitrary-size integer minor units without converting the amount to Number. */
 export function formatMoneyMinor(amountMinor: string | bigint, currency: string, locale = 'tr-TR'): string {
-  if (!Object.hasOwn(EXPONENTS, currency)) throw new Error(`Unsupported currency: ${currency}`);
+  const exponent = EXPONENTS[currency];
+  if (exponent === undefined) throw new Error(`Unsupported currency: ${currency}`);
   if (!/^-?\d+$/.test(String(amountMinor))) throw new Error('Money amount must be an integer minor-unit string');
   const minor = BigInt(amountMinor);
   if (minor < 0n) throw new Error('Money amount cannot be negative');
-  const exponent = EXPONENTS[currency];
   const scale = 10n ** BigInt(exponent);
   const major = minor / scale;
   const fraction = exponent === 0 ? '' : (minor % scale).toString().padStart(exponent, '0');
