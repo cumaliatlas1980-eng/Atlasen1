@@ -10,9 +10,16 @@
     "emitDecoratorMetadata": true,
     "esModuleInterop": true,
     "strictPropertyInitialization": false,
-    "ignoreDeprecations": "6.0"
+    "ignoreDeprecations": "6.0",
+    "noPropertyAccessFromIndexSignature": false
   },
   "include": [
     "src/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "src/**/*.spec.ts",
+    "src/**/*.test.ts"
   ]
 }
