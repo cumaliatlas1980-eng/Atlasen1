@@ -106,8 +106,18 @@ export class CustomerService {
       if (count >= MAX_CUSTOMER_ADDRESSES) throw new ConflictException('Address limit reached');
       const shouldBeDefault = input.isDefault === true || count === 0;
       if (shouldBeDefault) await tx.customerAddress.updateMany({ where: { customerId }, data: { isDefault: false } });
+      const normalized = normalizeAddressInput(input);
       const address = await tx.customerAddress.create({
-        data: { customerId, ...normalizeAddressInput(input), isDefault: shouldBeDefault },
+        data: {
+          customerId,
+          ...normalized,
+          firstName: normalized.firstName ?? normalizeAddressText(input.firstName),
+          lastName: normalized.lastName ?? normalizeAddressText(input.lastName),
+          countryCode: normalized.countryCode ?? normalizeCountryCode(input.countryCode),
+          city: normalized.city ?? normalizeAddressText(input.city),
+          addressLine1: normalized.addressLine1 ?? normalizeAddressText(input.addressLine1),
+          isDefault: shouldBeDefault,
+        },
         select: addressSelect,
       });
       await tx.auditEvent.create({
