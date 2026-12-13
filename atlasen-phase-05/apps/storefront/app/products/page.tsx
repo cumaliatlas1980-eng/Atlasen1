@@ -77,7 +77,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
 
   return (
     <main className="catalog-shell">
-      <header className="catalog-header"><Link className="catalog-wordmark" href="/">ATLASEN</Link><Link className="catalog-back" href="/">← Ana sayfa</Link></header>
+      <header className="catalog-header"><Link className="catalog-wordmark" href="/">ATLASEN</Link><nav className="service-header-nav" aria-label="Mağaza navigasyonu"><Link className="catalog-back" href="/about">Marka</Link><Link className="catalog-back" href="/cart">Sepet</Link><Link className="catalog-back" href="/account">Hesap</Link><Link className="catalog-back" href="/">Ana sayfa</Link></nav></header>
       <section className="catalog-intro"><p className="eyebrow">THE COLLECTION / 001</p><h1>Koleksiyonu<br /><i>keşfet.</i></h1><p>Yalnızca yayına alınmış, fiyatı ve ürün bilgileri doğrulanmış parçalar burada listelenir.</p></section>
       {result.status === 'unavailable' ? (
         <section className="catalog-state" role="status"><span className="state-index">SERVICE STATUS / 01</span><h2>Katalog servisine ulaşılamıyor.</h2><p>{result.message} Bu ekran örnek ürün veya sahte stok göstermemek üzere tasarlanmıştır.</p></section>
@@ -85,10 +85,9 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
         <>
           <form className="catalog-toolbar" method="get" action="/products">
             <label>Parça ara<input type="search" name="q" maxLength={100} defaultValue={filters.q} placeholder="Ürün adı" /></label>
-            <label>Kategori kodu<input type="text" name="category" maxLength={180} defaultValue={filters.category} placeholder="Örn. outerwear" /></label>
             <label>Beden<input type="text" name="size" maxLength={32} defaultValue={filters.size} placeholder="Örn. M / 42" /></label>
-            <label>Renk<input type="text" name="color" maxLength={32} defaultValue={filters.color} placeholder="Örn. Black" /></label>
-            <label>Materyal<input type="text" name="material" maxLength={80} defaultValue={filters.material} placeholder="Örn. Cotton" /></label>
+            <label>Renk<input type="text" name="color" maxLength={32} defaultValue={filters.color} placeholder="Örn. Krem" /></label>
+            <label>Materyal<input type="text" name="material" maxLength={80} defaultValue={filters.material} placeholder="Örn. Pamuk" /></label>
             <label>Minimum fiyat (₺)<input type="text" inputMode="decimal" name="minPrice" maxLength={12} defaultValue={filters.minPrice} placeholder="0.00" /></label>
             <label>Maksimum fiyat (₺)<input type="text" inputMode="decimal" name="maxPrice" maxLength={12} defaultValue={filters.maxPrice} placeholder="9999.00" /></label>
             <label>Sırala<select name="sort" defaultValue={sort}><option value="newest">En yeni</option><option value="name-asc">İsim: A–Z</option><option value="name-desc">İsim: Z–A</option></select></label>
