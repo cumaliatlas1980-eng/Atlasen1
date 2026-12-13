@@ -45,7 +45,7 @@ export type CatalogResult =
   | { status: 'unavailable'; message: string };
 
 function getApiBase(): string | null {
-  const raw = process.env.API_URL ?? (process.env.NODE_ENV === 'production' ? '' : 'http://localhost:4000');
+  const raw = process.env.API_INTERNAL_URL ?? process.env.API_URL ?? (process.env.NODE_ENV === 'production' ? '' : 'http://localhost:4000');
   if (!raw.trim()) return null;
   try {
     const url = new URL(raw);
