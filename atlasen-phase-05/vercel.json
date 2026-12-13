@@ -11,15 +11,18 @@
           "format": "url",
           "env": "API_INTERNAL_URL"
         }
-      ]
+      ],
+      "installCommand": "cd ../.. && corepack pnpm install --no-frozen-lockfile"
     },
     "admin": {
       "root": "apps/admin",
-      "framework": "nextjs"
+      "framework": "nextjs",
+      "installCommand": "cd ../.. && corepack pnpm install --no-frozen-lockfile"
     },
     "api": {
       "root": "apps/api",
-      "framework": "nestjs"
+      "framework": "nestjs",
+      "installCommand": "cd ../.. && corepack pnpm install --no-frozen-lockfile"
     }
   },
   "rewrites": [
