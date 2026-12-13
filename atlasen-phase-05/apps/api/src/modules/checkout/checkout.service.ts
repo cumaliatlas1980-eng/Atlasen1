@@ -11,7 +11,7 @@ import {
   type TaxableAmount,
 } from '@atlasen/domain';
 import { PaymentService } from '../payments/payment.service';
-import type { CheckoutQuoteQueryDto } from './checkout-quote-query.dto';
+import { CheckoutQuoteQueryDto } from './checkout-quote-query.dto';
 
 type AvailableStockRow = { available: number };
 type QuoteLine = {
