@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { getProducts } from '../../lib/catalog';
 import { formatMoneyMinor } from '../../lib/format-money';
 
-export const metadata: Metadata = { title: 'Shop', description: 'ATLASEN koleksiyonları ve ürünleri.', alternates: { canonical: '/products' } };
+export const metadata: Metadata = { title: 'Koleksiyon', description: 'ATLASEN çağdaş klasik ve lüks sokak giyimi koleksiyonu.', alternates: { canonical: '/products' } };
 export const dynamic = 'force-dynamic';
 
 type ProductsSearchParams = {
@@ -78,14 +78,14 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
   return (
     <main className="catalog-shell">
       <header className="catalog-header"><Link className="catalog-wordmark" href="/">ATLASEN</Link><Link className="catalog-back" href="/">← Ana sayfa</Link></header>
-      <section className="catalog-intro"><p className="eyebrow">THE COLLECTION / 001</p><h1>Shop<br /><i>the collection.</i></h1><p>Ürün kataloğu yalnızca yayınlanmış ve sunulmaya uygun ürünleri gösterir.</p></section>
+      <section className="catalog-intro"><p className="eyebrow">THE COLLECTION / 001</p><h1>Koleksiyonu<br /><i>keşfet.</i></h1><p>Yalnızca yayına alınmış, fiyatı ve ürün bilgileri doğrulanmış parçalar burada listelenir.</p></section>
       {result.status === 'unavailable' ? (
         <section className="catalog-state" role="status"><span className="state-index">SERVICE STATUS / 01</span><h2>Katalog servisine ulaşılamıyor.</h2><p>{result.message} Bu ekran örnek ürün veya sahte stok göstermemek üzere tasarlanmıştır.</p></section>
       ) : (
         <>
           <form className="catalog-toolbar" method="get" action="/products">
-            <label>Ürün ara<input type="search" name="q" maxLength={100} defaultValue={filters.q} placeholder="Ürün adı veya SKU" /></label>
-            <label>Kategori slug<input type="text" name="category" maxLength={180} defaultValue={filters.category} placeholder="Örn. outerwear" /></label>
+            <label>Parça ara<input type="search" name="q" maxLength={100} defaultValue={filters.q} placeholder="Ürün adı" /></label>
+            <label>Kategori kodu<input type="text" name="category" maxLength={180} defaultValue={filters.category} placeholder="Örn. outerwear" /></label>
             <label>Beden<input type="text" name="size" maxLength={32} defaultValue={filters.size} placeholder="Örn. M / 42" /></label>
             <label>Renk<input type="text" name="color" maxLength={32} defaultValue={filters.color} placeholder="Örn. Black" /></label>
             <label>Materyal<input type="text" name="material" maxLength={80} defaultValue={filters.material} placeholder="Örn. Cotton" /></label>
