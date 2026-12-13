@@ -1,0 +1,28 @@
+:root {
+  color-scheme: light;
+  --atlasen-paper: #f2efe8;
+  --atlasen-paper-deep: #e8e3d9;
+  --atlasen-ink: #20211f;
+  --atlasen-ink-soft: #484a45;
+  --atlasen-muted: #777970;
+  --atlasen-line: rgba(32, 33, 31, 0.18);
+  --atlasen-accent: #9d593f;
+  --atlasen-accent-soft: #d8b8a4;
+  --atlasen-white: #fbfaf7;
+  --atlasen-success: #326b50;
+  --atlasen-warning: #8d5e23;
+  --atlasen-danger: #983d38;
+  --atlasen-content-max: 1680px;
+  --atlasen-gutter: clamp(20px, 5.2vw, 88px);
+  --atlasen-radius-sm: 2px;
+  --atlasen-radius-md: 6px;
+  --atlasen-shadow-soft: 0 18px 60px rgba(34, 34, 29, 0.08);
+  --atlasen-font-sans: Arial, Helvetica, sans-serif;
+  --atlasen-font-serif: Georgia, 'Times New Roman', serif;
+  --atlasen-motion-fast: 140ms;
+  --atlasen-motion-standard: 240ms;
+  --atlasen-motion-slow: 520ms;
+  --atlasen-z-header: 20;
+  --atlasen-z-overlay: 40;
+  --atlasen-z-modal: 60;
+}

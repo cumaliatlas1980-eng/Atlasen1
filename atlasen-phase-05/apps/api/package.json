@@ -1,0 +1,43 @@
+{
+  "name": "@atlasen/api",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "nest start --watch",
+    "build": "nest build",
+    "start": "node dist/main.js",
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run && pnpm test:cookies",
+    "test:cookies": "tsc --target ES2023 --module commonjs --strict --skipLibCheck --rootDir src/modules --outDir .test-dist src/modules/auth/auth.cookies.ts src/modules/cart/cart-cookie.ts src/modules/cart/cart-policy.ts src/modules/customers/address-policy.ts src/modules/customers/membership-policy.ts src/modules/catalog/catalog-query.policy.ts src/modules/catalog/product-fit.policy.ts src/modules/wishlist/wishlist.policy.ts src/modules/wishlist/wishlist-options.policy.ts src/modules/returns/return.policy.ts src/modules/consent/consent.policy.ts src/modules/consent/consent-cookie.ts src/modules/support/support.policy.ts src/modules/reviews/review.policy.ts src/modules/payments/payment-policy.ts src/modules/admin-auth/admin-access.policy.ts src/modules/customers/shipment-tracking.policy.ts src/modules/returns/return-selection.policy.ts src/modules/auth/private-response.ts src/modules/auth/proxy-policy.ts && node --test tests/*.test.cjs"
+  },
+  "dependencies": {
+    "@nestjs/common": "^12.0.0",
+    "@nestjs/core": "^12.0.0",
+    "@nestjs/platform-express": "^12.0.0",
+    "@nestjs/config": "^12.1.1",
+    "@nestjs/swagger": "^12.1.3",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "zod": "^4.1.12",
+    "@atlasen/database": "workspace:*",
+    "@nestjs/throttler": "^6.8.0",
+    "argon2": "^0.45.2",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "helmet": "^8.1.0",
+    "@atlasen/domain": "workspace:*"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^12.0.0",
+    "@nestjs/schematics": "^12.0.0",
+    "@nestjs/testing": "^12.0.0",
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.0.0",
+    "typescript": "^6.0.0",
+    "vitest": "^5.1.0"
+  },
+  "engines": {
+    "node": ">=24.15.0"
+  }
+}

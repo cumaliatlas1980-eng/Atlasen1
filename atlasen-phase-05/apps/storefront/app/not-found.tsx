@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function NotFound() { return <main className="catalog-shell service-error"><p className="eyebrow">404 / NOT FOUND</p><h1>Aradığın sayfa<br /><i>burada değil.</i></h1><p>Adres değişmiş veya sayfa kaldırılmış olabilir. Koleksiyona ya da ana sayfaya dönebilirsin.</p><div><Link href="/products">Koleksiyona git</Link><Link href="/">Ana sayfa</Link></div></main>; }

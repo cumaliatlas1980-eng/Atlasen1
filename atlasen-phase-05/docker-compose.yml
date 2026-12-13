@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: atlasen
+      POSTGRES_USER: atlasen
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-only-change-me}
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["atlasen_pgdata:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U atlasen -d atlasen"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:8-alpine
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD:-local-only-change-me}"]
+    ports: ["127.0.0.1:6379:6379"]
+    volumes: ["atlasen_redisdata:/data"]
+volumes:
+  atlasen_pgdata:
+  atlasen_redisdata:

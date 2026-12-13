@@ -1,0 +1,9 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--atlasen-paper); }
+body { margin: 0; background: var(--atlasen-paper); color: var(--atlasen-ink); font-family: var(--atlasen-font-sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img, video, svg { max-width: 100%; }
+button, input, select, textarea { font: inherit; }
+a { color: inherit; }
+::selection { background: var(--atlasen-ink); color: var(--atlasen-paper); }
+:focus-visible { outline: 2px solid var(--atlasen-accent); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }

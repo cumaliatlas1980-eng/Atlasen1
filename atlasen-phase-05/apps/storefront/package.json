@@ -1,0 +1,32 @@
+{
+  "name": "@atlasen/storefront",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "pnpm test:unit",
+    "test:unit": "tsc --target ES2023 --lib ES2023,DOM --module commonjs --strict --skipLibCheck --outDir .test-dist lib/catalog.ts lib/public-api.ts lib/wishlist.ts lib/checkout.ts && node --test tests/*.test.cjs",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "next": "^16.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@atlasen/design-system": "workspace:*",
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "^6.0.0",
+    "@playwright/test": "^1.56.0"
+  },
+  "engines": {
+    "node": ">=24.15.0"
+  }
+}

@@ -1,0 +1,105 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { isPublicProductPayload } = require('../.test-dist/catalog.js');
+
+const validProduct = () => ({
+  id: '91ec51ed-4758-4f1f-8f31-5f42151bb03f',
+  slug: 'architectural-overshirt',
+  name: 'Architectural Overshirt',
+  shortDescription: 'A structured everyday layer.',
+  media: [{ imageUrl: 'https://cdn.atlasen.example/products/overshirt/main.webp', altText: 'Front view', mediaType: 'IMAGE' }],
+  variants: [{
+    id: '07f1a278-a24e-48c6-87e4-a5e51ce204e8',
+    sku: 'ATL-OVS-001-BLK-M',
+    options: { color: 'Black', size: 'M' },
+    price: { amountMinor: '129900', compareAtMinor: '149900', currency: 'TRY' },
+  }],
+});
+
+test('accepts a correctly shaped public catalogue product', () => {
+  assert.equal(isPublicProductPayload(validProduct()), true);
+});
+
+test('rejects unsafe image URL schemes and credential-bearing URLs', () => {
+  for (const imageUrl of ['javascript:alert(1)', 'data:image/svg+xml,abc', 'https://user:pass@cdn.example/a.webp']) {
+    const product = validProduct();
+    product.media[0].imageUrl = imageUrl;
+    assert.equal(isPublicProductPayload(product), false, imageUrl);
+  }
+});
+
+test('rejects malformed optional product text fields', () => {
+  const product = validProduct();
+  product.description = { html: '<script>alert(1)</script>' };
+  assert.equal(isPublicProductPayload(product), false);
+});
+
+test('rejects malformed comparison prices and non-decimal minor units', () => {
+  const malformedCompareAt = validProduct();
+  malformedCompareAt.variants[0].price.compareAtMinor = '1299.00';
+  assert.equal(isPublicProductPayload(malformedCompareAt), false);
+
+  const malformedAmount = validProduct();
+  malformedAmount.variants[0].price.amountMinor = '1e5';
+  assert.equal(isPublicProductPayload(malformedAmount), false);
+});
+
+test('accepts absent media and unavailable variant prices without inventing values', () => {
+  const product = validProduct();
+  product.media = [{ imageUrl: null, altText: null, mediaType: 'IMAGE' }];
+  product.variants[0].price = null;
+  assert.equal(isPublicProductPayload(product), true);
+});
+
+const { isCatalogListPayload } = require('../.test-dist/catalog.js');
+
+function validListPayload() {
+  return {
+    items: [validProduct()],
+    pagination: { page: 1, pageSize: 24, total: 1, totalPages: 1, hasPreviousPage: false, hasNextPage: false },
+  };
+}
+
+test('accepts a coherent paginated catalogue response', () => {
+  assert.equal(isCatalogListPayload(validListPayload()), true);
+});
+
+test('rejects pagination metadata that contradicts its own totals', () => {
+  const payload = validListPayload();
+  payload.pagination.hasNextPage = true;
+  assert.equal(isCatalogListPayload(payload), false);
+});
+
+test('rejects malformed page sizes and out-of-range page numbers', () => {
+  const tooLarge = validListPayload();
+  tooLarge.pagination.pageSize = 100;
+  assert.equal(isCatalogListPayload(tooLarge), false);
+  const outOfRange = validListPayload();
+  outOfRange.pagination.page = 2;
+  assert.equal(isCatalogListPayload(outOfRange), false);
+});
+
+test('exposes garment fit and measurements only in a verified, bounded contract', () => {
+  const product = validProduct();
+  product.fit = {
+    profileCode: 'REGULAR', stretchLevelCode: 'MEDIUM', fabricWeightGsm: 320,
+    fitNote: 'Regular kalıp.', measurementMethodNote: 'Düz zeminde ölçülmüştür.',
+    measurementToleranceMm: 5, verifiedAt: '2026-12-12T00:00:00.000Z', revision: 'v1',
+  };
+  product.variants[0].garmentMeasurements = { unit: 'CM', measurements: { chest: 54.5, length: 71 } };
+  assert.equal(isPublicProductPayload(product), true);
+});
+
+test('rejects unbounded or malformed fit and garment measurement values', () => {
+  const invalidFit = validProduct();
+  invalidFit.fit = {
+    profileCode: 'MAGIC', stretchLevelCode: 'EXTREME', fabricWeightGsm: 99_999,
+    fitNote: null, measurementMethodNote: null, measurementToleranceMm: 500,
+    verifiedAt: 'not-a-date', revision: '../secret',
+  };
+  assert.equal(isPublicProductPayload(invalidFit), false);
+
+  const invalidMeasurements = validProduct();
+  invalidMeasurements.variants[0].garmentMeasurements = { unit: 'INCH', measurements: { chest: 54.5, internalCost: 999 } };
+  assert.equal(isPublicProductPayload(invalidMeasurements), false);
+});

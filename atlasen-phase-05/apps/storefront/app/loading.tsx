@@ -1,0 +1,1 @@
+export default function Loading() { return <main className="catalog-shell service-loading" aria-busy="true" aria-label="İçerik yükleniyor"><span className="service-loading-mark">ATLASEN</span><span className="service-loading-line" /><span className="service-loading-line short" /><p>İçerik yükleniyor…</p></main>; }
