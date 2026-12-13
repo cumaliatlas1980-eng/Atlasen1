@@ -11,7 +11,10 @@
     "esModuleInterop": true,
     "strictPropertyInitialization": false,
     "ignoreDeprecations": "6.0",
-    "noPropertyAccessFromIndexSignature": false
+    "noPropertyAccessFromIndexSignature": false,
+    "declaration": false,
+    "declarationMap": false,
+    "emitDeclarationOnly": false
   },
   "include": [
     "src/**/*.ts"
