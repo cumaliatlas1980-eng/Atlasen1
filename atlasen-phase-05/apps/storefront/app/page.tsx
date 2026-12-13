@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { getProducts } from '../lib/catalog';
 import { formatMoneyMinor } from '../lib/format-money';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: 'ATLASEN — Form, materyal, karakter',
   description: 'Türkiye’den doğan ATLASEN; çağdaş klasik, lüks sokak giyimi ve mimari tasarım anlayışını gündelik parçalarla buluşturur.',
