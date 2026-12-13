@@ -75,7 +75,7 @@ export default async function HomePage() {
         <div className="section-label"><span>THE WARDROBE SYSTEM</span><span>02 / DESIGN DIRECTIONS</span></div>
         <div className="direction-heading"><h2 id="direction-title">Günlük hayatın<br /><i>farklı katmanları.</i></h2><p>Birbirini tamamlayan formlar, tekli kullanımda da güçlü bir ifade.</p></div>
         <div className="direction-grid">
-          {directions.map((item) => <Link className={`direction-card direction-${item.tone}`} href="/products" key={item.number}>
+          {directions.map((item) => <Link className={`direction-card direction-${item.tone} direction-garment-${item.number}`} href="/products" key={item.number}>
             <span className="direction-number">{item.number} / ATLASEN</span><div className="direction-visual"><span className="direction-shape direction-shape-one" /><span className="direction-shape direction-shape-two" /><span className="direction-shape direction-shape-three" /></div>
             <div className="direction-card-copy"><div><h3>{item.title}</h3><p>{item.copy}</p></div><span aria-hidden="true">↗</span></div>
           </Link>)}
