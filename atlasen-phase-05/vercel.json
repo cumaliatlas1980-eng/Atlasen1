@@ -20,9 +20,9 @@
       "installCommand": "cd ../.. && corepack pnpm install --no-frozen-lockfile"
     },
     "api": {
-      "root": "apps/api",
-      "framework": "nestjs",
-      "installCommand": "cd ../.. && corepack pnpm install --no-frozen-lockfile"
+      "root": ".",
+      "runtime": "container",
+      "entrypoint": "apps/api/Dockerfile"
     }
   },
   "rewrites": [
