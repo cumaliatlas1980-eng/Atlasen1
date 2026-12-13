@@ -14,8 +14,8 @@ function originFrom(value: string | undefined): string | null {
 
 export function proxy(request: NextRequest) {
   const nonce = randomBytes(18).toString('base64');
-  const cdnOrigin = originFrom(process.env.CDN_URL);
-  const connectOrigin = originFrom(process.env.PUBLIC_API_URL);
+  const cdnOrigin = originFrom(process.env['CDN_URL']);
+  const connectOrigin = originFrom(process.env['PUBLIC_API_URL']);
   const csp = [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`,
