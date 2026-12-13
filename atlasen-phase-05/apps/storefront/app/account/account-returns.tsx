@@ -150,6 +150,9 @@ export function AccountReturns({ apiBase }: { apiBase: string | null }) {
     const selectedLines = Object.entries(selectedQuantities).filter(([, quantity]) => quantity >= 1);
     if (!selectedLines.length) { setMessage('İade talebine en az bir ürün ekle.'); return; }
     if (selectedLines.some(([orderItemId]) => !selectedReasons[orderItemId])) { setMessage('Lütfen talebe eklediğin her ürün için ayrı bir iade nedeni seç.'); return; }
+    const firstSelectedOrderItemId = selectedLines[0]?.[0];
+    const firstReasonCode = firstSelectedOrderItemId ? selectedReasons[firstSelectedOrderItemId] : undefined;
+    if (!firstReasonCode) { setMessage('Lütfen talebe eklediğin her ürün için ayrı bir iade nedeni seç.'); return; }
     const items = selectedLines.map(([orderItemId, quantity]) => ({ orderItemId, quantity, reasonCode: selectedReasons[orderItemId], conditionCode: selectedConditions[orderItemId] || undefined, customerNote: selectedNotes[orderItemId]?.trim() || undefined }));
     setSaving(true); setMessage('');
     const idempotencyKey = idempotencyKeyRef.current ?? crypto.randomUUID();
@@ -158,7 +161,7 @@ export function AccountReturns({ apiBase }: { apiBase: string | null }) {
       const response = await fetch(`${apiBase}/api/v1/customers/me/returns`, {
         method: 'POST', credentials: 'include', cache: 'no-store',
         headers: { 'content-type': 'application/json', accept: 'application/json', 'idempotency-key': idempotencyKey },
-        body: JSON.stringify({ orderId: selectedOrder.id, reasonCode: items[0].reasonCode, resolutionPreference, customerNote: note, items }),
+        body: JSON.stringify({ orderId: selectedOrder.id, reasonCode: firstReasonCode, resolutionPreference, customerNote: note, items }),
       });
       const payload = await readJson(response);
       if (!response.ok || !isReturnRequest(payload)) {
