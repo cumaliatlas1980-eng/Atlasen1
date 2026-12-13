@@ -402,7 +402,7 @@ export class InventoryService {
 
     let allocations: ReturnType<typeof allocateAcrossWarehouses>;
     try {
-      allocations = allocateAcrossWarehouses(balances, input.countryCode, input.quantity);
+      allocations = allocateAcrossWarehouses(balances.map((balance) => ({ ...balance, priority: 100 })), input.countryCode, input.quantity);
     } catch (error) {
       if (error instanceof Error && 'code' in error) {
         const code = (error as { code: string }).code;
