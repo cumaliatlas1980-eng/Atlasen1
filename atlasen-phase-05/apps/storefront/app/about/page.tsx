@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 
 const principles = [
   { number: '01', title: 'Form', copy: 'Oran, siluet ve hacim; yalnızca görünüş için değil, hareket ve kullanım deneyimi için düşünülür.' },
-  { number: '02', title: 'Material', copy: 'Doku, ağırlık, dayanım ve bakım ihtiyacı ürünün nasıl hissedildiği kadar nasıl yaşlanacağını da belirler.' },
-  { number: '03', title: 'Meaning', copy: 'Bir parçanın tasarım kararı, kullanım amacı ve doğrulanmış ürün bilgisi birbiriyle tutarlı olmalıdır.' },
+  { number: '02', title: 'Materyal', copy: 'Doku, ağırlık, dayanım ve bakım ihtiyacı ürünün nasıl hissedildiği kadar nasıl yaşlanacağını da belirler.' },
+  { number: '03', title: 'Anlam', copy: 'Bir parçanın tasarım kararı, kullanım amacı ve doğrulanmış ürün bilgisi birbiriyle tutarlı olmalıdır.' },
 ];
 
 export default function AboutPage() {
@@ -48,8 +48,18 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section className="service-section">
+        <div className="service-section-heading"><span>02 / THE ATLASEN WARDROBE</span><h2>Üç dil, tek bir gardırop.</h2></div>
+        <div className="service-info-grid">
+          <article><h3>Çağdaş klasik</h3><p>Klasik giyimin oran ve denge anlayışı; güncel kalıplar, sade çizgiler ve kolay kombinlenen parçalarla yeniden yorumlanır.</p></article>
+          <article><h3>Lüks sokak giyimi</h3><p>Sokak giyiminin rahatlığı ve hareket özgürlüğü, daha rafine siluetler ve materyal kararlarıyla bir araya gelir.</p></article>
+          <article><h3>Katmanlı kullanım</h3><p>Hoodie, tişört ve pantolon gibi parçalar birlikte bir set oluştururken tek başına da gardıropta yer bulacak şekilde düşünülür.</p></article>
+          <article><h3>Dengeli renk</h3><p>Krem, yeşil, mavi ve toprak tonları; ana parçalar arasında uyum kuran, sezonlar boyunca birlikte kullanılabilen bir palet oluşturur.</p></article>
+        </div>
+      </section>
+
       <section className="service-section service-section-tinted">
-        <div className="service-section-heading"><span>02 / PRODUCT CLARITY</span><h2>İyi deneyim, doğru bilgiyle başlar.</h2></div>
+        <div className="service-section-heading"><span>03 / PRODUCT CLARITY</span><h2>İyi deneyim, doğru bilgiyle başlar.</h2></div>
         <div className="service-info-grid">
           <article><h3>Ürünü tanı</h3><p>Ürün sayfalarında yer alan materyal, ölçü, kalıp ve bakım bilgilerini satın alma kararından önce incele. Doğrulanmamış ölçü veya teknik özellik yayınlanmaz.</p><Link href="/fit-guide">Beden rehberini incele →</Link></article>
           <article><h3>Uzun süreli kullanım</h3><p>Ürünün kendi bakım etiketi ve doğrulanmış bakım talimatı önceliklidir. Genel öneriler hiçbir zaman ürün etiketinin yerine geçmez.</p><Link href="/care">Bakım rehberini incele →</Link></article>
