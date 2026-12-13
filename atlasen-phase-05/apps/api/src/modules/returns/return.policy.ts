@@ -101,7 +101,7 @@ export function parseAdminReturnQueueQuery(input: { status?: unknown; page?: unk
   if (page === null || pageSize === null) return null;
   if (input.status !== undefined && input.status !== null && input.status !== ''
     && (typeof input.status !== 'string' || !RETURN_WORKFLOW_STATUSES.includes(input.status as ReturnWorkflowStatus))) return null;
-  return { status: input.status ? input.status as ReturnWorkflowStatus : undefined, page, pageSize };
+  return { ...(input.status ? { status: input.status as ReturnWorkflowStatus } : {}), page, pageSize };
 }
 
 export interface ReturnTransitionEvidence {
