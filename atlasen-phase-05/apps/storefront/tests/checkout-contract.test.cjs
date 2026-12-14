@@ -13,7 +13,7 @@ function validQuote() {
       options: { color: 'Black', size: 'M' },
       product: { id: 'product_123', slug: 'architectural-overshirt', name: 'Architectural Overshirt' },
       quantity: 2, unitAmountMinor: '125000', lineAmountMinor: '250000',
-      availableStock: 5, priceValid: true, stockAvailable: true,
+      priceValid: true, stockAvailable: true,
     }],
     itemCount: 2, subtotalMinor: '250000', shippingMinor: null, taxMinor: null, additionalTaxMinor: null, grandTotalMinor: null,
     readiness: {
@@ -100,4 +100,24 @@ test('validates final preliminary total against subtotal, shipping and additiona
   assert.equal(isCheckoutQuote(value), true);
   value.grandTotalMinor = '260000';
   assert.equal(isCheckoutQuote(value), false);
+});
+
+test('accepts boolean stock availability without revealing exact warehouse quantity', () => {
+  const available = validQuote();
+  assert.equal(isCheckoutQuote(available), true);
+
+  const soldOut = validQuote();
+  soldOut.lines[0].stockAvailable = false;
+  soldOut.readiness.capabilities.inventory = false;
+  soldOut.readiness.blockers = ['inventory', 'shipping', 'tax', 'payment'];
+  soldOut.blockers = ['inventory', 'shipping', 'tax', 'payment'];
+  assert.equal(isCheckoutQuote(soldOut), true);
+});
+
+test('rejects checkout payloads that expose internal stock quantities', () => {
+  for (const field of ['availableStock', 'availableQuantity', 'onHand', 'reserved', 'quarantined', 'stockQuantity']) {
+    const value = validQuote();
+    value.lines[0][field] = 9;
+    assert.equal(isCheckoutQuote(value), false, field);
+  }
 });

@@ -9,7 +9,6 @@ export interface CheckoutLine {
   quantity: number;
   unitAmountMinor: string | null;
   lineAmountMinor: string | null;
-  availableStock: number;
   priceValid: boolean;
   stockAvailable: boolean;
 }
@@ -85,7 +84,6 @@ function isCheckoutLine(value: unknown): value is CheckoutLine {
   if (!isBoundedText(value.product.slug, 180) || !SLUG_PATTERN.test(value.product.slug)) return false;
   if (!isBoundedText(value.product.name, 200)) return false;
   if (!Number.isSafeInteger(value.quantity) || (value.quantity as number) < 1 || (value.quantity as number) > 10) return false;
-  if (!Number.isSafeInteger(value.availableStock) || (value.availableStock as number) < 0) return false;
   if (typeof value.priceValid !== 'boolean' || typeof value.stockAvailable !== 'boolean') return false;
   if (!isOptionalMoney(value.unitAmountMinor) || !isOptionalMoney(value.lineAmountMinor)) return false;
   if (value.priceValid !== (value.unitAmountMinor !== null && value.lineAmountMinor !== null)) return false;
@@ -93,7 +91,7 @@ function isCheckoutLine(value: unknown): value is CheckoutLine {
     const expected = BigInt(value.unitAmountMinor as string) * BigInt(value.quantity as number);
     if (expected.toString() !== value.lineAmountMinor) return false;
   }
-  if (value.stockAvailable !== ((value.availableStock as number) >= (value.quantity as number))) return false;
+  if (['availableStock', 'availableQuantity', 'onHand', 'reserved', 'quarantined', 'stockQuantity'].some((key) => key in value)) return false;
   return true;
 }
 

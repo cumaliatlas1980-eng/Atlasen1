@@ -61,7 +61,7 @@ export function CheckoutClient({ apiBase }: { apiBase: string | null }) {
           <p className="eyebrow">YOUR ORDER / {String(quote.itemCount).padStart(2, '0')}</p>
           <h2>Seçkin.</h2>
           {quote.lines.length === 0 ? <div className="checkout-state"><p>Sepetinde ürün bulunmuyor.</p><Link href="/products" className="checkout-link">Koleksiyonu keşfet →</Link></div> : quote.lines.map((line) => <article className="checkout-line" key={line.itemId}>
-            <div><strong>{line.product.name}</strong><p>{Object.values(line.options).join(' · ')} · {line.sku}</p><small>{line.quantity} adet · {line.stockAvailable ? `${line.availableStock} adet stokta` : 'Stok yetersiz'} · {line.priceValid ? 'Fiyat doğrulandı' : 'Fiyat yok'}</small></div>
+            <div><strong>{line.product.name}</strong><p>{Object.values(line.options).join(' · ')} · {line.sku}</p><small>{line.quantity} adet · {line.stockAvailable ? 'Stok uygun' : 'Stok yetersiz'} · {line.priceValid ? 'Fiyat doğrulandı' : 'Fiyat yok'}</small></div>
             <strong>{line.lineAmountMinor === null ? '—' : formatMoneyMinor(line.lineAmountMinor, quote.currency, 'tr-TR')}</strong>
           </article>)}
           <Link href="/cart" className="checkout-link">← Sepete dön</Link>

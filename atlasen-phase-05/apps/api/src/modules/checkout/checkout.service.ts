@@ -24,7 +24,6 @@ type QuoteLine = {
   taxClassCode: string | null;
   unitAmountMinor: string | null;
   lineAmountMinor: string | null;
-  availableStock: number;
   priceValid: boolean;
   stockAvailable: boolean;
 };
@@ -134,7 +133,6 @@ export class CheckoutService {
         taxClassCode: variant.product.taxClassCode,
         unitAmountMinor: lineIsPriced ? priceMinor!.toString() : null,
         lineAmountMinor: lineIsPriced ? (priceMinor! * BigInt(item.quantity)).toString() : null,
-        availableStock,
         priceValid: lineIsPriced,
         stockAvailable: lineHasStock,
       });
