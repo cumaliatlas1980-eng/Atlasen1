@@ -6,24 +6,33 @@ function originFrom(value: string | undefined): string | null {
   try {
     const parsed = new URL(value);
     if (parsed.protocol !== 'https:' && !(process.env.NODE_ENV !== 'production' && parsed.protocol === 'http:')) return null;
+    if (parsed.username || parsed.password || parsed.search || parsed.hash) return null;
     return parsed.origin;
   } catch {
     return null;
   }
 }
 
+function originsFrom(values: Array<string | undefined>): string[] {
+  return [...new Set(values.flatMap((value) =>
+    (value ?? '').split(',').map((item) => originFrom(item.trim())).filter((item): item is string => item !== null),
+  ))];
+}
+
 export function proxy(request: NextRequest) {
   const nonce = randomBytes(18).toString('base64');
-  const cdnOrigin = originFrom(process.env.CDN_URL);
-  const connectOrigin = originFrom(process.env.PUBLIC_API_URL);
+  const mediaOrigins = originsFrom([process.env.CDN_URL, process.env.MEDIA_CDN_ORIGINS]);
+  const connectOrigins = originsFrom([process.env.PUBLIC_API_URL, process.env.NEXT_PUBLIC_POSTHOG_HOST]);
+  const mediaSourceList = mediaOrigins.length ? ` ${mediaOrigins.join(' ')}` : '';
+  const connectSourceList = connectOrigins.length ? ` ${connectOrigins.join(' ')}` : '';
   const csp = [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`,
     `style-src 'self' 'nonce-${nonce}'`,
-    `img-src 'self' data: blob:${cdnOrigin ? ` ${cdnOrigin}` : ''}`,
+    `img-src 'self' data: blob:${mediaSourceList}`,
     "font-src 'self' data:",
-    `connect-src 'self'${connectOrigin ? ` ${connectOrigin}` : ''}`,
-    "media-src 'self' blob:",
+    `connect-src 'self'${connectSourceList}`,
+    `media-src 'self' blob:${mediaSourceList}`,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
