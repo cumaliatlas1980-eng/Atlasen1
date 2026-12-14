@@ -10,18 +10,14 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-type Props = { searchParams: Promise<{ token?: string | string[] }> };
-
-export default async function VerifyEmailPage({ searchParams }: Props) {
-  const params = await searchParams;
-  const token = typeof params.token === 'string' ? params.token : null;
+export default function VerifyEmailPage() {
   return (
     <main className="account-shell">
       <header className="account-header">
         <Link className="account-wordmark" href="/">ATLASEN</Link>
         <Link className="account-back" href="/account">← Hesabım</Link>
       </header>
-      <VerifyEmailClient apiBase={getPublicApiOrigin()} token={token} />
+      <VerifyEmailClient apiBase={getPublicApiOrigin()} />
     </main>
   );
 }
