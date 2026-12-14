@@ -141,3 +141,16 @@
  .hero-art-video{display:none}
  .hero-art-image{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center 42%;}
 }
+
+
+/* ATLASEN / material research editorial section */
+.material-study{display:grid;grid-template-columns:.78fr 1.22fr;gap:clamp(28px,7vw,100px);align-items:center;padding:22px 0 112px;border-bottom:1px solid var(--atlasen-line)}
+.material-study-copy{max-width:430px;padding:12px 0}
+.material-study-copy h2{margin:28px 0 22px;font:400 clamp(44px,6vw,76px)/.96 var(--atlasen-font-serif);letter-spacing:-.06em}
+.material-study-copy h2 i{font-weight:400;color:var(--atlasen-accent)}
+.material-study-copy>p:not(.eyebrow){font-size:12px;line-height:2;color:var(--atlasen-ink-soft);max-width:360px}
+.material-study-note{display:block;margin-top:36px;font-size:7px;letter-spacing:.15em;color:var(--atlasen-muted)}
+.material-study-figure{margin:0;min-width:0;background:#e7e0d5}
+.material-study-figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.material-study-figure figcaption{display:flex;justify-content:space-between;gap:16px;padding:12px 14px;color:var(--atlasen-muted);font-size:7px;letter-spacing:.14em}
+@media(max-width:760px){.material-study{grid-template-columns:1fr;gap:26px;padding:12px 0 72px}.material-study-copy{max-width:560px}.material-study-copy h2{font-size:54px;margin:18px 0}.material-study-note{margin-top:22px}.material-study-figure img{aspect-ratio:4/3}}
