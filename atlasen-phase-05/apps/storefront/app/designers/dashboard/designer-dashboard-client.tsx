@@ -18,7 +18,7 @@ function unwrap<T>(payload: Record<string, unknown>, key: string): T {
 function toMinorUnits(value: string): string | null {
   const normalized = value.trim().replace(',', '.');
   if (!normalized) return null;
-  if (!/^(0|[1-9]\d{0,8})(?:\.\d{1,2})?$/.test(normalized)) throw new Error('Fiyatı 1.250 veya 1.250,50 gibi gir.');
+  if (!/^(0|[1-9]\d{0,8})(?:\.\d{1,2})?$/.test(normalized)) throw new Error('Fiyatı 1250 veya 1250,50 gibi gir.');
   const parts = normalized.split('.');
   const whole = parts[0] ?? '';
   const fraction = parts[1] ?? '';
@@ -171,7 +171,7 @@ export function DesignerDashboardClient({ apiBase }: { apiBase: string | null })
             <label>Kategori kodu<input required maxLength={80} value={categoryCode} onChange={(event) => setCategoryCode(event.target.value)} /></label>
             <label className={styles.wideField}>Kısa açıklama<input required minLength={10} maxLength={500} value={shortDescription} onChange={(event) => setShortDescription(event.target.value)} /></label>
             <label className={styles.wideField}>Tasarım açıklaması<textarea required minLength={30} maxLength={10000} rows={5} value={description} onChange={(event) => setDescription(event.target.value)} /></label>
-            <label>Önerilen satış fiyatı (₺)<input inputMode="decimal" maxLength={12} value={price} onChange={(event) => setPrice(event.target.value)} placeholder="İsteğe bağlı, ör. 1.250,00" /></label>
+            <label>Önerilen satış fiyatı (₺)<input inputMode="decimal" maxLength={12} value={price} onChange={(event) => setPrice(event.target.value)} placeholder="İsteğe bağlı, ör. 1250,00" /></label>
           </div>
           {message ? <p className={styles.formMessage} role="status">{message}</p> : null}
           <button className={styles.formButton} type="submit" disabled={saving}>{saving ? 'Kaydediliyor…' : 'Taslağı kaydet'}</button>
