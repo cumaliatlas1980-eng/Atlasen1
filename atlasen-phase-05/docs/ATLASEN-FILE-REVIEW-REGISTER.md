@@ -2,9 +2,9 @@
 
 - Güncelleme: 2026-12-14
 - Çalışma dalı: `feature/atlasen-ultimate-foundation`
-- Son değişiklik öncesi kaynak commit'i: `eb8573b47eef1fcb26a548e404068ce68c328faa803c473b7d93ab8fa3e9c337` (bu kayıt dosyasının kendi commit'i değildir).nın kendi commit'i değildir).
+- Son değişiklik öncesi kaynak commit'i: `eb8573b47eef1fcb26a548e404068ce68c328faa803c473b7d93ab8fa3e9c337` (bu kayıt dosyasının kendi commit'i değildir).
 - Git ağacındaki toplam dosya: **336**
-- Otomatik audit envanterinin beklenen sayısı: **333** (arşiv/ikili dosyalar ve iki rapor hariç).n raporlar hariç). (arşiv/ikili dosyalar ve üretilen iki rapor hariç).
+- Otomatik audit envanterinin beklenen sayısı: **333** (arşiv/ikili dosyalar ve iki rapor hariç).
 - Bu kayıt dosyası bir envanterdir. `İncelenmedi` durumundaki hiçbir dosya incelenmiş kabul edilmez.
 - Otomatik tarama insan incelemesi, bağımlılık denetimi, tarayıcı testi veya penetrasyon testinin yerine geçmez.
 - Hassas anahtarlar ve bağlantı sırları bu kayıtta tutulmaz.
@@ -54,7 +54,7 @@
 - Kritik tablo kontrolü ve dokuz tamamlanmış migration geçmişi kaydı doğrulandı.
 - API, domain ve worker test paketleri geçti.
 - Tüm workspace build'i geçti.
-- Son tamamlanmış yeşil GitHub Actions run: `49208729026` — success (API/domain/worker tests + all workspace builds).
+- Son tamamlanmış yeşil GitHub Actions run: `49209859877` — success (API/domain/worker tests + all workspace builds).
 - Son CI audit taraması sezgisel pattern setiyle çalışır; sıfır bulgu güvenlik garantisi değildir.
 - Neon Preview: 59 base table + 2 view; dokuz migration tamam. Production DB: sıfır tablo, migration yok.
 
