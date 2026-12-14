@@ -40,6 +40,8 @@ export function buildProductStructuredData(product: PublicProduct, canonicalUrl:
     .filter((value): value is string => typeof value === 'string' && value.length <= 2_048))]
     .slice(0, 20);
 
+  const singleVariant = product.variants.length === 1 ? product.variants[0] : undefined;
+
   const offers: StructuredOffer[] = product.variants
     .filter((variant) => variant.price !== null)
     .slice(0, 100)
@@ -61,7 +63,7 @@ export function buildProductStructuredData(product: PublicProduct, canonicalUrl:
       : {}),
     brand: { '@type': 'Brand', name: 'ATLASEN' },
     ...(images.length > 0 ? { image: images } : {}),
-    ...(product.variants.length === 1 ? { sku: product.variants[0].sku } : {}),
+    ...(singleVariant ? { sku: singleVariant.sku } : {}),
     ...(offers.length > 0 ? { offers: offers.length === 1 ? offers[0] : offers } : {}),
   };
 }
