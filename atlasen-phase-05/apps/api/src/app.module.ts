@@ -15,6 +15,7 @@ import { PaymentModule } from './modules/payments/payment.module';
 import { ConsentModule } from './modules/consent/consent.module';
 import { SupportModule } from './modules/support/support.module';
 import { ReviewModule } from './modules/reviews/review.module';
+import { DesignerModule } from './modules/designers/designer.module';
 import { CheckoutModule } from './modules/checkout/checkout.module';
 import { AdminAuthModule } from './modules/admin-auth/admin-auth.module';
 
@@ -35,6 +36,7 @@ import { AdminAuthModule } from './modules/admin-auth/admin-auth.module';
     ConsentModule,
     SupportModule,
     ReviewModule,
+    DesignerModule,
     CheckoutModule,
     AdminAuthModule,
   ],
