@@ -18,7 +18,7 @@ path,bytes,sha256
 "apps/api/scripts/copy-runtime-assets.cjs",1050,a3bb6800a51529b43ce4ccffcd99e92822ec556a397f78bd856c2f1ff5fc7438
 "apps/api/src/app.module.ts",1849,2a193d4606c87aab43ea5f38554fbacf018b9a040f604ddc7cfbd19199319d9f
 "apps/api/src/main.ts",2941,366d9de4ca34830be1bff9af82df30233e36ca8b92b463ccaa788fecfbfca573
-"apps/api/src/modules/admin-auth/admin-access.policy.ts",2163,4e9f8853a7e0a3c56ba6fa95bad5455cb1c68553000c686a44eea0c6e936317d
+"apps/api/src/modules/admin-auth/admin-access.policy.ts",2233,7627fc21d8c888b230b142017f9f84dbf9a5d5dfdf9ee5cb66a13003d07e6e5e
 "apps/api/src/modules/admin-auth/admin-auth.module.ts",431,8ea8162a6946e02d22e7e283d46dd53a627ecc93d9c3d73070ce0c6808775595
 "apps/api/src/modules/admin-auth/admin-auth.types.ts",328,2ace1dac5ef2e34cb6f1a4ca4b489068032f3c0a24d4ca3546d12b78df307d8a
 "apps/api/src/modules/admin-auth/admin-permission.guard.ts",1519,2b99ab8efab6082d28aa12c5d2357ff0e493999bfe5d4de724d92e0eb491ca33
@@ -69,11 +69,12 @@ path,bytes,sha256
 "apps/api/src/modules/customers/membership-policy.ts",1121,a6fdaf98f8ccb5be90dc16b40119f5a7b7ea93d683d2cb680b69415382170b50
 "apps/api/src/modules/customers/shipment-tracking.policy.ts",4318,2fc82053afb7ab1d65cb6c3def02fc3196d94752cd680e4a37197eb904559901
 "apps/api/src/modules/database/database.module.ts",538,723aa93e4a60d63a691adb3ab4ae7ed5fbf69d8d3d09857a535a326bb380582b
+"apps/api/src/modules/designers/admin-designer.controller.ts",2895,85e818e0695c85a45b301549844dd7c2b97bdfccb8b0daca16ce3f5b4ce5705c
 "apps/api/src/modules/designers/designer.controller.ts",3346,e24289584ffa8077a80d59aac37ac1ae891ad264d2fd8c7ba2b0afeb19756c78
-"apps/api/src/modules/designers/designer.dto.ts",2656,ad562ed1775b1cb1e5f996fe56817c1c4c7f704bc6ca892c7b9e9ad7f9f6eab7
-"apps/api/src/modules/designers/designer.module.ts",344,84294c069dfc18dc024f602efd11495eb775c3181d28d2641cb74bacafffc8aa
+"apps/api/src/modules/designers/designer.dto.ts",3049,c767c3948fcb62f3c57ebd30064f4b9412e0d9d6d08129c54726bb016c0d4a34
+"apps/api/src/modules/designers/designer.module.ts",524,d816a56c501c1f179d64d02722b3046f47a6685a6f272e87d06cd24a6c921077
 "apps/api/src/modules/designers/designer.policy.ts",6236,97c8dfe7866a05dd81b07dc60043d0ca4c5e968474f00a214b30a7b334d61e75
-"apps/api/src/modules/designers/designer.service.ts",12316,9c07c059245b8d29a4a6780482111234dacaac982a672fcdc91561b81d5ac011
+"apps/api/src/modules/designers/designer.service.ts",18908,da05455281da08f20637398286e1a39610c189cb94c0664e04f9ce3a93792524
 "apps/api/src/modules/health/health.controller.ts",1081,2cb733bb2884d1017f64d64695f45e84d66e2947da912a002e02b15159931870
 "apps/api/src/modules/health/health.module.ts",171,9c823881781efd87574fe7ddb90eee3c221bde2e9a30cc94834eca41ca9be647
 "apps/api/src/modules/inventory/inventory.controller.ts",1174,dab0f8c940a4480155155b3aaab535852bc184d9ec0b421ce2aa6eab96291b0f
@@ -113,7 +114,7 @@ path,bytes,sha256
 "apps/api/src/modules/wishlist/wishlist.policy.ts",213,c18d2365928411ed5e86589fbc010f48a357bf537712b5589bc0866bdbbb026d
 "apps/api/src/modules/wishlist/wishlist.service.ts",5114,d7e470fa7a84a70d5fb7014acdce3970bf815ebe7d74bd8737712815054d1e30
 "apps/api/tests/address-policy.test.cjs",1149,0ec8d8678627b9d26759bdbb8b87b1a12157ec6d55004b538a7cb14c475c7983
-"apps/api/tests/admin-access-policy.test.cjs",3898,2ef3a20bbc3fadb0b108925c599a03d806a196fde5627a52ccf0deea841be90d
+"apps/api/tests/admin-access-policy.test.cjs",4064,fa0160716458fab7438c7bb6d3c437be7d2565aab0b7535df7983de7b934eda7
 "apps/api/tests/auth-cookies.test.cjs",1663,4324474ca198e942af12cac569e89e6f66872b67832e9e0ccafc0ca36d9e8dcf
 "apps/api/tests/cart-cookie.test.cjs",1679,c00ad14a8df5affe8d4460ef2a0deeeda832066cb0f38edef023dc33ce6ad4d6
 "apps/api/tests/cart-policy.test.cjs",1206,90228afb231aba4962b5e6e5a85cc01ac60b423261e4ad445ef1c0e219d7a0c1
@@ -262,8 +263,9 @@ path,bytes,sha256
 "packages/database/prisma/migrations/20261212090000_shipment_item_delivery/migration.sql",2707,fd1a3937f71607c94995345b240dc374813aecdc4f29dd811f56077bcce4578d
 "packages/database/prisma/migrations/20261212100000_return_and_fit_experience/migration.sql",5149,e365c48362d38a5b94024fd30c3a61b6da7ffad0ad6178560cceac6d480eb406
 "packages/database/prisma/migrations/20261214100000_designer_submission_foundation/migration.sql",5861,f63eee8340135c8c9a8be9084c33b6da3b1c0c913d5bb9f192761aca5529cea4
+"packages/database/prisma/migrations/20261214110000_designer_profile_review_note/migration.sql",307,4151d7cfa78cab43bdb43f3e079ade1284ff6f4040f192b83fb00db95b915e4e
 "packages/database/prisma/migrations/migration_lock.toml",24,1db17a8d051aa136110736752c5e1f8b7ed92b6ea8e803112fbbe2497047c210
-"packages/database/prisma/schema.prisma",37175,ed24c663f9d45d4786a055257a8a64e7f57a6a57846c64a5c134893225a4390b
+"packages/database/prisma/schema.prisma",37300,579efde95ba8c923d17aa4dcbe1063fca0b765de87741b992383ef968be91f2a
 "packages/database/prisma/sql/PRODUCT_REVIEWS_MIGRATION.sql",1849,eb596e23c2e0a2de06b4ca688b61805bb019f9ce4e6dc318af5714b7773b750d
 "packages/database/src/client.ts",800,3e1aba5f5545036ce9a493a8553dc6a0090217e2f3a0a23eea697ab5fb46dac6
 "packages/database/src/index.ts",257,70971bb8b55a6d1d174ae9d5ccb47b7d1f5cb1e09335f43e8a6a0466bf7cf1a9
