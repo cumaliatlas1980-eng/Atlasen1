@@ -18,6 +18,20 @@ concurrency:
 jobs:
   validate-and-baseline:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: atlasen_ci
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d atlasen_ci"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
     defaults:
       run:
         working-directory: atlasen-phase-05
@@ -89,6 +103,36 @@ jobs:
 
             printf 'provider = "postgresql"\n' > "$MIGRATIONS_DIR/migration_lock.toml"
           fi
+
+      - name: Apply baseline and existing migrations to disposable PostgreSQL
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/atlasen_ci?schema=public
+        run: |
+          pnpm --filter @atlasen/database db:deploy
+          pnpm --filter @atlasen/database db:status
+          pnpm --filter @atlasen/database exec node -e '
+            const { Client } = require("pg");
+            (async () => {
+              const client = new Client({ connectionString: process.env.DATABASE_URL });
+              await client.connect();
+              try {
+                const required = ["Product", "User", "Order", "Payment", "ShipmentItem", "Wishlist", "OutboxEvent"];
+                const result = await client.query(
+                  "SELECT name, to_regclass(format(%L, name)) IS NOT NULL AS present FROM unnest($1::text[]) AS name",
+                  [required.map((name) => "public.\"" + name + "\"")]
+                );
+                const missing = result.rows.filter((row) => !row.present).map((row) => row.name);
+                const migrations = await client.query(
+                  "SELECT migration_name FROM \"_prisma_migrations\" WHERE finished_at IS NOT NULL ORDER BY started_at"
+                );
+                if (missing.length) throw new Error("Missing required tables: " + missing.join(", "));
+                if (migrations.rowCount !== 7) throw new Error("Expected 7 successful migrations, found " + migrations.rowCount);
+                console.log("Disposable PostgreSQL migration smoke test passed:", migrations.rows.map((row) => row.migration_name).join(", "));
+              } finally {
+                await client.end();
+              }
+            })().catch((error) => { console.error(error); process.exit(1); });
+          '
 
       - name: Generate repository file inventory and static review
         continue-on-error: true
