@@ -72,9 +72,9 @@ export function DesignerDashboardClient({ apiBase }: { apiBase: string | null })
         setMessage(typeof payload.message === 'string' ? payload.message : 'Tasarım taslakları okunamadı.');
         return;
       }
-      const listPayload = await readObject(listResponse);
-      const list = unwrap<Submission[]>(listPayload, 'submissions');
-      setSubmissions(Array.isArray(list) ? list : []);
+      let listValue: unknown;
+      try { listValue = await listResponse.json(); } catch { listValue = []; }
+      setSubmissions(Array.isArray(listValue) ? listValue as Submission[] : []);
     } catch (error) {
       setMessage(error instanceof Error ? error.message : 'Bağlantı kurulamadı.');
     } finally {
