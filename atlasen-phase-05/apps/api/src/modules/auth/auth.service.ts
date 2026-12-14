@@ -1,11 +1,19 @@
 import { createHash, createHmac, randomBytes } from 'node:crypto';
-import { ForbiddenException, Injectable, ServiceUnavailableException, UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, Injectable, ServiceUnavailableException, UnauthorizedException } from '@nestjs/common';
 import * as argon2 from 'argon2';
 import { AtlasenDatabase } from '@atlasen/database';
 import type { Request } from 'express';
 import { SESSION_TTL_SECONDS } from './auth.cookies';
 import type { AuthenticatedActor } from './auth.types';
-import type { LoginDto } from './auth.dto';
+import type { LoginDto, RegisterCustomerDto } from './auth.dto';
+import { AuthEmailService } from './auth-email.service';
+import {
+  createEmailVerificationToken,
+  hashEmailVerificationToken,
+  isValidEmailVerificationToken,
+  isVerificationResendAllowed,
+  normalizeCustomerEmail,
+} from './auth-verification.policy';
 
 // Keep the password-hash cost bounded even if a stored PHC string is malformed or tampered with.
 const ARGON2ID_OPTIONS = { type: argon2.argon2id, memoryCost: 65_536, timeCost: 3, parallelism: 1, hashLength: 32, saltLength: 16 } as const;
@@ -30,11 +38,149 @@ function isSupportedArgon2idHash(hash: string): boolean {
 export class AuthService {
   private dummyHashPromise: Promise<string> | null = null;
 
-  constructor(private readonly database: AtlasenDatabase) {}
+  constructor(private readonly database: AtlasenDatabase, private readonly authEmail: AuthEmailService) {}
 
   private getDummyHash(): Promise<string> {
     this.dummyHashPromise ??= argon2.hash(randomBytes(32).toString('base64url'), ARGON2ID_OPTIONS);
     return this.dummyHashPromise;
+  }
+
+  private readonly genericVerificationMessage = 'Hesabın doğrulanması için uygunsa e-posta adresine bir bağlantı gönderilecektir.';
+
+  private isUniqueConflict(error: unknown): boolean {
+    return !!error && typeof error === 'object' && 'code' in error && error.code === 'P2002';
+  }
+
+  private ensureEmailDeliveryConfigured(): void {
+    if (!this.authEmail.isConfigured()) {
+      throw new ServiceUnavailableException('Yeni üyelik için e-posta doğrulama servisi henüz yapılandırılmadı');
+    }
+  }
+
+  async register(input: RegisterCustomerDto) {
+    this.ensureEmailDeliveryConfigured();
+    const email = normalizeCustomerEmail(input.email);
+    const firstName = input.firstName.normalize('NFKC').trim();
+    const lastName = input.lastName.normalize('NFKC').trim();
+    if (!firstName || !lastName || firstName.length > 100 || lastName.length > 100) {
+      throw new BadRequestException('Ad ve soyad alanlarını kontrol et');
+    }
+
+    const existing = await this.database.user.findUnique({
+      where: { email },
+      select: { id: true, status: true },
+    });
+    if (existing) {
+      if (existing.status === 'PENDING') {
+        await this.resendVerification(email).catch(() => undefined);
+      }
+      return { message: this.genericVerificationMessage };
+    }
+
+    const passwordHash = await argon2.hash(input.password, ARGON2ID_OPTIONS);
+    const verification = createEmailVerificationToken();
+    let user: { id: string };
+    try {
+      user = await this.database.user.create({
+        data: {
+          email,
+          passwordHash,
+          status: 'PENDING',
+          emailVerificationTokenHash: verification.tokenHash,
+          emailVerificationExpiresAt: verification.expiresAt,
+          emailVerificationSentAt: new Date(),
+          customer: { create: { email, firstName, lastName } },
+        },
+        select: { id: true },
+      });
+    } catch (error) {
+      if (this.isUniqueConflict(error)) return { message: this.genericVerificationMessage };
+      throw error;
+    }
+
+    try {
+      await this.authEmail.sendVerification(email, firstName, verification.token, verification.tokenHash);
+    } catch {
+      await this.database.user.updateMany({
+        where: { id: user.id, emailVerificationTokenHash: verification.tokenHash },
+        data: { emailVerificationSentAt: new Date(0) },
+      }).catch(() => undefined);
+      throw new ServiceUnavailableException('Hesap taslağın oluşturuldu ancak doğrulama e-postası gönderilemedi. Biraz sonra doğrulama bağlantısını yeniden iste.');
+    }
+
+    return { message: this.genericVerificationMessage };
+  }
+
+  async verifyEmail(token: string) {
+    if (!isValidEmailVerificationToken(token)) {
+      throw new BadRequestException('Doğrulama bağlantısı geçersiz veya süresi dolmuş');
+    }
+    const now = new Date();
+    const tokenHash = hashEmailVerificationToken(token);
+    const result = await this.database.user.updateMany({
+      where: {
+        emailVerificationTokenHash: tokenHash,
+        emailVerificationExpiresAt: { gt: now },
+        emailVerifiedAt: null,
+        status: 'PENDING',
+      },
+      data: {
+        status: 'ACTIVE',
+        emailVerifiedAt: now,
+        emailVerificationTokenHash: null,
+        emailVerificationExpiresAt: null,
+        emailVerificationSentAt: null,
+      },
+    });
+    if (result.count !== 1) {
+      throw new BadRequestException('Doğrulama bağlantısı geçersiz, daha önce kullanılmış veya süresi dolmuş');
+    }
+    return { message: 'E-posta adresin doğrulandı. Artık ATLASEN hesabına giriş yapabilirsin.' };
+  }
+
+  async resendVerification(rawEmail: string) {
+    this.ensureEmailDeliveryConfigured();
+    const email = normalizeCustomerEmail(rawEmail);
+    const user = await this.database.user.findUnique({
+      where: { email },
+      select: {
+        id: true,
+        status: true,
+        emailVerifiedAt: true,
+        emailVerificationSentAt: true,
+        customer: { select: { firstName: true } },
+      },
+    });
+    if (!user || user.status !== 'PENDING' || user.emailVerifiedAt || !user.customer) {
+      return { message: this.genericVerificationMessage };
+    }
+    const now = new Date();
+    if (!isVerificationResendAllowed(user.emailVerificationSentAt, now)) {
+      return { message: this.genericVerificationMessage };
+    }
+
+    const verification = createEmailVerificationToken(now);
+    const updated = await this.database.user.updateMany({
+      where: { id: user.id, status: 'PENDING', emailVerifiedAt: null },
+      data: {
+        emailVerificationTokenHash: verification.tokenHash,
+        emailVerificationExpiresAt: verification.expiresAt,
+        emailVerificationSentAt: now,
+      },
+    });
+    if (updated.count !== 1) return { message: this.genericVerificationMessage };
+
+    try {
+      await this.authEmail.sendVerification(email, user.customer.firstName ?? '', verification.token, verification.tokenHash);
+    } catch {
+      await this.database.user.updateMany({
+        where: { id: user.id, emailVerificationTokenHash: verification.tokenHash },
+        data: { emailVerificationSentAt: new Date(0) },
+      }).catch(() => undefined);
+      throw new ServiceUnavailableException('Doğrulama e-postası şu anda gönderilemedi. Lütfen daha sonra yeniden dene.');
+    }
+
+    return { message: this.genericVerificationMessage };
   }
 
   async login(input: LoginDto, request: Request): Promise<{ token: string; actor: AuthenticatedActor }> {
