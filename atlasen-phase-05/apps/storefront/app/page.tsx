@@ -64,6 +64,16 @@ export default async function HomePage() {
           <div className="hero-color-note"><span>COLOR STUDY / 001</span><div className="hero-swatches" aria-label="Krem, adaçayı yeşili, derin mavi ve toprak tonları"><i className="swatch-cream" /><i className="swatch-sage" /><i className="swatch-blue" /><i className="swatch-clay" /></div></div>
         </div>
         <div className="hero-art">
+          <video
+            className="hero-art-video"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster="https://cdn.creativeclaw.co/u/f54c0952/images/ff5a8441-66f9-4df1-b597-7cf11b50b933.jpg"
+            aria-hidden="true"
+          />
           <img
             className="hero-art-image"
             src="https://cdn.creativeclaw.co/u/f54c0952/images/ff5a8441-66f9-4df1-b597-7cf11b50b933.jpg"
