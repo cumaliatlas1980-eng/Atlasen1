@@ -36,7 +36,7 @@ export class AuthEmailService {
     }
     const baseUrl = process.env.STOREFRONT_URL ?? process.env.PUBLIC_STOREFRONT_URL ?? '';
     const verificationUrl = new URL('/account/verify-email', baseUrl);
-    verificationUrl.searchParams.set('token', token);
+    verificationUrl.hash = token;
     const safeName = escapeHtml(firstName.trim() || 'Merhaba');
     const plainName = firstName.trim() || 'Merhaba';
     const url = verificationUrl.toString();
