@@ -14,13 +14,13 @@
 - Monorepo: pnpm + Turborepo.
 - Uygulamalar: Next.js storefront, Next.js admin, NestJS API, worker.
 - Paketler: database/Prisma, domain, design-system.
-- Git ağacı: 316 dosya; tür dağılımı bu klasördeki `ATLASEN-FILE-REVIEW-REGISTER.md` dosyasında.
-- Uygulama dosyaları: {"admin":9,"api":118,"storefront":56,"worker":7}.
-- Test dosyası: 31.
-- Tasarımcı/pazaryeri API modülü veya `designer/marketplace/royalty/payout/production-order` adlı mevcut kaynak klasörü yok.
-- Mevcut Prisma şeması müşteri, kullanıcı, ürün/varyant/fiyat, sepet, sipariş/kalem, ödeme/webhook, stok/depo, kargo, iade, kampanya/kupon, üyelik, favori, yorum, destek, onay ve yönetici/RBAC tablolarını içeriyor; tasarımcı ekosistemi için model yok.
+- Git ağacı: 330 dosya; tür dağılımı bu klasördeki `ATLASEN-FILE-REVIEW-REGISTER.md` dosyasında.
+- Uygulama dosyaları: {"admin":9,"api":124,"storefront":62,"worker":7}.
+- Test/spec dosyası: 32.
+- Tasarımcı API modülü ve ilk tasarımcı sayfaları eklendi; tam pazaryeri, AI inceleme, lisans/teklif, üretim emri, hakediş ve payout modülleri henüz yok.
+- Mevcut Prisma şeması müşteri, kullanıcı, ürün/varyant/fiyat, sepet, sipariş/kalem, ödeme/webhook, stok/depo, kargo, iade, kampanya/kupon, üyelik, favori, yorum, destek, onay ve yönetici/RBAC tablolarını içeriyor. Dört ek tasarımcı modeli (DesignerProfile, DesignerSubmission, DesignerSubmissionAsset, DesignerReviewEvent) eklendi.
 - Yönetici arayüzünün mevcut ana sayfası modülleri `PLANNED` / `NOT IMPLEMENTED` olarak işaretliyor; mevcut admin arayüzü tam bir operasyon paneli değil.
-- Yerel PNG/JPEG/WebP/SVG/font dosyası bulunmuyor. Ürün medyası ve görsel kimlik için CDN/uzak URL veya placeholder kullanımını ayrıca doğrulamak gerekiyor.
+- Yerel PNG/JPEG/WebP/SVG/font dosyası bulunmuyor; tasarımcı dosyaları için henüz özel depolama/virüs taraması bağlı değil. Ürün medyası ve görsel kimlik için CDN/uzak URL veya placeholder kullanımını ayrıca doğrulamak gerekiyor.
 
 ### Canlı erişim testinin mevcut sonucu
 
@@ -34,23 +34,25 @@
 ### Veritabanı ve migration durumu
 
 - Neon `atlasen-production` projesi Frankfurt bölgesinde oluşturuldu; veritabanı adı `atlasen`; PostgreSQL 17.
-- Neon branch üzerinde doğrudan sorgu ile veritabanı erişimi doğrulandı; public şemada **0 tablo** bulundu.
-- `DATABASE_URL` Vercel Production için encrypted environment variable olarak eklendi; değer bu dokümana konulmaz.
-- Repodaki aktif altı migration dosyası incremental parçadır; kendi SQL açıklamalarında canonical baseline'ın önceden uygulanmasını ister.
-- `SETUP-KIT/database/02-create-fresh-database-baseline.sh` yalnızca boş ve yerel loopback PostgreSQL'de kullanılmak üzere tasarlanmıştır; remote/managed DB'ye uygulanmamalıdır.
-- Bu sebeple migration uygulanmadı. Önce migration geçmişi ve canonical baseline local izole testte oluşturulup doğrulanmalı; sonra staging/preview branch üzerinde test edilmeli; son olarak Production'a ayrı onayla taşınmalıdır.
+- Neon Production dalı doğrudan sorguyla doğrulandı: public şemada **0 tablo**; Production'a migration uygulanmadı.
+- Neon Preview dalında `0_init` + yedi artımlı migration uygulandı; 59 base table, 2 view ve sekiz tamamlanmış Prisma migration kaydı doğrulandı.
+- Preview'da `DesignerProfile`, `DesignerSubmission`, `DesignerSubmissionAsset`, `DesignerReviewEvent` tabloları mevcut; kullanıcı/ürün/tasarımcı seed verisi eklenmedi.
+- `DATABASE_URL` hem Vercel Production hem ilgili feature Preview ortamları için encrypted variable olarak kaydedildi; sırlar dokümana konulmaz.
+- Canonical `0_init` CI tarafından `schema.prisma` üzerinden üretildi; tarihsel migration'lar silinmedi veya yeniden yazılmadı.
+- Disposable PostgreSQL 17 üzerinde sekiz migration tam olarak test edildi. Preview migration işlemi sadece preview branch'e uygulandı.
 
 
-### 2026-12-14 doğrulanmış P0 sonuçları
+### 2026-12-14 doğrulanmış P0/P2 sonuçları
 
-- Feature branch CI run: `49193323848` — **success**.
-- TypeScript kaynak sözdizimi taraması: 156 dosya geçti.
-- Prisma şeması geçerli.
-- Canonical `0_init` + altı migration tek kullanımlık PostgreSQL 17 veritabanında uygulandı; migration status up to date; gerekli tablolar doğrulandı.
-- API, domain ve worker test adımları geçti; tüm monorepo build'i geçti.
-- Neon Preview dalında 55 temel tablo, 2 view ve 7 Prisma migration kaydı doğrulandı. Preview başlangıç verisinde 0 ürün ve 0 kullanıcı var.
-- Vercel Preview'da `/api/v1/health/ready` 200 ve `/api/v1/products` 200 boş katalog sonucu veriyor. Bu, API'nin veritabanını okuduğunu kanıtlar; gerçek checkout/ödeme E2E'sini kanıtlamaz.
-- Production DB'ye migration uygulanmadı; Production deploy yapılmadı.
+- Son tamamlanmış yeşil CI: `49195522650` — **success**. Kaynak sözdizimi, Prisma validate, disposable PostgreSQL 17'de sekiz migration, API/domain/worker testleri ve tüm workspace build'i geçti.
+- Sonrasında yalnızca tasarımcı fiyat placeholder/error metni düzeltildi; bu son commit için CI run `49196001261` kontrol aşamasındaydı. Önceki yeşil CI sonucu bu son metin commit'ine otomatik atfedilmemelidir.
+- API runtime asset kopyalama düzeltmesi CI build'inde doğrulandı; daha önceki Preview API health/readiness 200 dönmüştü.
+- Tasarımcı API profili/başvurusu/taslak uçları, mevcut müşteri oturumuna bağlı, owner-scoped şekilde eklendi.
+- Tasarımcı tanıtım, başvuru ve özel panel sayfaları eklendi; dosya yükleme, AI inceleme, yönetici onayı, üretim ve ödeme uçları henüz yok.
+- Birim ekonomi motoru BigInt/minor-unit tabanlıdır; beş paylaşım modeli için testler geçti. Sipariş muhasebe snapshot'ı, ledger ve payout entegrasyonu yok.
+- Neon Preview: 59 base table + 2 view; 8 migration kaydı; ürün/kullanıcı/tasarımcı sayıları 0.
+- Neon Production: 0 table; migration yok; production deployment veya merge yapılmadı.
+- Vercel günlük 100 deployment API kotası aşıldığı için güncel feature Preview deploy'u 402 `api-deployments-free-per-day` ile reddedildi. Bu nedenle güncel tasarımcı sayfalarının Vercel üzerinde HTTP/E2E doğrulaması henüz yapılamadı.
 
 ## 3. P0 — çalışma zamanı ve güvenli veri temeli
 
@@ -74,10 +76,10 @@
 
 ## 5. P2 — üretim ve tasarımcı platformu
 
-Mevcut `User`/müşteri kimliği üzerine ayrı tasarımcı profili bağlanır; ikinci bir kimlik sistemi yaratılmaz.
+**İlk dilim uygulanmıştır:** mevcut `Customer` kimliğine one-to-one `DesignerProfile` bağlandı; ayrı giriş/parola sistemi kurulmadı. Tasarım başvurusu, asset metadata, review event tabloları; owner-scoped API, tasarımcı tanıtım/başvuru/panel UI ve draft oluşturma eklendi. PENDING profil taslak oluşturabilir; ACTIVE yönetici onayı olmadan resmi gönderim kapalıdır. Dosya yükleme, malware scan, AI triyaj ve admin karar uçları henüz yoktur.
 
-Önerilen iş alanları (önce domain tasarımı ve migration planı; sonra modüller):
-- DesignerProfile, DesignerApplication/Submission, SubmissionAsset, DesignReview, DesignReviewEvent.
+Önerilen sonraki iş alanları (önce domain tasarımı ve migration planı; sonra modüller):
+- DesignerProfile, DesignerSubmission, DesignerSubmissionAsset, DesignerReviewEvent (ilk dilim mevcut); sonraki: DesignerOffer/Quote, AgreementVersion, DesignLicenseGrant.
 - DesignerOffer/Quote, AgreementVersion, DesignLicenseGrant, DesignerBrandOption.
 - ProductionPartner, Supplier, Material, BOM, Prototype, ProductionOrder, ProductionOrderLine, QualityInspection, DefectRecord.
 - ProductCostVersion, RevenueShareRuleVersion, DesignerEarningLedger, PayoutRequest, PayoutBatch, PayoutLine.
@@ -89,6 +91,8 @@ Tasarım gönderim akışı: draft → submitted → AI triage → human review 
 AI yalnızca eksik/spam/teknik/IP risk sinyali ve özet üretir. Telif sahipliği, marka benzerliği, nihai kabul ve üretim kararı insanda kalır.
 
 ## 6. P3 — sürümlü fiyatlama ve hakediş
+
+**İlk bağımsız hesaplama motoru eklendi:** `packages/domain/src/designer-pricing.ts`; bigint/minor-unit kullanır, KDV'yi hasılattan ayırır, müşteri kargosunu ikinci kez kesmez, %5 depo/çalışan varsayılanını ve beş paylaşım modelini destekler. Bu henüz sipariş, sözleşme, hakediş defteri veya payout ile bağlı muhasebe değildir.
 
 - Para hesapları kayan nokta ile yapılmaz: minor-unit integer/BigInt ve deterministik yuvarlama kullanılır.
 - Fiyat/vergilendirme/kargo/ödeme sağlayıcı fee tarifeleri ve gelir paylaşım koşulları sürümlenir.
@@ -140,13 +144,20 @@ Bir modül ancak aşağıdakiler sağlanırsa `Tamamlandı` kabul edilir:
 8. Ticari, vergi, hukuki veya üçüncü taraf onayı gereken alanlar imzalı/onaylı.
 9. Production deployment için ayrıca kullanıcı onayı alındı.
 
+
+### Vercel Preview kota blokajı (2026-12-14)
+
+- Güncel feature dalı için yeni Vercel Preview deployment API çağrısı, günlük 100 deployment kotası dolduğu için HTTP 402 `api-deployments-free-per-day` döndürdü (retryAfter 24 saat).
+- Çalışma ortamında Vercel CLI / kullanıcı CLI oturumu bulunmadığı için eşdeğer CLI dağıtımı yapılamadı. Plan/ücret değişikliği kullanıcı izni olmadan yapılmadı.
+- Önceki Preview deployment'ındaki API health ve boş katalog yanıtları, güncel tasarımcı UI'sinin o deployment'ta bulunduğu anlamına gelmez.
+
 ## 10. Açık riskler / blokajlar
 
-- API runtime asset copy fix, Preview üzerinde henüz doğrulanmadı.
-- PostgreSQL public schema boş; API readiness ve tüm DB özellikleri baseline/migration olmadan çalışmaz.
+- API runtime asset copy fix CI build'inde doğrulandı; güncel feature deployment'ı Vercel kotası nedeniyle henüz yayınlanamadı.
+- Neon Production şeması boş ve migration bekliyor; Preview ise sekiz migration ve 59 base table ile hazır.
 - Admin UI placeholder; gerçek katalog/sipariş/finans modülleri tamamlanmadı.
-- Tasarımcı/pazaryeri/üretim/royalty modülleri henüz mevcut değil.
+- Tasarımcı profil/başvuru/taslak ve unit-economics ilk dilimi eklendi; AI, dosya deposu, admin review, lisans, üretim, ledger/payout, reklam modülleri açık.
 - Ödeme sağlayıcı merchant credentials, sandbox verification, production acceptance yok.
 - Kargo, transactional email, Sentry, GA4 ve özel alan adı henüz entegre/verified değil.
 - Gerçek ürün görselleri, ürün verisi, üretim partnerleri, BOM ve maliyet tabloları yok.
-- Browser-driven E2E, visual regression, gerçek cihaz/mobile, accessibility/performance audit henüz tamamlanmadı.
+- Güncel feature için browser-driven E2E, visual regression, gerçek cihaz/mobile, accessibility/performance ve security penetration audit henüz tamamlanmadı (Vercel quota blokajı).
