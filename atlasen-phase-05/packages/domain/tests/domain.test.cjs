@@ -265,3 +265,154 @@ test('multi-warehouse allocation rejects inconsistent balances', () => {
     { warehouseId: 'w-a', warehouseCode: 'A', countryCode: 'TR', priority: 1, onHand: 2, reserved: 2, quarantined: 1 },
   ], 'TR', 1), (error) => error instanceof domain.InventoryAllocationError && error.code === 'INVALID_BALANCE');
 });
+
+
+const designerBase = {
+  currency: TRY,
+  merchandiseGrossMinor: 100_000n,
+  merchandiseTaxMinor: 0n,
+  customerShippingGrossMinor: 10_000n,
+  shippingTaxMinor: 0n,
+  shippingCostMinor: 20_000n,
+  productionCostMinor: 30_000n,
+  packagingCostMinor: 0n,
+  paymentFeeBaseMinor: 110_000n,
+  paymentFeeBps: 200,
+  paymentFixedFeeMinor: 0n,
+  warehouseStaffBps: 500,
+  returnReserveBps: 300,
+  actualAdSpendMinor: 5_000n,
+  otherActualCostsMinor: 5_000n,
+};
+
+test('designer pricing excludes tax, avoids double-deducting customer-paid shipping and separates reserve from actual costs', () => {
+  const result = domain.calculateDesignerUnitEconomics({
+    ...designerBase,
+    merchandiseGrossMinor: 112_000n,
+    merchandiseTaxMinor: 12_000n,
+    customerShippingGrossMinor: 11_000n,
+    shippingTaxMinor: 1_000n,
+    paymentFeeBaseMinor: 123_000n,
+    shareModel: { type: 'SALES_COMMISSION', atlasenCommissionBps: 1_000 },
+  });
+  assert.equal(result.netMerchandiseRevenue.amountMinor, 100_000n);
+  assert.equal(result.netShippingRevenue.amountMinor, 10_000n);
+  assert.equal(result.totalNetRevenue.amountMinor, 110_000n);
+  assert.equal(result.shippingSubsidy.amountMinor, 10_000n);
+  assert.equal(result.warehouseAndStaffCost.amountMinor, 5_000n);
+  assert.equal(result.returnReserveHeld.amountMinor, 3_000n);
+  assert.equal(result.paymentProcessingFeeEstimate.amountMinor, 2_460n);
+  assert.equal(result.designerEarning.amountMinor, 39_540n);
+  assert.equal(result.atlasenNetAllocation.amountMinor, 10_000n);
+});
+
+test('designer pricing defaults warehouse and staff allocation to five percent of net merchandise revenue', () => {
+  const { warehouseAndStaffCost } = domain.calculateDesignerUnitEconomics({
+    ...designerBase,
+    warehouseStaffBps: undefined,
+    returnReserveBps: 0,
+    actualAdSpendMinor: 0n,
+    otherActualCostsMinor: 0n,
+    shareModel: { type: 'NET_REVENUE_SHARE', designerShareBps: 5_000 },
+  });
+  assert.equal(warehouseAndStaffCost.amountMinor, 5_000n);
+});
+
+test('designer pricing supports net distributable revenue share', () => {
+  const result = domain.calculateDesignerUnitEconomics({
+    ...designerBase,
+    shareModel: { type: 'NET_REVENUE_SHARE', designerShareBps: 6_000 },
+  });
+  assert.equal(result.distributableBeforeRevenueShare.amountMinor, 49_800n);
+  assert.equal(result.designerEarning.amountMinor, 29_880n);
+  assert.equal(result.atlasenNetAllocation.amountMinor, 19_920n);
+});
+
+test('fixed designer royalty remains payable under the agreed model and exposes an ATLASEN loss', () => {
+  const result = domain.calculateDesignerUnitEconomics({
+    ...designerBase,
+    shareModel: { type: 'FIXED_ROYALTY', fixedRoyaltyMinor: 60_000n },
+  });
+  assert.equal(result.designerEarning.amountMinor, 60_000n);
+  assert.equal(result.atlasenNetAllocation.amountMinor, -10_200n);
+  assert.equal(result.atlasenLoss.amountMinor, 10_200n);
+  assert.equal(result.atlasenProfit.amountMinor, 0n);
+});
+
+test('designer pricing supports a per-sale license fee plus a revenue royalty', () => {
+  const result = domain.calculateDesignerUnitEconomics({
+    ...designerBase,
+    shareModel: { type: 'LICENSE_PLUS_ROYALTY', perSaleLicenseMinor: 1_000n, royaltyBps: 500 },
+  });
+  assert.equal(result.designerEarning.amountMinor, 6_000n);
+});
+
+test('designer pricing supports a fixed amount plus a custom revenue share', () => {
+  const result = domain.calculateDesignerUnitEconomics({
+    ...designerBase,
+    shareModel: { type: 'CUSTOM', fixedDesignerMinor: 1_000n, designerShareBps: 5_000 },
+  });
+  assert.equal(result.designerEarning.amountMinor, 25_900n);
+});
+
+test('designer pricing rounds estimated expense allocations up and variable shares down', () => {
+  const result = domain.calculateDesignerUnitEconomics({
+    ...designerBase,
+    merchandiseGrossMinor: 101n,
+    customerShippingGrossMinor: 0n,
+    shippingCostMinor: 0n,
+    productionCostMinor: 0n,
+    paymentFeeBaseMinor: 0n,
+    paymentFeeBps: 0,
+    warehouseStaffBps: 500,
+    returnReserveBps: 500,
+    actualAdSpendMinor: 0n,
+    otherActualCostsMinor: 0n,
+    shareModel: { type: 'NET_REVENUE_SHARE', designerShareBps: 5_000 },
+  });
+  assert.equal(result.warehouseAndStaffCost.amountMinor, 1n);
+  assert.equal(result.returnReserveHeld.amountMinor, 1n);
+  assert.equal(result.distributableBeforeRevenueShare.amountMinor, 99n);
+  assert.equal(result.designerEarning.amountMinor, 49n);
+});
+
+test('designer pricing does not charge shipping subsidy when customer net shipping covers carrier cost', () => {
+  const result = domain.calculateDesignerUnitEconomics({
+    ...designerBase,
+    customerShippingGrossMinor: 20_000n,
+    shippingCostMinor: 20_000n,
+    shippingTaxMinor: 0n,
+    returnReserveBps: 0,
+    actualAdSpendMinor: 0n,
+    otherActualCostsMinor: 0n,
+    shareModel: { type: 'NET_REVENUE_SHARE', designerShareBps: 5_000 },
+  });
+  assert.equal(result.shippingSubsidy.amountMinor, 0n);
+});
+
+test('designer pricing never returns negative designer earnings for percentage share models', () => {
+  const result = domain.calculateDesignerUnitEconomics({
+    ...designerBase,
+    productionCostMinor: 200_000n,
+    shareModel: { type: 'NET_REVENUE_SHARE', designerShareBps: 5_000 },
+  });
+  assert.equal(result.designerEarning.amountMinor, 0n);
+  assert.ok(result.atlasenLoss.amountMinor > 0n);
+});
+
+test('designer pricing validates taxes, negative costs and basis-point rates', () => {
+  assert.throws(() => domain.calculateDesignerUnitEconomics({
+    ...designerBase,
+    merchandiseTaxMinor: 100_001n,
+    shareModel: { type: 'SALES_COMMISSION', atlasenCommissionBps: 1_000 },
+  }), /Merchandise tax cannot exceed/);
+  assert.throws(() => domain.calculateDesignerUnitEconomics({
+    ...designerBase,
+    productionCostMinor: -1n,
+    shareModel: { type: 'SALES_COMMISSION', atlasenCommissionBps: 1_000 },
+  }), /productionCostMinor cannot be negative/);
+  assert.throws(() => domain.calculateDesignerUnitEconomics({
+    ...designerBase,
+    shareModel: { type: 'SALES_COMMISSION', atlasenCommissionBps: 10_001 },
+  }), /between 0 and 10,000/);
+});
