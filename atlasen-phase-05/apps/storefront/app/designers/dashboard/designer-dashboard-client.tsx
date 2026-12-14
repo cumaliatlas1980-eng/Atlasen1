@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import styles from '../designer-pages.module.css';
 
 type Profile = { id: string; handle: string; displayName: string; status: string; applicationReviewNote?: string | null };
-type Submission = { id: string; submissionNumber: string; title: string; status: string; aiReviewStatus: string; createdAt: string };
+type Submission = { id: string; submissionNumber: string; title: string; status: string; aiReviewStatus: string; createdAt: string; assets?: Array<{ id: string; originalFilename: string; contentType: string; sizeBytes: string; scanStatus: string; createdAt: string }> };
 
 async function readObject(response: Response): Promise<Record<string, unknown>> {
   try {
@@ -45,6 +45,7 @@ export function DesignerDashboardClient({ apiBase }: { apiBase: string | null })
   const [submissions, setSubmissions] = useState<Submission[]>([]);
   const [message, setMessage] = useState('');
   const [saving, setSaving] = useState(false);
+  const [uploadingSubmissionId, setUploadingSubmissionId] = useState<string | null>(null);
   const [title, setTitle] = useState('');
   const [categoryCode, setCategoryCode] = useState('apparel');
   const [shortDescription, setShortDescription] = useState('');
@@ -88,6 +89,41 @@ export function DesignerDashboardClient({ apiBase }: { apiBase: string | null })
   useEffect(() => { void refresh(); }, [refresh]);
 
   async function createDraft(event: React.FormEvent<HTMLFormElement>) {
+  async function uploadAsset(event: React.FormEvent<HTMLFormElement>, submissionId: string) {
+    event.preventDefault();
+    if (!apiBase || uploadingSubmissionId) return;
+    const formElement = event.currentTarget;
+    const fileInput = formElement.querySelector<HTMLInputElement>('input[type="file"]');
+    const file = fileInput?.files?.[0];
+    if (!file) { setMessage('Önce bir görsel dosyası seç.'); return; }
+    if (file.size > 10 * 1024 * 1024) { setMessage('Dosya en fazla 10 MB olabilir.'); return; }
+
+    const body = new FormData();
+    body.append('file', file);
+    setUploadingSubmissionId(submissionId);
+    setMessage('');
+    try {
+      const response = await fetch(`${apiBase}/api/v1/designers/me/submissions/${encodeURIComponent(submissionId)}/assets`, {
+        method: 'POST',
+        credentials: 'include',
+        cache: 'no-store',
+        body,
+      });
+      const payload = await readObject(response);
+      if (!response.ok) {
+        setMessage(typeof payload.message === 'string' ? payload.message : 'Dosya güvenli depoya yüklenemedi.');
+        return;
+      }
+      if (fileInput) fileInput.value = '';
+      setMessage('Dosya özel depoya alındı. Güvenlik taraması tamamlanana kadar karantinada kalır ve incelemeye gönderilemez.');
+      await refresh();
+    } catch {
+      setMessage('Dosya yükleme servisine şu anda ulaşılamıyor.');
+    } finally {
+      setUploadingSubmissionId(null);
+    }
+  }
+
     event.preventDefault();
     if (!apiBase) return;
     setSaving(true);
@@ -158,6 +194,19 @@ export function DesignerDashboardClient({ apiBase }: { apiBase: string | null })
               <article className={styles.submissionRow} key={item.id}>
                 <div><strong>{item.title}</strong><small>{item.submissionNumber}</small></div>
                 <span className={styles.statusPill}>{statusText[item.status] ?? item.status}</span>
+                <div className={styles.assetWorkspace}>
+                  <div className={styles.assetHeader}><strong>Dosyalar</strong><span>{item.assets?.length ?? 0} / 10</span></div>
+                  {item.assets?.length ? <ul className={styles.assetList}>{item.assets.map((asset) => (
+                    <li key={asset.id}>
+                      <span>{asset.originalFilename}</span>
+                      <small className={styles.assetPending}>{asset.scanStatus === 'CLEAN' ? 'Güvenlik kontrolü temiz' : asset.scanStatus === 'QUARANTINED' ? 'Karantinada' : asset.scanStatus === 'REJECTED' ? 'Reddedildi' : 'Güvenlik taraması bekliyor'}</small>
+                    </li>
+                  ))}</ul> : <p className={styles.assetEmpty}>Henüz görsel eklenmedi.</p>}
+                  {['DRAFT', 'CHANGES_REQUESTED'].includes(item.status) ? <form className={styles.assetUploadForm} onSubmit={(event) => void uploadAsset(event, item.id)}>
+                    <label>JPG, PNG veya WebP görseli (en fazla 10 MB)<input type="file" name="file" accept="image/jpeg,image/png,image/webp" required disabled={uploadingSubmissionId !== null} /></label>
+                    <button className={styles.formButton} type="submit" disabled={uploadingSubmissionId !== null || !apiBase}>{uploadingSubmissionId === item.id ? 'Yükleniyor…' : 'Özel depoya yükle'}</button>
+                  </form> : null}
+                </div>
               </article>
             ))}
           </div>
