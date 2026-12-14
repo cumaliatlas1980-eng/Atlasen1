@@ -2,23 +2,23 @@
 
 - Güncelleme: 2026-12-14
 - Çalışma dalı: `feature/atlasen-ultimate-foundation`
-- Git tree SHA: `87117554bc04e2e83fdfe39752597f79de0c9546a2a2ed1bd43bc86016e44e93`
-- Git ağacındaki toplam dosya: **330**
-- Otomatik audit envanterine alınan metin dosyası: **327** (arşiv/ikili dosyalar ve tarama kapsamı dışında kalan dosyalar hariç).
-- Bu kayıt dosyası bir denetim envanteridir. `İncelenmedi` durumundaki hiçbir dosya incelenmiş kabul edilmez.
-- Otomatik tarama insan incelemesi, bağımlılık denetimi, tarayıcı testleri veya penetrasyon testinin yerine geçmez.
+- Git tree SHA: `79b53d81dc95c0630073fe8efde0aa9275d680700d12e5e362c821dcf0a90ca8`
+- Git ağacındaki toplam dosya: **332**
+- Otomatik audit envanterinin beklenen sayısı: **329** (arşiv/ikili dosyalar ve üretilen iki rapor hariç).
+- Bu kayıt dosyası bir envanterdir. `İncelenmedi` durumundaki hiçbir dosya incelenmiş kabul edilmez.
+- Otomatik tarama insan incelemesi, bağımlılık denetimi, tarayıcı testi veya penetrasyon testinin yerine geçmez.
 - Hassas anahtarlar ve bağlantı sırları bu kayıtta tutulmaz.
 
 ## Dosya türleri
 
 | Tür | Sayı |
 |---|---:|
-| `ts` | 125 |
+| `ts` | 126 |
 | `md` | 63 |
 | `tsx` | 42 |
 | `cjs` | 33 |
+| `sql` | 18 |
 | `json` | 18 |
-| `sql` | 17 |
 | `css` | 13 |
 | `sh` | 4 |
 | `yml` | 2 |
@@ -40,25 +40,27 @@
 | Alan | Sayı |
 |---|---:|
 | apps/admin | 9 |
-| apps/api | 124 |
+| apps/api | 125 |
 | apps/storefront | 62 |
 | apps/worker | 7 |
 | Test/spec dosyaları | 32 |
 | Yerel görsel/font/video dosyaları | 0 |
 
-## Denetim kapsamı
+## Tamamlanan otomatik kontroller
 
-### Tamamlanan otomatik kontroller
-
-- 156 TypeScript/TSX kaynak dosyasında sözdizimi taraması geçti. Bu kontrol tam TypeScript tip denetimi değildir.
+- TypeScript kaynak sözdizimi taraması geçti; bu tek başına tam semantik TypeScript denetimi değildir.
 - Prisma şeması doğrulandı.
-- Canonical `0_init` ve yedi artımlı migration (toplam sekiz) geçici PostgreSQL 17 veritabanında uygulandı.
-- Kritik tablo kontrolü ve sekiz tamamlanmış migration geçmişi kaydı doğrulandı.
+- Canonical `0_init` ve sekiz artımlı migration (toplam dokuz) tek kullanımlık PostgreSQL 17 veritabanında uygulandı.
+- Kritik tablo kontrolü ve dokuz tamamlanmış migration geçmişi kaydı doğrulandı.
 - API, domain ve worker test paketleri geçti.
 - Tüm workspace build'i geçti.
-- Statik güvenlik taraması 327 dosyada tanımlı sezgisel pattern'ler için 0 bulgu verdi. Bu, güvenlik açığı olmadığına dair kanıt değildir.
+- Son tamamlanmış yeşil GitHub Actions run: `49196877567` — success.
+- Son CI audit taraması sezgisel pattern setiyle çalışır; sıfır bulgu güvenlik garantisi değildir.
+- Neon Preview: 59 base table + 2 view; dokuz migration tamam. Production DB: sıfır tablo, migration yok.
 
-### Dosya bazlı takip
+## Dosya bazlı takip
+
+Her dosya için durum ayrı tutulur. Build'in geçmesi, bir dosyanın kullanıcı akışının E2E doğrulandığı anlamına gelmez.
 
 | Dosya | Durum |
 |---|---|
@@ -101,12 +103,12 @@
 | `atlasen-phase-05/apps/admin/tsconfig.json` | İncelenmedi |
 | `atlasen-phase-05/apps/api/Dockerfile` | İncelenmedi |
 | `atlasen-phase-05/apps/api/nest-cli.json` | İncelenmedi |
-| `atlasen-phase-05/apps/api/package.json` | Düzeltildi / test edildi |
-| `atlasen-phase-05/apps/api/scripts/copy-runtime-assets.cjs` | Düzeltildi / test edildi |
-| `atlasen-phase-05/apps/api/src/app.module.ts` | İncelendi |
+| `atlasen-phase-05/apps/api/package.json` | Düzeltildi |
+| `atlasen-phase-05/apps/api/scripts/copy-runtime-assets.cjs` | Düzeltildi |
+| `atlasen-phase-05/apps/api/src/app.module.ts` | Düzeltildi |
 | `atlasen-phase-05/apps/api/src/main.ts` | İncelendi |
-| `atlasen-phase-05/apps/api/src/modules/admin-auth/admin-access.policy.ts` | İncelenmedi |
-| `atlasen-phase-05/apps/api/src/modules/admin-auth/admin-auth.module.ts` | İncelenmedi |
+| `atlasen-phase-05/apps/api/src/modules/admin-auth/admin-access.policy.ts` | Düzeltildi |
+| `atlasen-phase-05/apps/api/src/modules/admin-auth/admin-auth.module.ts` | Düzeltildi |
 | `atlasen-phase-05/apps/api/src/modules/admin-auth/admin-auth.types.ts` | İncelenmedi |
 | `atlasen-phase-05/apps/api/src/modules/admin-auth/admin-permission.guard.ts` | İncelendi |
 | `atlasen-phase-05/apps/api/src/modules/admin-auth/admin-permissions.decorator.ts` | İncelenmedi |
@@ -119,7 +121,7 @@
 | `atlasen-phase-05/apps/api/src/modules/auth/auth.service.spec.ts` | İncelenmedi |
 | `atlasen-phase-05/apps/api/src/modules/auth/auth.service.ts` | İncelenmedi |
 | `atlasen-phase-05/apps/api/src/modules/auth/auth.types.ts` | İncelenmedi |
-| `atlasen-phase-05/apps/api/src/modules/auth/customer-session.guard.ts` | İncelenmedi |
+| `atlasen-phase-05/apps/api/src/modules/auth/customer-session.guard.ts` | İncelendi |
 | `atlasen-phase-05/apps/api/src/modules/auth/origin.guard.ts` | İncelendi |
 | `atlasen-phase-05/apps/api/src/modules/auth/private-response.ts` | İncelenmedi |
 | `atlasen-phase-05/apps/api/src/modules/auth/proxy-policy.ts` | İncelenmedi |
@@ -156,6 +158,12 @@
 | `atlasen-phase-05/apps/api/src/modules/customers/membership-policy.ts` | İncelenmedi |
 | `atlasen-phase-05/apps/api/src/modules/customers/shipment-tracking.policy.ts` | İncelenmedi |
 | `atlasen-phase-05/apps/api/src/modules/database/database.module.ts` | İncelendi |
+| `atlasen-phase-05/apps/api/src/modules/designers/admin-designer.controller.ts` | Düzeltildi |
+| `atlasen-phase-05/apps/api/src/modules/designers/designer.controller.ts` | Düzeltildi |
+| `atlasen-phase-05/apps/api/src/modules/designers/designer.dto.ts` | Düzeltildi |
+| `atlasen-phase-05/apps/api/src/modules/designers/designer.module.ts` | Düzeltildi |
+| `atlasen-phase-05/apps/api/src/modules/designers/designer.policy.ts` | Düzeltildi |
+| `atlasen-phase-05/apps/api/src/modules/designers/designer.service.ts` | Düzeltildi |
 | `atlasen-phase-05/apps/api/src/modules/health/health.controller.ts` | İncelendi |
 | `atlasen-phase-05/apps/api/src/modules/health/health.module.ts` | İncelendi |
 | `atlasen-phase-05/apps/api/src/modules/inventory/inventory.controller.ts` | İncelenmedi |
@@ -195,20 +203,21 @@
 | `atlasen-phase-05/apps/api/src/modules/wishlist/wishlist.policy.ts` | İncelenmedi |
 | `atlasen-phase-05/apps/api/src/modules/wishlist/wishlist.service.ts` | İncelenmedi |
 | `atlasen-phase-05/apps/api/tests/address-policy.test.cjs` | İncelenmedi |
-| `atlasen-phase-05/apps/api/tests/admin-access-policy.test.cjs` | İncelenmedi |
+| `atlasen-phase-05/apps/api/tests/admin-access-policy.test.cjs` | Test edildi |
 | `atlasen-phase-05/apps/api/tests/auth-cookies.test.cjs` | İncelenmedi |
 | `atlasen-phase-05/apps/api/tests/cart-cookie.test.cjs` | İncelenmedi |
 | `atlasen-phase-05/apps/api/tests/cart-policy.test.cjs` | İncelenmedi |
 | `atlasen-phase-05/apps/api/tests/catalog-query-policy.test.cjs` | İncelenmedi |
 | `atlasen-phase-05/apps/api/tests/consent-cookie.test.cjs` | İncelenmedi |
 | `atlasen-phase-05/apps/api/tests/consent-policy.test.cjs` | İncelenmedi |
+| `atlasen-phase-05/apps/api/tests/designer-policy.test.cjs` | Test edildi |
 | `atlasen-phase-05/apps/api/tests/membership-policy.test.cjs` | İncelenmedi |
 | `atlasen-phase-05/apps/api/tests/payment-policy.test.cjs` | İncelenmedi |
 | `atlasen-phase-05/apps/api/tests/paytr-crypto.test.cjs` | İncelenmedi |
 | `atlasen-phase-05/apps/api/tests/private-response.test.cjs` | İncelenmedi |
 | `atlasen-phase-05/apps/api/tests/product-fit-policy.test.cjs` | İncelenmedi |
 | `atlasen-phase-05/apps/api/tests/proxy-policy.test.cjs` | İncelenmedi |
-| `atlasen-phase-05/apps/api/tests/return-policy.test.cjs` | Düzeltildi / test edildi |
+| `atlasen-phase-05/apps/api/tests/return-policy.test.cjs` | Düzeltildi |
 | `atlasen-phase-05/apps/api/tests/return-selection-policy.test.cjs` | İncelenmedi |
 | `atlasen-phase-05/apps/api/tests/review-policy.test.cjs` | İncelenmedi |
 | `atlasen-phase-05/apps/api/tests/shipment-tracking-policy.test.cjs` | İncelenmedi |
@@ -238,6 +247,12 @@
 | `atlasen-phase-05/apps/storefront/app/contact/page.tsx` | İncelenmedi |
 | `atlasen-phase-05/apps/storefront/app/cookie-consent.css` | İncelenmedi |
 | `atlasen-phase-05/apps/storefront/app/cookie-consent.tsx` | İncelenmedi |
+| `atlasen-phase-05/apps/storefront/app/designers/apply/designer-apply-client.tsx` | Düzeltildi |
+| `atlasen-phase-05/apps/storefront/app/designers/apply/page.tsx` | Düzeltildi |
+| `atlasen-phase-05/apps/storefront/app/designers/dashboard/designer-dashboard-client.tsx` | Düzeltildi |
+| `atlasen-phase-05/apps/storefront/app/designers/dashboard/page.tsx` | Düzeltildi |
+| `atlasen-phase-05/apps/storefront/app/designers/designer-pages.module.css` | Düzeltildi |
+| `atlasen-phase-05/apps/storefront/app/designers/page.tsx` | Düzeltildi |
 | `atlasen-phase-05/apps/storefront/app/error.tsx` | İncelenmedi |
 | `atlasen-phase-05/apps/storefront/app/fit-guide/page.tsx` | İncelenmedi |
 | `atlasen-phase-05/apps/storefront/app/global-error.tsx` | İncelenmedi |
@@ -245,11 +260,11 @@
 | `atlasen-phase-05/apps/storefront/app/layout.tsx` | İncelendi |
 | `atlasen-phase-05/apps/storefront/app/loading.tsx` | İncelenmedi |
 | `atlasen-phase-05/apps/storefront/app/not-found.tsx` | İncelenmedi |
-| `atlasen-phase-05/apps/storefront/app/page.tsx` | İncelendi |
+| `atlasen-phase-05/apps/storefront/app/page.tsx` | Düzeltildi |
 | `atlasen-phase-05/apps/storefront/app/privacy/page.tsx` | İncelenmedi |
 | `atlasen-phase-05/apps/storefront/app/products/[slug]/page.tsx` | İncelendi |
 | `atlasen-phase-05/apps/storefront/app/products/catalog.css` | İncelenmedi |
-| `atlasen-phase-05/apps/storefront/app/products/page.tsx` | İncelendi |
+| `atlasen-phase-05/apps/storefront/app/products/page.tsx` | Düzeltildi |
 | `atlasen-phase-05/apps/storefront/app/returns/page.tsx` | İncelenmedi |
 | `atlasen-phase-05/apps/storefront/app/robots.ts` | İncelenmedi |
 | `atlasen-phase-05/apps/storefront/app/service-pages.css` | İncelenmedi |
@@ -274,7 +289,7 @@
 | `atlasen-phase-05/apps/storefront/tests/wishlist-contract.test.cjs` | İncelenmedi |
 | `atlasen-phase-05/apps/storefront/tsconfig.json` | İncelenmedi |
 | `atlasen-phase-05/apps/worker/package.json` | İncelenmedi |
-| `atlasen-phase-05/apps/worker/src/main.ts` | Düzeltildi / test edildi |
+| `atlasen-phase-05/apps/worker/src/main.ts` | Düzeltildi |
 | `atlasen-phase-05/apps/worker/src/outbox-policy.ts` | İncelenmedi |
 | `atlasen-phase-05/apps/worker/src/outbox-worker.ts` | İncelenmedi |
 | `atlasen-phase-05/apps/worker/tests/outbox-policy.test.cjs` | İncelenmedi |
@@ -330,7 +345,7 @@
 | `atlasen-phase-05/docs/security/WISHLIST_THREAT_MODEL.md` | İncelenmedi |
 | `atlasen-phase-05/package.json` | İncelenmedi |
 | `atlasen-phase-05/packages/database/package.json` | İncelendi |
-| `atlasen-phase-05/packages/database/prisma.config.ts` | Test edildi |
+| `atlasen-phase-05/packages/database/prisma.config.ts` | İncelendi |
 | `atlasen-phase-05/packages/database/prisma/migrations/0_init/migration.sql` | Test edildi |
 | `atlasen-phase-05/packages/database/prisma/migrations/20261212050000_order_reservation_expiry/migration.sql` | Test edildi |
 | `atlasen-phase-05/packages/database/prisma/migrations/20261212060000_market_shipping_tax_rules/migration.sql` | Test edildi |
@@ -338,11 +353,13 @@
 | `atlasen-phase-05/packages/database/prisma/migrations/20261212080000_admin_mfa_session_proof/migration.sql` | Test edildi |
 | `atlasen-phase-05/packages/database/prisma/migrations/20261212090000_shipment_item_delivery/migration.sql` | Test edildi |
 | `atlasen-phase-05/packages/database/prisma/migrations/20261212100000_return_and_fit_experience/migration.sql` | Test edildi |
-| `atlasen-phase-05/packages/database/prisma/migrations/migration_lock.toml` | Test edildi |
-| `atlasen-phase-05/packages/database/prisma/schema.prisma` | Test edildi |
+| `atlasen-phase-05/packages/database/prisma/migrations/20261214100000_designer_submission_foundation/migration.sql` | Test edildi |
+| `atlasen-phase-05/packages/database/prisma/migrations/20261214110000_designer_profile_review_note/migration.sql` | Test edildi |
+| `atlasen-phase-05/packages/database/prisma/migrations/migration_lock.toml` | Düzeltildi |
+| `atlasen-phase-05/packages/database/prisma/schema.prisma` | Düzeltildi |
 | `atlasen-phase-05/packages/database/prisma/sql/PRODUCT_REVIEWS_MIGRATION.sql` | İncelenmedi |
 | `atlasen-phase-05/packages/database/src/client.ts` | İncelendi |
-| `atlasen-phase-05/packages/database/src/index.ts` | İncelendi |
+| `atlasen-phase-05/packages/database/src/index.ts` | Düzeltildi |
 | `atlasen-phase-05/packages/database/src/outbox.ts` | İncelenmedi |
 | `atlasen-phase-05/packages/database/tsconfig.json` | İncelenmedi |
 | `atlasen-phase-05/packages/design-system/package.json` | İncelenmedi |
@@ -353,7 +370,8 @@
 | `atlasen-phase-05/packages/domain/package.json` | İncelendi |
 | `atlasen-phase-05/packages/domain/src/checkout-readiness.ts` | İncelenmedi |
 | `atlasen-phase-05/packages/domain/src/checkout.ts` | İncelenmedi |
-| `atlasen-phase-05/packages/domain/src/index.ts` | İncelendi |
+| `atlasen-phase-05/packages/domain/src/designer-pricing.ts` | Düzeltildi |
+| `atlasen-phase-05/packages/domain/src/index.ts` | Düzeltildi |
 | `atlasen-phase-05/packages/domain/src/inventory-allocation.ts` | İncelenmedi |
 | `atlasen-phase-05/packages/domain/src/inventory.ts` | İncelenmedi |
 | `atlasen-phase-05/packages/domain/src/market-shipping-tax.ts` | İncelenmedi |
@@ -362,10 +380,10 @@
 | `atlasen-phase-05/packages/domain/src/payment.ts` | İncelenmedi |
 | `atlasen-phase-05/packages/domain/src/pricing.ts` | İncelendi |
 | `atlasen-phase-05/packages/domain/src/referral.ts` | İncelenmedi |
-| `atlasen-phase-05/packages/domain/tests/domain.test.cjs` | İncelenmedi |
+| `atlasen-phase-05/packages/domain/tests/domain.test.cjs` | Test edildi |
 | `atlasen-phase-05/packages/domain/tsconfig.json` | İncelenmedi |
 | `atlasen-phase-05/pnpm-workspace.yaml` | İncelenmedi |
-| `atlasen-phase-05/scripts/audit-project.cjs` | Test edildi |
+| `atlasen-phase-05/scripts/audit-project.cjs` | İncelendi |
 | `atlasen-phase-05/scripts/database/POSTGRESQL_CATALOG_SEARCH_INDEXES.sql` | İncelenmedi |
 | `atlasen-phase-05/scripts/database/POSTGRESQL_CONSENT_DENIED_ENUM.sql` | İncelenmedi |
 | `atlasen-phase-05/scripts/database/POSTGRESQL_DOMAIN_INVARIANTS.sql` | İncelenmedi |
@@ -374,52 +392,30 @@
 | `atlasen-phase-05/scripts/database/POSTGRESQL_WISHLIST_INVARIANTS.sql` | İncelenmedi |
 | `atlasen-phase-05/scripts/verify-focused.sh` | İncelenmedi |
 | `atlasen-phase-05/scripts/verify-policy-only.sh` | İncelenmedi |
-| `atlasen-phase-05/scripts/verify-source-syntax.cjs` | Test edildi |
+| `atlasen-phase-05/scripts/verify-source-syntax.cjs` | İncelendi |
 | `atlasen-phase-05/tsconfig.base.json` | İncelenmedi |
 | `atlasen-phase-05/turbo.json` | İncelenmedi |
 | `atlasen-phase-05/vercel.json` | İncelendi |
 
+## 2026-12-14 uygulama dilimi
 
-## 2026-12-14 yeni denetim ve uygulama dilimi
+- API runtime asset kopyalama hatası düzeltildi; Preview API daha önce health/readiness 200 döndürdü. Güncel feature UI'si Vercel daily deployment quota nedeniyle henüz yayınlanmadı.
+- Tasarımcı profili/başvurusu/taslak API'si mevcut doğrulanmış müşteri oturumuna bağlandı; ayrı kimlik sistemi yok.
+- Tasarımcı başvuru, taslak ve panel sayfaları mağaza içine eklendi.
+- Admin başvuru ve konsept review uçları mevcut admin session/MFA/RBAC guard'larıyla eklendi. Yeni admin izinleri rollere varsayılan olarak verilmez.
+- Profil inceleme notu/tarihi/inceleyen alanları eklendi. Başvuru onayı profili ACTIVE yapar fakat public hale getirmez.
+- BigInt/minor-unit tabanlı beş model destekleyen tahminî designer unit economics motoru eklendi. Bu henüz sipariş muhasebesi, hakediş ledger'ı veya payout değildir.
+- Dosya yükleme, malware scan, AI triage, lisans/sözleşme, üretim, hakediş ledger'ı, ödeme ve admin UI tamamlanmadı.
 
-| Dosya / alan | Durum | Kanıt / not |
-|---|---|---|
-| `apps/api/src/modules/designers/designer.dto.ts` | Test edildi | DTO doğrulaması; metin/fiyat alanı sınırları |
-| `apps/api/src/modules/designers/designer.policy.ts` | Test edildi | Unicode normalizasyonu, kontrol karakteri temizliği ve alan doğrulama testleri |
-| `apps/api/src/modules/designers/designer.service.ts` | Build/test edildi | Mevcut müşteri hesabına bağlı profil ve yalnızca sahip olunan taslak sorguları |
-| `apps/api/src/modules/designers/designer.controller.ts` | Build/test edildi | Mevcut oturum guard'ı, same-origin mutasyon koruması ve rate limit |
-| `apps/api/src/modules/designers/designer.module.ts` | Build/test edildi | Ana Nest modülüne kayıt |
-| `apps/storefront/app/designers/page.tsx` | Build/test edildi | Tasarım & Üretim tanıtım sayfası |
-| `apps/storefront/app/designers/apply/page.tsx` | Build/test edildi | Tasarımcı başvuru sayfası |
-| `apps/storefront/app/designers/apply/designer-apply-client.tsx` | Build/test edildi | Mevcut müşteri oturumu ile profil başvurusu |
-| `apps/storefront/app/designers/dashboard/page.tsx` | Build/test edildi | Özel tasarımcı paneli |
-| `apps/storefront/app/designers/dashboard/designer-dashboard-client.tsx` | Build/test edildi | Sahibine ait taslak listesi ve taslak oluşturma |
-| `packages/domain/src/designer-pricing.ts` | Test edildi | BigInt/minor-unit birim ekonomi motoru; beş paylaşım modeli |
-| `packages/database/prisma/schema.prisma` | Test edildi | DesignerProfile, DesignerSubmission, Asset, ReviewEvent modelleri |
-| `packages/database/prisma/migrations/20261214100000_designer_submission_foundation/migration.sql` | Preview'da uygulandı | Yalnızca Neon Preview dalında; Production'a uygulanmadı |
-| `packages/database/prisma/migrations/0_init/migration.sql` | Test edildi | Mevcut şemadan canonical başlangıç şeması; tarihsel migration'lar korundu |
+## Canlı ortam ve sınırlar
 
-### 2026-12-14 CI ve veritabanı kanıtı
-
-- Son tamamlanmış yeşil GitHub Actions çalıştırması: `49195522650` — **success**. TypeScript kaynak sözdizimi, Prisma doğrulama, sekiz migration'ın disposable PostgreSQL 17'de uygulanması, API/domain/worker testleri ve tüm workspace build'i geçti.
-- Sonraki küçük fiyat örneği metni düzeltmesi commit'i `87117554bc04e2e83fdfe39752597f79de0c9546a2a2ed1bd43bc86016e44e93`; bu commit için CI çalıştırması `49196001261` kontrol sırasında çalışıyordu. Yeşil önceki commit ile son metin değişikliğini birbirine karıştırma.
-- Neon Preview: 59 base table + 2 view; sekiz migration kaydı tamamlandı; ürün, kullanıcı, tasarımcı ve tasarım başvurusu sayıları sıfır (test verisi eklenmedi).
-- Neon Production: 0 table; hiçbir migration uygulanmadı.
-- Vercel yeni Preview dağıtımı, günlük 100 API deployment kotası aşıldığından HTTP 402 `api-deployments-free-per-day` ile engellendi. Güncel tasarımcı arayüzü için yeni Vercel deployment ve canlı HTTP/E2E doğrulaması yapılamadı.
-- Önceki Preview deployment'ında API health/readiness ve boş katalog API'si 200 dönmüştü; bu eski deployment güncel tasarımcı UI'sinin canlıda olduğu anlamına gelmez.
-
-### Tasarımcı diliminin bilinçli olarak kapalı kalan güvenlik kapıları
-
-- Dosya yükleme ve başvuru gönderme, özel dosya deposu + MIME/içerik doğrulama + zararlı dosya taraması + CLEAN scan kaydı olmadan açılmaz.
-- Tasarımcı hesabı mevcut doğrulanmış müşteri oturumuna bağlanır; ayrı kullanıcı/parola altyapısı yoktur.
-- PENDING profil taslak oluşturabilir; yönetici ACTIVE onayı olmadan resmi incelemeye gönderemez.
-- AI sonucu nihai hukuki/telif kararı değildir; manuel yönetici incelemesi gerekli.
-- Lisans/sözleşme olmadan tasarım üretime veya satışa geçemez.
-- Finans motoru yalnızca tahminî birim ekonomi hesabıdır; sipariş snapshot, append-only hakediş defteri ve gerçek ödeme transferi henüz bağlı değildir.
+- `main` değişmedi. Hiçbir Production deploy/merge yapılmadı.
+- Production API health uçları 500; canlı checkout/ödeme kullanılabilir değil.
+- Vercel feature Preview deployment, günlük 100 API deployment kotası nedeniyle HTTP 402 ile engellendi; güncel feature UI için browser HTTP/E2E testi yapılamadı.
+- Production DB boş ve dokuz migration yalnız Preview'a uygulandı.
 
 ## Açık denetim işleri
 
-- Dosyaların önemli bir bölümü henüz semantik olarak satır satır insan incelemesinden geçmedi.
-- Görsel dosyası bulunmadığı için ürün medyası/CDN bağlantıları ayrı doğrulanmalı.
-- Tarayıcı tabanlı E2E, responsive cihaz matrisi, erişilebilirlik, performans ve görsel regresyon testleri henüz tamamlanmadı.
-- Tasarımcı profil/başvuru ve taslak API'si, temel tasarımcı arayüzleri ve birim ekonomi hesap motoru eklendi; dosya yükleme, AI inceleme, yönetici onayı, lisans/sözleşme, teklif, üretim, hakediş defteri, ödemeler ve sponsorlu yerleşimler henüz tamamlanmadı.
+- Dosyaların önemli bir kısmı hâlâ semantik olarak satır satır insan incelemesinden geçmedi.
+- Yerel medya dosyası yok; ürün görsel/CDN bağlantıları doğrulanmalı.
+- Güncel feature için browser E2E, mobil cihaz, erişilebilirlik, görsel regresyon, performans ve penetrasyon testleri tamamlanmadı.
