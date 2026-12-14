@@ -63,6 +63,8 @@ test('permission identifiers use a bounded dot-delimited namespace', () => {
 test('sensitive administrator actions require step-up permissions', () => {
   assert.equal(policy.requiresStepUpMfa(['payments.refund']), true);
   assert.equal(policy.requiresStepUpMfa(['roles.manage']), true);
+  assert.equal(policy.requiresStepUpMfa(['designers.applications.approve']), true);
+  assert.equal(policy.requiresStepUpMfa(['designers.submissions.review']), true);
   assert.equal(policy.requiresStepUpMfa(['orders.read']), false);
 });
 
