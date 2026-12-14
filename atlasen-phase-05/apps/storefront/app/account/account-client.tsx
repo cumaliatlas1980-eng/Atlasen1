@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
+import posthog from 'posthog-js';
 import { AccountResources } from './account-resources';
 import { AccountSessions } from './account-sessions';
 import { AccountWishlist } from './account-wishlist';
@@ -37,6 +38,9 @@ export function AccountClient({ apiBase }: { apiBase: string | null }) {
       const payload = await readJson(response);
       const account = payload.user as User | undefined;
       setUser(response.ok && account && typeof account.email === 'string' ? account : null);
+      if (response.ok && account && typeof account.id === 'string' && posthog.has_opted_in_capturing()) {
+        posthog.identify(account.id);
+      }
     } catch {
       setUser(null);
       setMessage('Kimlik doğrulama servisine şu anda ulaşılamıyor.');
@@ -82,6 +86,7 @@ export function AccountClient({ apiBase }: { apiBase: string | null }) {
         method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: '{}',
       });
       if (!response.ok) setMessage('Oturum kapatılamadı.');
+      else posthog.reset();
       await refreshSession();
     } catch {
       setMessage('Oturum servisine şu anda ulaşılamıyor.');
