@@ -294,7 +294,7 @@ model DesignerProfile {
   handle          String          @unique @db.VarChar(40)
   displayName     String          @db.VarChar(120)
   brandName       String?         @db.VarChar(120)
-  bio             String?         @db.VarChar(1_500)
+  bio             String?         @db.VarChar(1500)
   city            String?         @db.VarChar(120)
   portfolioUrl    String?         @db.VarChar(512)
   instagramUrl    String?         @db.VarChar(512)
@@ -369,7 +369,7 @@ model DesignerReviewEvent {
   actorUserId   String?            @db.Uuid
   actorType     String             @db.VarChar(24)
   eventCode     String             @db.VarChar(80)
-  note          String?            @db.VarChar(1_500)
+  note          String?            @db.VarChar(1500)
   metadata      Json?
   submission    DesignerSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
   createdAt     DateTime           @default(now())
