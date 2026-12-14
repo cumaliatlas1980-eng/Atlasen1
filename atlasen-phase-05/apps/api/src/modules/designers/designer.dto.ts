@@ -1,6 +1,16 @@
-import { IsIn, IsInt, IsOptional, IsString, Matches, Max, MaxLength, Min, MinLength, IsUrl } from 'class-validator';
+import {
+  ArrayMaxSize,
+  IsArray,
+  IsIn,
+  IsOptional,
+  IsString,
+  IsUrl,
+  Matches,
+  MaxLength,
+  MinLength,
+} from 'class-validator';
 
-const httpsUrlOptions = { require_protocol: true, protocols: ['https'] } as const;
+const httpsUrlOptions = { require_protocol: true, protocols: ['https'] };
 
 export class ApplyDesignerProfileDto {
   @IsString() @Matches(/^[a-zA-Z0-9][a-zA-Z0-9_-]{2,39}$/)
@@ -27,7 +37,7 @@ export class ApplyDesignerProfileDto {
   @IsOptional() @IsUrl(httpsUrlOptions) @MaxLength(512)
   websiteUrl?: string;
 
-  @IsOptional() @IsString({ each: true })
+  @IsOptional() @IsArray() @ArrayMaxSize(12) @IsString({ each: true })
   specialties?: string[];
 }
 
@@ -59,7 +69,7 @@ export class CreateDesignerSubmissionDto {
   @IsOptional() @IsString() @MaxLength(5_000)
   technicalNotes?: string;
 
-  @IsOptional() @Matches(/^\d{1,18}$/)
+  @IsOptional() @Matches(/^[1-9]\d{0,17}$/)
   proposedPriceMinor?: string;
 
   @IsOptional() @IsIn(['TRY'])
@@ -94,7 +104,7 @@ export class UpdateDesignerSubmissionDto {
   @IsOptional() @IsString() @MaxLength(5_000)
   technicalNotes?: string;
 
-  @IsOptional() @Matches(/^\d{1,18}$/)
+  @IsOptional() @Matches(/^[1-9]\d{0,17}$/)
   proposedPriceMinor?: string | null;
 
   @IsOptional() @IsIn(['TRY'])
