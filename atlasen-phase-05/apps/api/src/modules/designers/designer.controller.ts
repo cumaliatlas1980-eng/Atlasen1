@@ -109,7 +109,20 @@ export class DesignerController {
     @Param('assetId', new ParseUUIDPipe()) assetId: string,
   ) {
     const asset = await this.assets.getCleanAsset(request.auth!.customerId, submissionId, assetId);
-    return new StreamableFile(Readable.fromWeb(asset.stream), {
+    const nodeStream = Readable.from((async function* () {
+      const reader = asset.stream.getReader();
+      try {
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) return;
+          yield Buffer.from(value);
+        }
+      } finally {
+        reader.releaseLock();
+      }
+    })());
+
+    return new StreamableFile(nodeStream, {
       type: asset.contentType,
       disposition: `inline; filename*=UTF-8''${encodeURIComponent(asset.originalFilename)}`,
     });
