@@ -2,11 +2,22 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import type { ChangeEvent } from 'react';
+import posthog from 'posthog-js';
 
 type Preferences = { analytics: boolean; personalization: boolean; marketing: boolean };
 type ConsentPayload = Preferences & { hasDecision: boolean; policyVersion: string; essential: true };
 
 const DEFAULTS: Preferences = { analytics: false, personalization: false, marketing: false };
+
+function applyAnalyticsConsent(enabled: boolean, capturePageview = false) {
+  if (!process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN || !process.env.NEXT_PUBLIC_POSTHOG_HOST) return;
+  if (enabled) {
+    posthog.opt_in_capturing();
+    if (capturePageview) posthog.capture('$pageview');
+  } else {
+    posthog.opt_out_capturing();
+  }
+}
 
 function isConsentPayload(value: unknown): value is ConsentPayload {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
@@ -53,6 +64,7 @@ export function CookieConsent({ apiBase }: { apiBase: string | null }) {
       const payload = response.ok ? await readConsent(response) : null;
       if (!payload) throw new Error('Çerez tercihleri şu anda okunamıyor.');
       setPreferences({ analytics: payload.analytics, personalization: payload.personalization, marketing: payload.marketing });
+      applyAnalyticsConsent(payload.analytics, payload.analytics);
       setPolicyVersion(payload.policyVersion);
       setVisible(!payload.hasDecision);
       setMessage('');
@@ -79,6 +91,7 @@ export function CookieConsent({ apiBase }: { apiBase: string | null }) {
       const payload = response.ok ? await readConsent(response) : null;
       if (!payload) throw new Error('Tercihlerin kaydedilemedi. Lütfen yeniden dene.');
       setPreferences(next);
+      applyAnalyticsConsent(next.analytics, next.analytics);
       setPolicyVersion(payload.policyVersion);
       setVisible(false);
       setSettingsOpen(false);
