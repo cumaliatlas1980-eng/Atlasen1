@@ -263,7 +263,7 @@ export class DesignerService {
       await tx.designerReviewEvent.create({
         data: { submissionId: updated.id, actorUserId: userId, actorType: 'DESIGNER', eventCode: 'DRAFT_UPDATED' },
       });
-      return { ...updated, reviewedAt: updated.reviewedAt?.toISOString() ?? null, updatedAt: updated.updatedAt.toISOString() };
+      return { ...updated, updatedAt: updated.updatedAt.toISOString() };
     });
   }
 
@@ -374,7 +374,7 @@ export class DesignerService {
           metadata: { decision, status: nextStatus },
         },
       });
-      return { ...updated, updatedAt: updated.updatedAt.toISOString() };
+      return { ...updated, reviewedAt: updated.reviewedAt?.toISOString() ?? null, updatedAt: updated.updatedAt.toISOString() };
     });
   }
 
