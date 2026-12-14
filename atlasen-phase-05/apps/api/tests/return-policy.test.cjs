@@ -107,7 +107,9 @@ test('return workflow cannot approve, reject, ship, or refund without evidence',
 
 
 test('administrator return queue strictly bounds filters and pagination', () => {
-  assert.deepEqual(parseAdminReturnQueueQuery({}), { status: undefined, page: 1, pageSize: 20 });
+  const defaults = parseAdminReturnQueueQuery({});
+  assert.deepEqual(defaults, { page: 1, pageSize: 20 });
+  assert.equal(Object.hasOwn(defaults, 'status'), false);
   assert.deepEqual(parseAdminReturnQueueQuery({ status: 'REQUESTED', page: '2', pageSize: '50' }), { status: 'REQUESTED', page: 2, pageSize: 50 });
   assert.equal(parseAdminReturnQueueQuery({ status: 'UNKNOWN' }), null);
   assert.equal(parseAdminReturnQueueQuery({ page: '0' }), null);
