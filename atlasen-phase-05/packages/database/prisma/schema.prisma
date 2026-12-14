@@ -302,6 +302,9 @@ model DesignerProfile {
   specialties     String[]        @default([])
   status          DesignerStatus  @default(PENDING)
   isPublic        Boolean         @default(false)
+  applicationReviewNote String?    @db.VarChar(1500)
+  reviewedAt      DateTime?
+  reviewedByUserId String?         @db.Uuid
   customer        Customer        @relation(fields: [customerId], references: [id], onDelete: Restrict)
   submissions     DesignerSubmission[]
   createdAt       DateTime        @default(now())
