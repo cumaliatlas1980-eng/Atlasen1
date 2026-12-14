@@ -3,7 +3,7 @@ import { ApiCookieAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import type { Request, Response } from 'express';
 import { clearSessionCookie, setSessionCookie } from './auth.cookies';
-import { LoginDto } from './auth.dto';
+import { LoginDto, RegisterCustomerDto, ResendVerificationDto, VerifyEmailDto } from './auth.dto';
 import { AuthService } from './auth.service';
 import { CustomerSessionGuard } from './customer-session.guard';
 import { SameOriginMutationGuard } from './origin.guard';
@@ -13,6 +13,33 @@ import type { AuthenticatedRequest } from './auth.types';
 @Controller('auth')
 export class AuthController {
   constructor(private readonly auth: AuthService) {}
+
+  @Post('register')
+  @HttpCode(202)
+  @Throttle({ default: { limit: 3, ttl: 15 * 60_000 } })
+  @UseGuards(SameOriginMutationGuard)
+  @ApiOperation({ summary: 'Create a pending customer account and send a single-use email verification link' })
+  register(@Body() input: RegisterCustomerDto) {
+    return this.auth.register(input);
+  }
+
+  @Post('verify-email')
+  @HttpCode(200)
+  @Throttle({ default: { limit: 10, ttl: 15 * 60_000 } })
+  @UseGuards(SameOriginMutationGuard)
+  @ApiOperation({ summary: 'Verify a customer email using a single-use, hashed, expiring token' })
+  verifyEmail(@Body() input: VerifyEmailDto) {
+    return this.auth.verifyEmail(input.token);
+  }
+
+  @Post('resend-verification')
+  @HttpCode(202)
+  @Throttle({ default: { limit: 3, ttl: 15 * 60_000 } })
+  @UseGuards(SameOriginMutationGuard)
+  @ApiOperation({ summary: 'Resend a pending customer email verification link without revealing account existence' })
+  resendVerification(@Body() input: ResendVerificationDto) {
+    return this.auth.resendVerification(input.email);
+  }
 
   @Post('login')
   @HttpCode(200)
