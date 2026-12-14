@@ -5,6 +5,7 @@ import './products/catalog.css';
 import './cookie-consent.css';
 import './service-pages.css';
 import { CookieConsent } from './cookie-consent';
+import { StorefrontPageview } from '../components/analytics/storefront-pageview';
 import { getPublicApiOrigin } from '../lib/public-api';
 import { getStorefrontUrl } from '../lib/site-url';
 
@@ -26,5 +27,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#f2efe8' };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="tr"><body>{children}<CookieConsent apiBase={getPublicApiOrigin()} /></body></html>;
+  return <html lang="tr"><body>{children}<StorefrontPageview /><CookieConsent apiBase={getPublicApiOrigin()} /></body></html>;
 }
