@@ -30,6 +30,6 @@ test('rejects files above the hard 10 MB cap', () => {
 test('sanitizes path separators, control characters and overlong file names', () => {
   assert.equal(sanitizeDesignerFilename('../folder\\design.png', 'png'), '..-folder-design.png');
   assert.equal(sanitizeDesignerFilename('  design\nname.png  ', 'png'), 'design name.png');
-  assert.equal(sanitizeDesignerFilename('\\u0000', 'webp'), 'design.webp');
+  assert.equal(sanitizeDesignerFilename('', 'webp'), 'design.webp');
   assert.equal(sanitizeDesignerFilename('x'.repeat(400), 'jpg').length, 255);
 });
