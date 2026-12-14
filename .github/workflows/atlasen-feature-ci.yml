@@ -53,6 +53,9 @@ jobs:
       - name: Install workspace dependencies
         run: pnpm install --no-frozen-lockfile
 
+      - name: Verify TypeScript source syntax
+        run: pnpm verify:syntax
+
       - name: Validate Prisma schema
         run: pnpm --filter @atlasen/database db:validate
 
@@ -87,6 +90,10 @@ jobs:
             printf 'provider = "postgresql"\n' > "$MIGRATIONS_DIR/migration_lock.toml"
           fi
 
+      - name: Generate repository file inventory and static review
+        continue-on-error: true
+        run: pnpm audit:inventory
+
       - name: Build shared packages required by API tests
         run: |
           pnpm --filter @atlasen/domain build
@@ -111,9 +118,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add packages/database/prisma/migrations/0_init/migration.sql packages/database/prisma/migrations/migration_lock.toml
+          git add docs/audit/FILE_INVENTORY.csv docs/audit/SOURCE_SCAN_SUMMARY.md
           if git diff --cached --quiet; then
             echo "No new baseline file was generated."
             exit 0
           fi
-          git commit -m "Add canonical Prisma baseline without replacing historical migrations"
+          git commit -m "Add canonical Prisma baseline and reviewed repository audit inventory"
           git push origin "HEAD:${GITHUB_REF_NAME}"
