@@ -264,7 +264,8 @@ path,bytes,sha256
 "packages/domain/README.md",484,a0dd0b06737eed4d25ca68d3e06697552284f13a0ee9287e0b2870a3dcc52745
 "packages/domain/src/checkout-readiness.ts",781,f960977d4667b7729158d69d6dafc7a19066afc28a0ac54dd5556a33d99693a2
 "packages/domain/src/checkout.ts",1426,d0c774fa83032c159868399ac5d106465f86cdc62cf3b2193823c32f06803c66
-"packages/domain/src/index.ts",316,3b842f38d5ca1936c0b790d555bcd3d44b4c42a4df80389b390747cb1168187f
+"packages/domain/src/designer-pricing.ts",10837,60089ecefe3a1e13703561b90b2fe22364543cfc1c82527854dde4760ab7a4cb
+"packages/domain/src/index.ts",353,da46c7d63214f4e45a808a0ece85a94bdcdfdfb2d8294b3c31f1c8ce7b355eda
 "packages/domain/src/inventory-allocation.ts",3722,af48b75ad31f9f8a4304d339045062fea669bd2c32a3daa383a9bb9c9593c55e
 "packages/domain/src/inventory.ts",816,04b1f1d4aa7eb208e85302bb91e842bb5cfe80ce0082a57ddaf39c22d8762e27
 "packages/domain/src/market-shipping-tax.ts",8439,1f7aaa19b1f4af8e8e213e733bf56a8f1ad2577e5e8dc04f5d87353f15e877c3
@@ -273,7 +274,7 @@ path,bytes,sha256
 "packages/domain/src/payment.ts",1086,9c46c26c54d03068eb4aacb68f9c982325351a24f05e2ecfbcaabea1251d0854
 "packages/domain/src/pricing.ts",1916,83715492179eb43c15f4885033fff2703f0b8bd0bdca3549eab5d48c50c36bf3
 "packages/domain/src/referral.ts",3270,8a1f7b1d788225027bff3c80d9c61e6576345f6e72451ad132e96b54bd4a680f
-"packages/domain/tests/domain.test.cjs",13406,6b4bb2027c7d0a31f7233e3a5fd6a4096a2b48b958037d29e20177a154668da5
+"packages/domain/tests/domain.test.cjs",19459,da4e72263f4bfecab4c821382f3a7fb66ac218ca3cc2687a21de0a6f669eeb4c
 "packages/domain/tsconfig.json",235,bd9aaf7e5769ebd394132babffd4be86957aeee1bf022b710a4262bc1be900bb
 "pnpm-lock.yaml",166257,4546caee7c2d6d0b29712540c8c9453139765be10c6d2a0055cfb2424731ff65
 "pnpm-workspace.yaml",120,b85389930ce8a74d244a32658a2a7ea8fefb704289a83f0b406b3073dea80f81
