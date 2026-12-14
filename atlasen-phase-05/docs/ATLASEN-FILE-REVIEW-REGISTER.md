@@ -2,9 +2,9 @@
 
 - Güncelleme: 2026-12-14
 - Çalışma dalı: `feature/atlasen-ultimate-foundation`
-- Git tree SHA: `dbb8a892e176bc8a8de7e9fdd9abd0fcdf5e1d48edd7f65cdfcf3ecc4ddfaadf`
-- Git ağacındaki toplam dosya: **316**
-- Otomatik audit envanterine alınan metin dosyası: **313** (arşiv/ikili dosyalar ve tarama kapsamı dışında kalan dosyalar hariç).
+- Git tree SHA: `87117554bc04e2e83fdfe39752597f79de0c9546a2a2ed1bd43bc86016e44e93`
+- Git ağacındaki toplam dosya: **330**
+- Otomatik audit envanterine alınan metin dosyası: **327** (arşiv/ikili dosyalar ve tarama kapsamı dışında kalan dosyalar hariç).
 - Bu kayıt dosyası bir denetim envanteridir. `İncelenmedi` durumundaki hiçbir dosya incelenmiş kabul edilmez.
 - Otomatik tarama insan incelemesi, bağımlılık denetimi, tarayıcı testleri veya penetrasyon testinin yerine geçmez.
 - Hassas anahtarlar ve bağlantı sırları bu kayıtta tutulmaz.
@@ -13,13 +13,13 @@
 
 | Tür | Sayı |
 |---|---:|
-| `ts` | 119 |
+| `ts` | 125 |
 | `md` | 63 |
-| `tsx` | 37 |
-| `cjs` | 32 |
+| `tsx` | 42 |
+| `cjs` | 33 |
 | `json` | 18 |
-| `sql` | 16 |
-| `css` | 12 |
+| `sql` | 17 |
+| `css` | 13 |
 | `sh` | 4 |
 | `yml` | 2 |
 | `csv` | 2 |
@@ -40,10 +40,10 @@
 | Alan | Sayı |
 |---|---:|
 | apps/admin | 9 |
-| apps/api | 118 |
-| apps/storefront | 56 |
+| apps/api | 124 |
+| apps/storefront | 62 |
 | apps/worker | 7 |
-| Test/spec dosyaları | 31 |
+| Test/spec dosyaları | 32 |
 | Yerel görsel/font/video dosyaları | 0 |
 
 ## Denetim kapsamı
@@ -52,11 +52,11 @@
 
 - 156 TypeScript/TSX kaynak dosyasında sözdizimi taraması geçti. Bu kontrol tam TypeScript tip denetimi değildir.
 - Prisma şeması doğrulandı.
-- Canonical `0_init` ve mevcut altı migration geçici PostgreSQL 17 veritabanında uygulandı.
-- Kritik tablo kontrolü ve 7 migration geçmişi kaydı doğrulandı.
+- Canonical `0_init` ve yedi artımlı migration (toplam sekiz) geçici PostgreSQL 17 veritabanında uygulandı.
+- Kritik tablo kontrolü ve sekiz tamamlanmış migration geçmişi kaydı doğrulandı.
 - API, domain ve worker test paketleri geçti.
 - Tüm workspace build'i geçti.
-- Statik güvenlik taraması 313 dosyada tanımlı sezgisel pattern'ler için 0 bulgu verdi. Bu, güvenlik açığı olmadığına dair kanıt değildir.
+- Statik güvenlik taraması 327 dosyada tanımlı sezgisel pattern'ler için 0 bulgu verdi. Bu, güvenlik açığı olmadığına dair kanıt değildir.
 
 ### Dosya bazlı takip
 
@@ -379,9 +379,47 @@
 | `atlasen-phase-05/turbo.json` | İncelenmedi |
 | `atlasen-phase-05/vercel.json` | İncelendi |
 
+
+## 2026-12-14 yeni denetim ve uygulama dilimi
+
+| Dosya / alan | Durum | Kanıt / not |
+|---|---|---|
+| `apps/api/src/modules/designers/designer.dto.ts` | Test edildi | DTO doğrulaması; metin/fiyat alanı sınırları |
+| `apps/api/src/modules/designers/designer.policy.ts` | Test edildi | Unicode normalizasyonu, kontrol karakteri temizliği ve alan doğrulama testleri |
+| `apps/api/src/modules/designers/designer.service.ts` | Build/test edildi | Mevcut müşteri hesabına bağlı profil ve yalnızca sahip olunan taslak sorguları |
+| `apps/api/src/modules/designers/designer.controller.ts` | Build/test edildi | Mevcut oturum guard'ı, same-origin mutasyon koruması ve rate limit |
+| `apps/api/src/modules/designers/designer.module.ts` | Build/test edildi | Ana Nest modülüne kayıt |
+| `apps/storefront/app/designers/page.tsx` | Build/test edildi | Tasarım & Üretim tanıtım sayfası |
+| `apps/storefront/app/designers/apply/page.tsx` | Build/test edildi | Tasarımcı başvuru sayfası |
+| `apps/storefront/app/designers/apply/designer-apply-client.tsx` | Build/test edildi | Mevcut müşteri oturumu ile profil başvurusu |
+| `apps/storefront/app/designers/dashboard/page.tsx` | Build/test edildi | Özel tasarımcı paneli |
+| `apps/storefront/app/designers/dashboard/designer-dashboard-client.tsx` | Build/test edildi | Sahibine ait taslak listesi ve taslak oluşturma |
+| `packages/domain/src/designer-pricing.ts` | Test edildi | BigInt/minor-unit birim ekonomi motoru; beş paylaşım modeli |
+| `packages/database/prisma/schema.prisma` | Test edildi | DesignerProfile, DesignerSubmission, Asset, ReviewEvent modelleri |
+| `packages/database/prisma/migrations/20261214100000_designer_submission_foundation/migration.sql` | Preview'da uygulandı | Yalnızca Neon Preview dalında; Production'a uygulanmadı |
+| `packages/database/prisma/migrations/0_init/migration.sql` | Test edildi | Mevcut şemadan canonical başlangıç şeması; tarihsel migration'lar korundu |
+
+### 2026-12-14 CI ve veritabanı kanıtı
+
+- Son tamamlanmış yeşil GitHub Actions çalıştırması: `49195522650` — **success**. TypeScript kaynak sözdizimi, Prisma doğrulama, sekiz migration'ın disposable PostgreSQL 17'de uygulanması, API/domain/worker testleri ve tüm workspace build'i geçti.
+- Sonraki küçük fiyat örneği metni düzeltmesi commit'i `87117554bc04e2e83fdfe39752597f79de0c9546a2a2ed1bd43bc86016e44e93`; bu commit için CI çalıştırması `49196001261` kontrol sırasında çalışıyordu. Yeşil önceki commit ile son metin değişikliğini birbirine karıştırma.
+- Neon Preview: 59 base table + 2 view; sekiz migration kaydı tamamlandı; ürün, kullanıcı, tasarımcı ve tasarım başvurusu sayıları sıfır (test verisi eklenmedi).
+- Neon Production: 0 table; hiçbir migration uygulanmadı.
+- Vercel yeni Preview dağıtımı, günlük 100 API deployment kotası aşıldığından HTTP 402 `api-deployments-free-per-day` ile engellendi. Güncel tasarımcı arayüzü için yeni Vercel deployment ve canlı HTTP/E2E doğrulaması yapılamadı.
+- Önceki Preview deployment'ında API health/readiness ve boş katalog API'si 200 dönmüştü; bu eski deployment güncel tasarımcı UI'sinin canlıda olduğu anlamına gelmez.
+
+### Tasarımcı diliminin bilinçli olarak kapalı kalan güvenlik kapıları
+
+- Dosya yükleme ve başvuru gönderme, özel dosya deposu + MIME/içerik doğrulama + zararlı dosya taraması + CLEAN scan kaydı olmadan açılmaz.
+- Tasarımcı hesabı mevcut doğrulanmış müşteri oturumuna bağlanır; ayrı kullanıcı/parola altyapısı yoktur.
+- PENDING profil taslak oluşturabilir; yönetici ACTIVE onayı olmadan resmi incelemeye gönderemez.
+- AI sonucu nihai hukuki/telif kararı değildir; manuel yönetici incelemesi gerekli.
+- Lisans/sözleşme olmadan tasarım üretime veya satışa geçemez.
+- Finans motoru yalnızca tahminî birim ekonomi hesabıdır; sipariş snapshot, append-only hakediş defteri ve gerçek ödeme transferi henüz bağlı değildir.
+
 ## Açık denetim işleri
 
 - Dosyaların önemli bir bölümü henüz semantik olarak satır satır insan incelemesinden geçmedi.
 - Görsel dosyası bulunmadığı için ürün medyası/CDN bağlantıları ayrı doğrulanmalı.
 - Tarayıcı tabanlı E2E, responsive cihaz matrisi, erişilebilirlik, performans ve görsel regresyon testleri henüz tamamlanmadı.
-- Tasarımcı marketplace, üretim, telif/lisans, hakediş, reklam ve sponsorlu yerleşim modülleri henüz mevcut değil.
+- Tasarımcı profil/başvuru ve taslak API'si, temel tasarımcı arayüzleri ve birim ekonomi hesap motoru eklendi; dosya yükleme, AI inceleme, yönetici onayı, lisans/sözleşme, teklif, üretim, hakediş defteri, ödemeler ve sponsorlu yerleşimler henüz tamamlanmadı.
