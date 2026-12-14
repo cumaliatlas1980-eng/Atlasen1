@@ -101,3 +101,12 @@
 
 .account-secondary-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;margin:10px 0 16px;border:1px solid var(--atlasen-line);background:transparent;color:var(--atlasen-ink);padding:10px 14px;font:inherit;font-size:9px;letter-spacing:.08em;cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease}.account-secondary-button:hover:not(:disabled){background:var(--atlasen-ink);color:var(--atlasen-paper,#f4f2ec)}.account-secondary-button:focus-visible{outline:2px solid var(--atlasen-ink);outline-offset:3px}.account-secondary-button:disabled{opacity:.55;cursor:wait}
 @media(prefers-reduced-motion:reduce){.account-secondary-button{transition:none}}
+
+
+.account-mode-toggle,.account-resend-button{display:block;width:100%;margin-top:17px;padding:10px 4px;border:0;border-bottom:1px solid #c8c5bd;background:transparent;color:#33322e;font:inherit;font-size:10px;letter-spacing:.07em;cursor:pointer}
+.account-resend-button{margin-top:10px;color:#6d685f}
+.account-mode-toggle:disabled,.account-resend-button:disabled{opacity:.5;cursor:not-allowed}
+.account-verification-status{width:min(560px,100%);margin:clamp(54px,12vh,120px) auto 0;border:1px solid #cbc8c0;background:#f6f5f1;padding:clamp(28px,5vw,54px)}
+.account-verification-status h1{font:400 clamp(34px,6vw,56px)/1 Georgia,serif;margin:18px 0}
+.account-verification-status p{font-size:13px;line-height:1.8;color:#615d56}
+.account-verification-status .account-button{display:inline-flex;justify-content:center;align-items:center;text-decoration:none}
