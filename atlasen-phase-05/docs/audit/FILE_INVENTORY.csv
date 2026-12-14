@@ -182,7 +182,7 @@ path,bytes,sha256
 "apps/storefront/app/shipping/page.tsx",2764,44430123ee29709dc92a5b247240fc7121411157228e81cbec6b9ff220199a5e
 "apps/storefront/app/site.css",16146,84aa854afefe922343eb671187f29c4396c3828c4a2f3a6e1ec6732fd6923cf9
 "apps/storefront/app/sitemap.ts",1927,15826546cc7f96e4e7d4d139de16a3e6cdd760c1f51841dcb597170cf43c2e32
-"apps/storefront/components/cart/add-to-cart.tsx",13277,0b09867f12786838369c47ee6f58cee4ae0e7b0f18389416b23a6d3fc843f075
+"apps/storefront/components/cart/add-to-cart.tsx",13276,f34279a7fb472d50e34fed988ce5906501a609fa3866563ad22d20923c92d224
 "apps/storefront/components/product/product-gallery.tsx",1714,c9b34325650da32dafe20cb179dba012589a5786988d8da614785e4c878e7269
 "apps/storefront/components/product/product-reviews.tsx",5690,3266338ed09434772a9123b5e8f207283f281788e64a4368823b5def2f6b7251
 "apps/storefront/components/ui/service-icon.tsx",798,a01a6d573182305e79d0eef2fc292a4ba78964662144e9b25e0877232b281650
@@ -193,11 +193,12 @@ path,bytes,sha256
 "apps/storefront/lib/site-url.ts",653,4b94dbb6e246472fde8bfcc7ab14d8b172dc82ef283921722e927bd24f851627
 "apps/storefront/lib/wishlist.ts",1812,cf68092408b45b1a6cf04713f54e623d7495da804f67c71a3304de2c5d4dcdb5
 "apps/storefront/next.config.ts",442,27e1716b6df80fd96b00db46b361d1cdd536d1fd7658ce75a85292b1471d05ad
-"apps/storefront/package.json",921,7cb3280ad914bd5c03062129685571cf31ad74002744cc0d67826ae62ac19cd2
+"apps/storefront/package.json",937,f0278f75d03a4797443510b70e4f2d736086573ee072906184d8c2aa8e0e0bac
 "apps/storefront/proxy.ts",2024,5dd74c0bc46ef4c6cb59e7ab424b0f974dc0669c927db730a585755515ad50fb
 "apps/storefront/tests/catalog-contract.test.cjs",5269,85bbf5f3b27f0dc486961f9f3332e0d47d4c3fafc8b532d17192f5e88a32e4f5
 "apps/storefront/tests/checkout-contract.test.cjs",3776,694c12314f9dd9e78748f7cfef56363fab284a64136f7728dbfbb8d756847676
 "apps/storefront/tests/public-api-origin.test.cjs",1333,c393a5f54e90f7a9a425c5a5c9674edf5e47615459e3dceec71452e40b160159
+"apps/storefront/tests/site-url.test.cjs",2299,c304f7c69228201d85d4d91d4dc25a31e2a49b2c31e5144ad1f817660a8a682f
 "apps/storefront/tests/wishlist-contract.test.cjs",1950,a9283e7d5a930b06c70db57bea59b193d54f42a3363fafcf9fd6bf6919055fd2
 "apps/storefront/tsconfig.json",447,542014652f604844cb571fb13bbedd7efc95259cca36e25c56f30f710f3e10b6
 "apps/worker/package.json",530,d89fa85813bc807f543f86fa87eecef4794883c2a2314afd95f509cb5e63511d

@@ -1,13 +1,13 @@
 # ATLASEN project inventory and static review
 
-Generated: 2026-12-14T03:52:03.887Z
+Generated: 2026-12-14T03:54:47.639Z
 
 ## Scope and inventory
 
-- Files inventoried: **330**
-- Total text-file bytes: **1,419,369**
-- Source/config files: **238**
-- Test/spec files: **32**
+- Files inventoried: **331**
+- Total text-file bytes: **1,421,683**
+- Source/config files: **239**
+- Test/spec files: **33**
 - Markdown documents: **62**
 - Storefront route page files: **17**
 - API module directories detected: **16**
@@ -16,7 +16,7 @@ Generated: 2026-12-14T03:52:03.887Z
 
 | Extension | Count |
 |---|---:|
-| `.cjs` | 33 |
+| `.cjs` | 34 |
 | `.css` | 13 |
 | `.csv` | 1 |
 | `.cts` | 1 |
