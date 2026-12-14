@@ -8,3 +8,5 @@ export * from './order-lifecycle';
 export * from './checkout-readiness';
 export * from './market-shipping-tax';
 export * from './inventory-allocation';
+
+export * from './designer-pricing';
