@@ -140,3 +140,67 @@ test('requires an explicit boolean availability value for every public product v
   soldOut.variants[0].available = false;
   assert.equal(isPublicProductPayload(soldOut), true);
 });
+
+
+const { getApiBase } = require('../.test-dist/catalog.js');
+
+function withCatalogEnv(values, run) {
+  const keys = ['API_INTERNAL_URL', 'API_URL', 'PUBLIC_API_URL', 'NODE_ENV'];
+  const previous = Object.fromEntries(keys.map((key) => [key, process.env[key]]));
+  for (const key of keys) {
+    if (Object.hasOwn(values, key)) process.env[key] = values[key];
+    else delete process.env[key];
+  }
+  try { run(); }
+  finally {
+    for (const key of keys) {
+      if (previous[key] === undefined) delete process.env[key];
+      else process.env[key] = previous[key];
+    }
+  }
+}
+
+test('uses the Vercel public API origin when an internal service binding is absent', () => {
+  withCatalogEnv({
+    NODE_ENV: 'production',
+    PUBLIC_API_URL: 'https://atlasen-preview.example.vercel.app/',
+  }, () => {
+    assert.equal(getApiBase(), 'https://atlasen-preview.example.vercel.app');
+  });
+});
+
+test('prefers a valid internal service binding over public API fallbacks', () => {
+  withCatalogEnv({
+    NODE_ENV: 'production',
+    API_INTERNAL_URL: 'https://api.internal.atlasen/',
+    API_URL: 'https://api-fallback.atlasen/',
+    PUBLIC_API_URL: 'https://public.atlasen/',
+  }, () => {
+    assert.equal(getApiBase(), 'https://api.internal.atlasen');
+  });
+});
+
+test('skips malformed higher-priority URLs and continues to the public fallback', () => {
+  withCatalogEnv({
+    NODE_ENV: 'production',
+    API_URL: 'https://user:password@api.atlasen/',
+    PUBLIC_API_URL: 'https://public.atlasen/',
+  }, () => {
+    assert.equal(getApiBase(), 'https://public.atlasen');
+  });
+});
+
+test('does not use an insecure public HTTP API URL in production', () => {
+  withCatalogEnv({
+    NODE_ENV: 'production',
+    PUBLIC_API_URL: 'http://api.atlasen/',
+  }, () => {
+    assert.equal(getApiBase(), null);
+  });
+});
+
+test('keeps the local API fallback for non-production development only', () => {
+  withCatalogEnv({ NODE_ENV: 'development' }, () => {
+    assert.equal(getApiBase(), 'http://localhost:4000');
+  });
+});
