@@ -28,6 +28,8 @@ const profileSelect = {
   specialties: true,
   status: true,
   isPublic: true,
+  applicationReviewNote: true,
+  reviewedAt: true,
   createdAt: true,
   updatedAt: true,
 } as const;
@@ -261,7 +263,7 @@ export class DesignerService {
       await tx.designerReviewEvent.create({
         data: { submissionId: updated.id, actorUserId: userId, actorType: 'DESIGNER', eventCode: 'DRAFT_UPDATED' },
       });
-      return { ...updated, updatedAt: updated.updatedAt.toISOString() };
+      return { ...updated, reviewedAt: updated.reviewedAt?.toISOString() ?? null, updatedAt: updated.updatedAt.toISOString() };
     });
   }
 
@@ -354,8 +356,14 @@ export class DesignerService {
       const nextStatus = decision === 'APPROVE' ? 'ACTIVE' : 'REJECTED';
       const updated = await tx.designerProfile.update({
         where: { id: profile.id },
-        data: { status: nextStatus, isPublic: false },
-        select: { id: true, handle: true, displayName: true, status: true, isPublic: true, updatedAt: true },
+        data: {
+          status: nextStatus,
+          isPublic: false,
+          applicationReviewNote: note.normalize('NFKC').trim().slice(0, 1_500),
+          reviewedAt: new Date(),
+          reviewedByUserId: adminUserId,
+        },
+        select: { id: true, handle: true, displayName: true, status: true, isPublic: true, applicationReviewNote: true, reviewedAt: true, updatedAt: true },
       });
       await tx.auditEvent.create({
         data: {
@@ -363,7 +371,7 @@ export class DesignerService {
           action: decision === 'APPROVE' ? 'DESIGNER_APPLICATION_APPROVED' : 'DESIGNER_APPLICATION_REJECTED',
           resource: 'DesignerProfile',
           resourceId: profile.id,
-          metadata: { note: note.normalize('NFKC').trim().slice(0, 1_500), status: nextStatus },
+          metadata: { decision, status: nextStatus },
         },
       });
       return { ...updated, updatedAt: updated.updatedAt.toISOString() };
