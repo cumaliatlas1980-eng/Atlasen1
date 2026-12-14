@@ -159,7 +159,7 @@ path,bytes,sha256
 "apps/storefront/app/cookie-consent.tsx",7202,8fe0c6824be89ad2703d4afb04495471f980514d0dc5f6c5e8eab27d10c5f653
 "apps/storefront/app/designers/apply/designer-apply-client.tsx",7974,09ed2d5080a620ea78423c828602b54e1e2115f750f2fb36b3d398b3eeab9f38
 "apps/storefront/app/designers/apply/page.tsx",1344,b222492ee3e71b03f43fcfa630696a53b6fb09cbbcb5eeac331b41666837f1b0
-"apps/storefront/app/designers/dashboard/designer-dashboard-client.tsx",9251,8d9578b4322bffcacfa8caf982d50ee42e6b36c874247de5400bc32da96a84a4
+"apps/storefront/app/designers/dashboard/designer-dashboard-client.tsx",9248,a5ec3ca7c80722871f989b811b8aa2838ece171e3818abfe2a21dac4afdcfb1f
 "apps/storefront/app/designers/dashboard/page.tsx",1380,66d7da15433e3a480f3125853167c26d4c979fad34fd16f132ef8e06b46e576a
 "apps/storefront/app/designers/designer-pages.module.css",6034,268f2c938985ff7cbee2112a26b79c19a7aeb89068993d1147bf5161310528d6
 "apps/storefront/app/designers/page.tsx",5825,abaa9dec6458329d1df555c39de754acf47e79da384b14731b4df1480271d1cc
@@ -223,8 +223,8 @@ path,bytes,sha256
 "docs/architecture/RETURN_EXPERIENCE_AND_REDUCTION.md",6440,3681ca2d7b1dfe89e7cc57f516d5f846e78b1be0aefe1fabf614efa85574435b
 "docs/architecture/TRANSACTIONAL_OUTBOX.md",3331,c0891c7e87144d8badac4d1653673e0677af3d9b4d3ff8c910ef2e97246df960
 "docs/architecture/WISHLIST.md",2735,6b75b2492fce354d1aeb180774d21ba602ce76ea19a7468e207290473faacc25
-"docs/ATLASEN-FILE-REVIEW-REGISTER.md",27527,3c446a76529fb765bf58eec1278fe5ac8f4c3e14ed6dc358a7f272218ff00520
-"docs/ATLASEN-ULTIMATE-IMPLEMENTATION-ROADMAP.md",11618,4310b25c3e0159adad73efa26933feba2c180fc9ce8f75578aa4fa703a8a9104
+"docs/ATLASEN-FILE-REVIEW-REGISTER.md",31750,a75d9cbb856c3fa1a646b7b0614567d04b6c025169b8283c0e048e6a594a3002
+"docs/ATLASEN-ULTIMATE-IMPLEMENTATION-ROADMAP.md",14132,0793063611dcaf3d09c687d0cfacee897e89e86f69d58b4498892b105d46639a
 "docs/database/POSTGRESQL_INVARIANTS.md",1430,8d62823831bd995afa996c1eae96f6e6ae9ba2f6889995f65be270f3b8ed1ebd
 "docs/integrations/PAYTR_IFRAME_ADAPTER.md",2596,b918817e8aea2a9424dca3d5ee02b117ed91d4c7b3f6ac7e0ddd21a6c534618b
 "docs/legal/TURKEY_AND_INTERNATIONAL_COMPLIANCE_CHECKLIST.md",5532,14cf8cfad1d9c7aa7aebcb829cb468f0b88da31a526544bb942c1e1c9751ae09
