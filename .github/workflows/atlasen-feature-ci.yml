@@ -87,6 +87,12 @@ jobs:
             printf 'provider = "postgresql"\n' > "$MIGRATIONS_DIR/migration_lock.toml"
           fi
 
+      - name: Build shared packages required by API tests
+        run: |
+          pnpm --filter @atlasen/domain build
+          pnpm --filter @atlasen/database db:generate
+          pnpm --filter @atlasen/database build
+
       - name: Run API and domain test suites
         run: |
           pnpm --filter @atlasen/api test
