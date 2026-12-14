@@ -108,6 +108,27 @@ export default async function HomePage() {
         </figure>
       </section>
 
+      <section className="editorial-lookbook" aria-labelledby="editorial-lookbook-title">
+        <div className="editorial-lookbook-heading">
+          <div><p className="eyebrow">ATLASEN / VISUAL RESEARCH</p><h2 id="editorial-lookbook-title">Farklı formlar.<br /><i>Aynı karakter.</i></h2></div>
+          <p>Kadın ve unisex siluetleri, materyal araştırması ve mimari detaylar. Bunlar koleksiyon ürünü değil; markanın tasarım yönünü anlatan editoryal konsept çalışmalarıdır.</p>
+        </div>
+        <div className="editorial-lookbook-grid">
+          <figure className="editorial-lookbook-card editorial-lookbook-women">
+            <img src="https://cdn.creativeclaw.co/u/f54c0952/images/18a9d349-a49b-4bd1-a50b-a919ae2bacc8.jpg" alt="ATLASEN kadın giyim için krem ceket ve mavi pantolonla hazırlanmış editoryal stil konsepti" loading="lazy" decoding="async" />
+            <figcaption><span>01 / WOMEN · SILHOUETTE STUDY</span><strong>Kadın formu</strong><small>KONSEPT ÇALIŞMASI · SATIŞTA DEĞİL</small></figcaption>
+          </figure>
+          <figure className="editorial-lookbook-card editorial-lookbook-unisex">
+            <img src="https://cdn.creativeclaw.co/u/f54c0952/images/88e2f4e7-4790-4c75-8ca3-1903efa5998b.jpg" alt="ATLASEN unisex giyim için adaçayı yeşili katmanlı üst ve toprak tonlu pantolonla hazırlanmış editoryal stil konsepti" loading="lazy" decoding="async" />
+            <figcaption><span>02 / UNISEX · EVERYDAY LAYER</span><strong>Ortak siluet</strong><small>KONSEPT ÇALIŞMASI · SATIŞTA DEĞİL</small></figcaption>
+          </figure>
+          <figure className="editorial-lookbook-card editorial-lookbook-detail">
+            <img src="https://cdn.creativeclaw.co/u/f54c0952/images/57f72a79-91d2-4d25-85bd-37aac33716fe.jpg" alt="ATLASEN için krem, adaçayı ve mavi kumaş katmanlarında dikiş ve konstrüksiyon detayı konsepti" loading="lazy" decoding="async" />
+            <figcaption><span>03 / MATERIAL · CONSTRUCTION</span><strong>Yakın plan detay</strong><small>KONSEPT ÇALIŞMASI · ÜRETİM ONAYI DEĞİL</small></figcaption>
+          </figure>
+        </div>
+      </section>
+
       <section className="direction-section" aria-labelledby="direction-title">
         <div className="section-label"><span>THE WARDROBE SYSTEM</span><span>02 / DESIGN DIRECTIONS</span></div>
         <div className="direction-heading"><h2 id="direction-title">Günlük hayatın<br /><i>farklı katmanları.</i></h2><p>Birbirini tamamlayan formlar, tekli kullanımda da güçlü bir ifade.</p></div>
