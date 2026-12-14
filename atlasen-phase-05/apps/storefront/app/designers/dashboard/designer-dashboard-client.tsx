@@ -88,7 +88,6 @@ export function DesignerDashboardClient({ apiBase }: { apiBase: string | null })
 
   useEffect(() => { void refresh(); }, [refresh]);
 
-  async function createDraft(event: React.FormEvent<HTMLFormElement>) {
   async function uploadAsset(event: React.FormEvent<HTMLFormElement>, submissionId: string) {
     event.preventDefault();
     if (!apiBase || uploadingSubmissionId) return;
@@ -124,6 +123,8 @@ export function DesignerDashboardClient({ apiBase }: { apiBase: string | null })
     }
   }
 
+
+  async function createDraft(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!apiBase) return;
     setSaving(true);
