@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "pnpm test:unit",
-    "test:unit": "tsc --target ES2023 --lib ES2023,DOM --module commonjs --strict --skipLibCheck --outDir .test-dist lib/catalog.ts lib/site-url.ts lib/public-api.ts lib/wishlist.ts lib/checkout.ts && node --test tests/*.test.cjs",
+    "test:unit": "tsc --target ES2023 --lib ES2023,DOM --module commonjs --strict --skipLibCheck --outDir .test-dist lib/catalog.ts lib/site-url.ts lib/product-jsonld.ts lib/public-api.ts lib/wishlist.ts lib/checkout.ts && node --test tests/*.test.cjs",
     "test:e2e": "playwright test"
   },
   "dependencies": {

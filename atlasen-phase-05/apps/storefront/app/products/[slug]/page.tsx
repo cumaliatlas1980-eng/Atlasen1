@@ -5,6 +5,8 @@ import { notFound } from 'next/navigation';
 import { getProduct } from '../../../lib/catalog';
 import { formatMoneyMinor } from '../../../lib/format-money';
 import { getPublicApiOrigin } from '../../../lib/public-api';
+import { getStorefrontUrl } from '../../../lib/site-url';
+import { buildProductStructuredData, serializeJsonLd } from '../../../lib/product-jsonld';
 import { AddToCart } from '../../../components/cart/add-to-cart';
 import { ProductGallery } from '../../../components/product/product-gallery';
 import { ProductReviews } from '../../../components/product/product-reviews';
@@ -41,7 +43,18 @@ export default async function ProductDetailPage({ params }: Props) {
   const startingPrice = pricedVariants.reduce<typeof pricedVariants[number] | null>((lowest, variant) =>
     !lowest || BigInt(variant.price!.amountMinor) < BigInt(lowest.price!.amountMinor) ? variant : lowest, null);
   const price = startingPrice?.price;
+  const storefrontUrl = getStorefrontUrl();
+  const canonicalProductUrl = storefrontUrl
+    ? new URL(`/products/${encodeURIComponent(product.slug)}`, storefrontUrl).toString()
+    : null;
+  const structuredData = canonicalProductUrl
+    ? buildProductStructuredData(product, canonicalProductUrl)
+    : null;
   return <main className="product-page">
+    {structuredData ? <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
+    /> : null}
     <header className="catalog-header"><Link className="catalog-wordmark" href="/">ATLASEN</Link><div className="catalog-header-actions"><Link className="catalog-back" href="/fit-guide">Beden rehberi</Link><Link className="catalog-back" href="/cart">Sepet</Link><Link className="catalog-back" href="/products">← Shop</Link></div></header>
     <div className="product-detail-grid"><ProductGallery images={product.media} productName={product.name} /><section className="product-detail-info"><p className="eyebrow">PRODUCT / {product.slug}</p><h1>{product.name}</h1>{product.shortDescription && <p>{product.shortDescription}</p>}<p className="product-detail-price">{price ? `Başlangıç fiyatı ${formatMoneyMinor(price.amountMinor, price.currency, 'tr-TR')}` : 'Fiyat bilgisi yayınlanmadı'}</p><AddToCart apiBase={getPublicApiOrigin()} variants={product.variants} /><div className="product-confidence-links"><Link href="/fit-guide"><ServiceIcon name="ruler" /><span><strong>Beden ve kalıp rehberi</strong><small>Ölçüm ve siluet seçimi</small></span></Link><Link href="/care"><ServiceIcon name="material" /><span><strong>Materyal ve bakım</strong><small>Ürünü uzun süre koru</small></span></Link><Link href="/returns"><ServiceIcon name="refresh" /><span><strong>İade ve değişim</strong><small>Satış sonrası süreç</small></span></Link></div><p className="product-detail-note">Sepet miktarı gerçek API üzerinden yönetilir. Sepete ekleme stok rezervasyonu oluşturmaz; stok ve fiyat checkout aşamasında yeniden doğrulanır. Güvenli ödeme henüz etkin değildir.</p><h2>Ürün özellikleri</h2>{product.description && <p>{product.description}</p>}{product.materialSummary && <p><strong>Materyal:</strong> {product.materialSummary}</p>}{product.careInstructions && <p><strong>Bakım:</strong> {product.careInstructions}</p>}
       {product.fit ? <section className="product-fit-panel" aria-labelledby="product-fit-title"><p className="eyebrow">VERIFIED FIT DATA</p><h2 id="product-fit-title">Kalıp ve kumaş bilgisi</h2><dl className="product-fit-facts">{product.fit.profileCode ? <div><dt>Kalıp</dt><dd>{fitProfileLabels[product.fit.profileCode] ?? product.fit.profileCode}</dd></div> : null}{product.fit.stretchLevelCode ? <div><dt>Esneklik</dt><dd>{stretchLabels[product.fit.stretchLevelCode] ?? product.fit.stretchLevelCode}</dd></div> : null}{product.fit.fabricWeightGsm ? <div><dt>Kumaş ağırlığı</dt><dd>{product.fit.fabricWeightGsm} g/m²</dd></div> : null}</dl>{product.fit.fitNote ? <p>{product.fit.fitNote}</p> : null}{product.fit.measurementMethodNote ? <p className="product-detail-note"><strong>Ölçüm yöntemi:</strong> {product.fit.measurementMethodNote}</p> : null}{product.fit.measurementToleranceMm !== null ? <p className="product-detail-note">Belirtilen tolerans: ±{(product.fit.measurementToleranceMm / 10).toLocaleString('tr-TR')} cm.</p> : null}<small>Bu bilgiler {new Date(product.fit.verifiedAt).toLocaleDateString('tr-TR')} tarihinde doğrulanmış veri sürümüne aittir{product.fit.revision ? ` (${product.fit.revision})` : ''}. Vücut ölçüsü ile giysi ölçüsünü birbirinin yerine kullanma.</small></section> : null}
