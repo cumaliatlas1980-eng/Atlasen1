@@ -313,4 +313,190 @@ export class DesignerService {
       return { ...updated, updatedAt: updated.updatedAt.toISOString() };
     });
   }
+
+  async listAdminApplications() {
+    const profiles = await this.database.designerProfile.findMany({
+      where: { status: 'PENDING' },
+      orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+      take: 100,
+      select: {
+        id: true,
+        handle: true,
+        displayName: true,
+        brandName: true,
+        bio: true,
+        city: true,
+        portfolioUrl: true,
+        specialties: true,
+        status: true,
+        createdAt: true,
+      },
+    });
+    return profiles.map((profile) => ({ ...profile, createdAt: profile.createdAt.toISOString() }));
+  }
+
+  async reviewAdminApplication(
+    designerId: string,
+    adminUserId: string,
+    decision: 'APPROVE' | 'REJECT',
+    note: string,
+  ) {
+    return this.transaction(async (tx) => {
+      const profile = await tx.designerProfile.findUnique({
+        where: { id: designerId },
+        select: { id: true, handle: true, status: true },
+      });
+      if (!profile) throw new NotFoundException('Designer application not found');
+      if (profile.status !== 'PENDING') {
+        throw new ConflictException('Only pending designer applications can be reviewed');
+      }
+
+      const nextStatus = decision === 'APPROVE' ? 'ACTIVE' : 'REJECTED';
+      const updated = await tx.designerProfile.update({
+        where: { id: profile.id },
+        data: { status: nextStatus, isPublic: false },
+        select: { id: true, handle: true, displayName: true, status: true, isPublic: true, updatedAt: true },
+      });
+      await tx.auditEvent.create({
+        data: {
+          actorId: adminUserId,
+          action: decision === 'APPROVE' ? 'DESIGNER_APPLICATION_APPROVED' : 'DESIGNER_APPLICATION_REJECTED',
+          resource: 'DesignerProfile',
+          resourceId: profile.id,
+          metadata: { note: note.normalize('NFKC').trim().slice(0, 1_500), status: nextStatus },
+        },
+      });
+      return { ...updated, updatedAt: updated.updatedAt.toISOString() };
+    });
+  }
+
+  async listAdminSubmissions() {
+    const submissions = await this.database.designerSubmission.findMany({
+      where: { status: { in: ['SUBMITTED', 'AI_REVIEW', 'MANUAL_REVIEW'] } },
+      orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+      take: 100,
+      select: {
+        id: true,
+        submissionNumber: true,
+        title: true,
+        categoryCode: true,
+        shortDescription: true,
+        description: true,
+        story: true,
+        intendedUse: true,
+        targetAudience: true,
+        materialProposal: true,
+        technicalNotes: true,
+        proposedPriceMinor: true,
+        proposedCurrency: true,
+        status: true,
+        aiReviewStatus: true,
+        aiScoreBasisPoints: true,
+        aiSummary: true,
+        aiFindings: true,
+        createdAt: true,
+        designer: { select: { id: true, handle: true, displayName: true, brandName: true } },
+        assets: {
+          select: {
+            id: true,
+            originalFilename: true,
+            contentType: true,
+            assetType: true,
+            sizeBytes: true,
+            scanStatus: true,
+            createdAt: true,
+          },
+          orderBy: { createdAt: 'asc' },
+        },
+      },
+    });
+    return submissions.map((submission) => ({
+      ...submission,
+      proposedPriceMinor: submission.proposedPriceMinor?.toString() ?? null,
+      createdAt: submission.createdAt.toISOString(),
+      assets: submission.assets.map((asset) => ({
+        ...asset,
+        sizeBytes: asset.sizeBytes.toString(),
+        createdAt: asset.createdAt.toISOString(),
+      })),
+    }));
+  }
+
+  async reviewAdminSubmission(
+    submissionId: string,
+    adminUserId: string,
+    decision: 'APPROVE' | 'REQUEST_CHANGES' | 'REJECT',
+    note: string,
+  ) {
+    return this.transaction(async (tx) => {
+      const submission = await tx.designerSubmission.findUnique({
+        where: { id: submissionId },
+        select: {
+          id: true,
+          submissionNumber: true,
+          status: true,
+          _count: { select: { assets: true } },
+        },
+      });
+      if (!submission) throw new NotFoundException('Designer submission not found');
+      if (!['SUBMITTED', 'AI_REVIEW', 'MANUAL_REVIEW'].includes(submission.status)) {
+        throw new ConflictException('Only submitted designs awaiting review can be moderated');
+      }
+
+      const cleanAssetCount = await tx.designerSubmissionAsset.count({
+        where: { submissionId, scanStatus: 'CLEAN' },
+      });
+      if (decision === 'APPROVE' && (submission._count.assets === 0 || cleanAssetCount === 0)) {
+        throw new ConflictException('A design cannot be approved until at least one uploaded asset passes security scanning');
+      }
+
+      const nextStatus = decision === 'APPROVE'
+        ? 'APPROVED'
+        : decision === 'REQUEST_CHANGES'
+          ? 'CHANGES_REQUESTED'
+          : 'REJECTED';
+      const updated = await tx.designerSubmission.update({
+        where: { id: submission.id },
+        data: {
+          status: nextStatus,
+          reviewedAt: new Date(),
+          reviewedByUserId: adminUserId,
+        },
+        select: {
+          id: true,
+          submissionNumber: true,
+          title: true,
+          status: true,
+          reviewedAt: true,
+          updatedAt: true,
+        },
+      });
+      await tx.designerReviewEvent.create({
+        data: {
+          submissionId: submission.id,
+          actorUserId: adminUserId,
+          actorType: 'ADMIN',
+          eventCode: decision === 'APPROVE' ? 'ADMIN_APPROVED' : decision === 'REQUEST_CHANGES' ? 'ADMIN_REQUESTED_CHANGES' : 'ADMIN_REJECTED',
+          note: note.normalize('NFKC').trim().slice(0, 1_500),
+        },
+      });
+      await tx.auditEvent.create({
+        data: {
+          actorId: adminUserId,
+          action: `DESIGNER_SUBMISSION_${decision}`,
+          resource: 'DesignerSubmission',
+          resourceId: submission.id,
+          metadata: { submissionNumber: submission.submissionNumber, nextStatus },
+        },
+      });
+      return {
+        ...updated,
+        reviewedAt: updated.reviewedAt?.toISOString() ?? null,
+        updatedAt: updated.updatedAt.toISOString(),
+        productionAuthorized: false,
+        note: 'Tasarım inceleme kararı, fikrî mülkiyet lisansı veya üretim izni oluşturmaz.',
+      };
+    });
+  }
+
 }
