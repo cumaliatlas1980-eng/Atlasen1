@@ -1,11 +1,11 @@
 # ATLASEN project inventory and static review
 
-Generated: 2026-12-14T05:26:29.353Z
+Generated: 2026-12-14T05:48:53.904Z
 
 ## Scope and inventory
 
 - Files inventoried: **348**
-- Total text-file bytes: **1,518,980**
+- Total text-file bytes: **1,524,133**
 - Source/config files: **256**
 - Test/spec files: **36**
 - Markdown documents: **62**

@@ -192,7 +192,7 @@ path,bytes,sha256
 "apps/storefront/app/robots.ts",602,eee8986adbe0e73aced26370892068182c3bbc7e1e13416ae08018254dbf469f
 "apps/storefront/app/service-pages.css",19101,002dea8a6cfb41ff8505dd150b5f9a8a88e516b73785e5c6552fd674840de025
 "apps/storefront/app/shipping/page.tsx",2764,44430123ee29709dc92a5b247240fc7121411157228e81cbec6b9ff220199a5e
-"apps/storefront/app/site.css",21041,01c49ffba12824d5cbadcf8d1e433deff6a1c0cba69e2d8825bffb6069bb2fb5
+"apps/storefront/app/site.css",26194,8d09d3edf45f0623a0a0864fdee21f68e2a41b45b48427653b7e96076165ed90
 "apps/storefront/app/sitemap.ts",1927,15826546cc7f96e4e7d4d139de16a3e6cdd760c1f51841dcb597170cf43c2e32
 "apps/storefront/components/analytics/storefront-pageview.tsx",1212,3605cc2210dfd7b1e21b82531df5d047785fa9c1a382f9d430a807486a7bb09f
 "apps/storefront/components/cart/add-to-cart.tsx",15115,04d30ef27562e5f8a6277102b6e35ba4d9263019ba0e05403a63ab82845027dd
