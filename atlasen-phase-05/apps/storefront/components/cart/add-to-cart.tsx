@@ -9,6 +9,7 @@ type Variant = {
   id: string;
   sku: string;
   options: unknown;
+  available: boolean;
   price: { amountMinor: string; currency: string } | null;
 };
 
@@ -79,7 +80,9 @@ async function readPayload(response: Response): Promise<Record<string, unknown>>
 }
 
 export function AddToCart({ apiBase, variants }: { apiBase: string | null; variants: Variant[] }) {
-  const initialVariant = variants.find((variant) => variant.price !== null) ?? variants[0];
+  const initialVariant = variants.find((variant) => variant.price !== null && variant.available)
+    ?? variants.find((variant) => variant.price !== null)
+    ?? variants[0];
   const initialApparel = readApparelOptions(initialVariant?.options);
   const [variantId, setVariantId] = useState(initialVariant?.id ?? '');
   const [selectedSize, setSelectedSize] = useState(initialApparel?.size ?? '');
@@ -143,6 +146,7 @@ export function AddToCart({ apiBase, variants }: { apiBase: string | null; varia
   function selectSize(size: string) {
     const matching = apparelVariants.filter((item) => item.apparel?.size === size);
     const next = matching.find((item) => item.apparel?.color === selectedColor)
+      ?? matching.find((item) => item.variant.price !== null && item.variant.available)
       ?? matching.find((item) => item.variant.price !== null)
       ?? matching[0];
     setSelectedSize(size);
@@ -240,32 +244,49 @@ export function AddToCart({ apiBase, variants }: { apiBase: string | null; varia
           {sizes.length > 1 ? <label className="cart-field">
             <span>Beden</span>
             <select value={selectedSize} onChange={(event: ChangeEvent<HTMLSelectElement>) => selectSize(event.target.value)} disabled={busy || wishlistBusy}>
-              {availableSizes.map((size) => <option key={size} value={size}>{size}</option>)}
+              {availableSizes.map((size) => {
+                const sellable = apparelVariants.some((item) =>
+                  item.apparel?.size === size
+                  && item.apparel.color === selectedColor
+                  && item.variant.available
+                  && item.variant.price !== null);
+                return <option key={size} value={size} disabled={!sellable}>{size}{sellable ? '' : ' — stokta yok'}</option>;
+              })}
             </select>
           </label> : <p className="cart-variant-fact">Beden: {selectedSize || sizes[0]}</p>}
           {colors.length > 1 ? <label className="cart-field">
             <span>Renk</span>
             <select value={selectedColor} onChange={(event: ChangeEvent<HTMLSelectElement>) => selectColor(event.target.value)} disabled={busy || wishlistBusy}>
-              {availableColors.map((color) => <option key={color} value={color}>{color}</option>)}
+              {availableColors.map((color) => {
+                const sellable = apparelVariants.some((item) =>
+                  item.apparel?.color === color
+                  && item.apparel.size === selectedSize
+                  && item.variant.available
+                  && item.variant.price !== null);
+                return <option key={color} value={color} disabled={!sellable}>{color}{sellable ? '' : ' — stokta yok'}</option>;
+              })}
             </select>
           </label> : <p className="cart-variant-fact">Renk: {selectedColor || colors[0]}</p>}
         </div>
       ) : variants.length > 1 ? <label className="cart-field">
         <span>Varyant</span>
         <select value={selected?.id ?? ''} onChange={(event: ChangeEvent<HTMLSelectElement>) => { setVariantId(event.target.value); setMessage(''); setAdded(false); setWishlistMessage(''); }} disabled={busy || wishlistBusy}>
-          {variants.map((variant) => <option key={variant.id} value={variant.id}>{optionLabel(variant.options)}{variant.price ? '' : ' — fiyat yok'}</option>)}
+          {variants.map((variant) => <option key={variant.id} value={variant.id} disabled={!variant.available || !variant.price}>{optionLabel(variant.options)}{!variant.price ? ' — fiyat yok' : !variant.available ? ' — stokta yok' : ''}</option>)}
         </select>
       </label> : <p className="cart-variant-label">{optionLabel(selected?.options)}</p>}
       <label className="cart-field cart-quantity-field">
         <span>Adet</span>
-        <select value={quantity} onChange={(event: ChangeEvent<HTMLSelectElement>) => setQuantity(Number(event.target.value))} disabled={busy || !selected?.price}>
+        <select value={quantity} onChange={(event: ChangeEvent<HTMLSelectElement>) => setQuantity(Number(event.target.value))} disabled={busy || !selected?.price || !selected?.available}>
           {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((value) => <option key={value} value={value}>{value}</option>)}
         </select>
       </label>
       {selected?.price ? <p className="cart-unit-price">{formatMoneyMinor(selected.price.amountMinor, selected.price.currency, 'tr-TR')} / adet</p>
         : <p className="cart-message">Bu varyant için Türkiye pazarında aktif fiyat yok; satın alma etkin değil.</p>}
-      <button type="button" className="cart-primary-button" onClick={add} disabled={busy || !apiBase || !selected?.price}>
-        {busy ? 'Sepete ekleniyor…' : 'Sepete ekle'}
+      {selected?.price && !selected.available
+        ? <p className="cart-message" role="status">Bu beden ve renk şu anda satılabilir stokta değil. Stok adedi gösterilmez; yeniden stok kontrolü sunucuda yapılır.</p>
+        : null}
+      <button type="button" className="cart-primary-button" onClick={add} disabled={busy || !apiBase || !selected?.price || !selected?.available}>
+        {busy ? 'Sepete ekleniyor…' : selected?.price && !selected.available ? 'Stokta yok' : 'Sepete ekle'}
       </button>
       {message ? <p className={added ? 'cart-message cart-message-success' : 'cart-message'} role="status">{message}</p> : null}
       {added ? <a className="cart-text-link" href="/cart">Sepeti görüntüle →</a> : null}

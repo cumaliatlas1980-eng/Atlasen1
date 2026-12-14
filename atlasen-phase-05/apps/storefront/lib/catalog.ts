@@ -12,6 +12,7 @@ export interface PublicProduct {
     id: string;
     sku: string;
     options: unknown;
+    available: boolean;
     garmentMeasurements?: { unit: 'CM'; measurements: Record<string, number> } | null;
     price: { amountMinor: string; compareAtMinor?: string | null; currency: string } | null;
   }>;
@@ -131,7 +132,8 @@ export function isPublicProductPayload(value: unknown): value is PublicProduct {
 
   const validVariants = value.variants.every((variant) => {
     if (!isRecord(variant) || typeof variant.id !== 'string' || variant.id.length > 80
-      || typeof variant.sku !== 'string' || variant.sku.length > 80) return false;
+      || typeof variant.sku !== 'string' || variant.sku.length > 80
+      || typeof variant.available !== 'boolean') return false;
     if (variant.garmentMeasurements !== undefined && variant.garmentMeasurements !== null) {
       const measurements = variant.garmentMeasurements;
       if (!isRecord(measurements) || measurements.unit !== 'CM' || !isRecord(measurements.measurements)) return false;

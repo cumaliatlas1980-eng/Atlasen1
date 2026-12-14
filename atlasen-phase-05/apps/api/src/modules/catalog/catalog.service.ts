@@ -169,6 +169,10 @@ export class CatalogService {
               id: true,
               sku: true,
               optionData: true,
+              stockBalances: {
+                where: { warehouse: { countryCode: marketCode } },
+                select: { onHand: true, reserved: true, quarantined: true },
+              },
               prices: {
                 where: marketPriceWhere,
                 orderBy: { validFrom: 'desc' },
@@ -193,6 +197,9 @@ export class CatalogService {
           id: variant.id,
           sku: variant.sku,
           options: variant.optionData,
+          available: variant.stockBalances.some(
+            (balance) => balance.onHand - balance.reserved - balance.quarantined > 0,
+          ),
           price: variant.prices[0]
             ? {
                 amountMinor: variant.prices[0].amountMinor.toString(),
@@ -247,6 +254,10 @@ export class CatalogService {
             sku: true,
             optionData: true,
             garmentMeasurements: true,
+            stockBalances: {
+              where: { warehouse: { countryCode: marketCode } },
+              select: { onHand: true, reserved: true, quarantined: true },
+            },
             prices: {
               where: {
                 marketCode,
@@ -278,6 +289,9 @@ export class CatalogService {
         id: variant.id,
         sku: variant.sku,
         options: variant.optionData,
+        available: variant.stockBalances.some(
+          (balance) => balance.onHand - balance.reserved - balance.quarantined > 0,
+        ),
         garmentMeasurements: product.fitDataVerifiedAt ? toPublicGarmentMeasurements(variant.garmentMeasurements) : null,
         price: variant.prices[0]
           ? { amountMinor: variant.prices[0].amountMinor.toString(), currency: variant.prices[0].currency }

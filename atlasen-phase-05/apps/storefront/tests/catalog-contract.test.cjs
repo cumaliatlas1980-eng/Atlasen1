@@ -12,6 +12,7 @@ const validProduct = () => ({
     id: '07f1a278-a24e-48c6-87e4-a5e51ce204e8',
     sku: 'ATL-OVS-001-BLK-M',
     options: { color: 'Black', size: 'M' },
+    available: true,
     price: { amountMinor: '129900', compareAtMinor: '149900', currency: 'TRY' },
   }],
 });
@@ -124,4 +125,18 @@ test('rejects unsafe, duplicate, empty or oversized category records', () => {
   ]) {
     assert.equal(isCatalogCategoryListPayload({ items }), false);
   }
+});
+
+test('requires an explicit boolean availability value for every public product variant', () => {
+  const missingAvailability = validProduct();
+  delete missingAvailability.variants[0].available;
+  assert.equal(isPublicProductPayload(missingAvailability), false);
+
+  const malformedAvailability = validProduct();
+  malformedAvailability.variants[0].available = 'in-stock';
+  assert.equal(isPublicProductPayload(malformedAvailability), false);
+
+  const soldOut = validProduct();
+  soldOut.variants[0].available = false;
+  assert.equal(isPublicProductPayload(soldOut), true);
 });
