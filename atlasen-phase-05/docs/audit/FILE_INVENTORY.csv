@@ -171,7 +171,7 @@ path,bytes,sha256
 "apps/storefront/app/layout.tsx",1494,558adcba62872c46d7bbf68d9c8f99612b8f68a4ce595b3c7acc17b3534b3401
 "apps/storefront/app/loading.tsx",324,c0669f6472191e0766a4594937c8a619613b79146f68f4467d61c74c9b706e96
 "apps/storefront/app/not-found.tsx",419,5c13fb1eac75f12aa86ba1501ea254eec8ecd95d52882fc06f57ad307c2a5a9f
-"apps/storefront/app/page.tsx",10864,a502acdaab20b174f3607e6ca1e59a61b329ab7066018aab6aeed1120eefbbfe
+"apps/storefront/app/page.tsx",11639,4670a14951c872ae0754d7edbf295b65019f092fd3ac7609442d81c2528ec734
 "apps/storefront/app/privacy/page.tsx",791,b4511b84332131dd027c37e82e2fb149f72c34e2e913999fe6f08933adf17185
 "apps/storefront/app/products/[slug]/page.tsx",8616,4a782dd7a4013b39f0f5af386422ae67b9ca734a58ad6aa105b3154eabab60e3
 "apps/storefront/app/products/catalog.css",6474,a4433872ed646d1cb3b1b6402f46c68392f41d3144c44514c6adf443e862eaeb
@@ -180,7 +180,7 @@ path,bytes,sha256
 "apps/storefront/app/robots.ts",602,eee8986adbe0e73aced26370892068182c3bbc7e1e13416ae08018254dbf469f
 "apps/storefront/app/service-pages.css",19101,002dea8a6cfb41ff8505dd150b5f9a8a88e516b73785e5c6552fd674840de025
 "apps/storefront/app/shipping/page.tsx",2764,44430123ee29709dc92a5b247240fc7121411157228e81cbec6b9ff220199a5e
-"apps/storefront/app/site.css",16146,84aa854afefe922343eb671187f29c4396c3828c4a2f3a6e1ec6732fd6923cf9
+"apps/storefront/app/site.css",17302,80274eff6ab7b023fa7eb24177576e9aefe18be96616959c7f19d84d7f09f7f5
 "apps/storefront/app/sitemap.ts",1927,15826546cc7f96e4e7d4d139de16a3e6cdd760c1f51841dcb597170cf43c2e32
 "apps/storefront/components/cart/add-to-cart.tsx",14625,3a65fcae6a42bcc3b0fecf30d375d7ed98c838aedaa136f9a65a323313d6e4bf
 "apps/storefront/components/product/product-gallery.tsx",1714,c9b34325650da32dafe20cb179dba012589a5786988d8da614785e4c878e7269
