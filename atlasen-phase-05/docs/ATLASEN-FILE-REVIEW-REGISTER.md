@@ -2,9 +2,9 @@
 
 - Güncelleme: 2026-12-14
 - Çalışma dalı: `feature/atlasen-ultimate-foundation`
-- Son değişiklik öncesi kaynak commit'i: `95394a34474b59363331c2f444d57d12928b63b5a5b68e008e130d43265bf2c9` (bu kayıt dosyasının kendi commit'i değildir).
-- Git ağacındaki toplam dosya: **334**
-- Otomatik audit envanterinin beklenen sayısı: **331** (arşiv/ikili dosyalar ve üretilen raporlar hariç). (arşiv/ikili dosyalar ve üretilen iki rapor hariç).
+- Son değişiklik öncesi kaynak commit'i: `eb8573b47eef1fcb26a548e404068ce68c328faa803c473b7d93ab8fa3e9c337` (bu kayıt dosyasının kendi commit'i değildir).nın kendi commit'i değildir).
+- Git ağacındaki toplam dosya: **336**
+- Otomatik audit envanterinin beklenen sayısı: **333** (arşiv/ikili dosyalar ve iki rapor hariç).n raporlar hariç). (arşiv/ikili dosyalar ve üretilen iki rapor hariç).
 - Bu kayıt dosyası bir envanterdir. `İncelenmedi` durumundaki hiçbir dosya incelenmiş kabul edilmez.
 - Otomatik tarama insan incelemesi, bağımlılık denetimi, tarayıcı testi veya penetrasyon testinin yerine geçmez.
 - Hassas anahtarlar ve bağlantı sırları bu kayıtta tutulmaz.
@@ -13,10 +13,10 @@
 
 | Tür | Sayı |
 |---|---:|
-| `ts` | 127 |
+| `ts` | 128 |
 | `md` | 63 |
 | `tsx` | 42 |
-| `cjs` | 34 |
+| `cjs` | 35 |
 | `sql` | 18 |
 | `json` | 18 |
 | `css` | 13 |
@@ -41,9 +41,9 @@
 |---|---:|
 | apps/admin | 9 |
 | apps/api | 125 |
-| apps/storefront | 64 |
+| apps/storefront | 66 |
 | apps/worker | 7 |
-| Test/spec dosyaları | 33 |
+| Test/spec dosyaları | 34 |
 | Yerel görsel/font/video dosyaları | 0 |
 
 ## Tamamlanan otomatik kontroller
@@ -142,7 +142,7 @@ Her dosya için durum ayrı tutulur. Build'in geçmesi, bir dosyanın kullanıc�
 | `atlasen-phase-05/apps/api/src/modules/checkout/checkout-quote-query.dto.ts` | İncelenmedi |
 | `atlasen-phase-05/apps/api/src/modules/checkout/checkout.controller.ts` | İncelendi |
 | `atlasen-phase-05/apps/api/src/modules/checkout/checkout.module.ts` | İncelenmedi |
-| `atlasen-phase-05/apps/api/src/modules/checkout/checkout.service.ts` | İncelendi |
+| `atlasen-phase-05/apps/api/src/modules/checkout/checkout.service.ts` | Düzeltildi |
 | `atlasen-phase-05/apps/api/src/modules/consent/consent-cookie.ts` | İncelenmedi |
 | `atlasen-phase-05/apps/api/src/modules/consent/consent.controller.ts` | İncelenmedi |
 | `atlasen-phase-05/apps/api/src/modules/consent/consent.dto.ts` | İncelenmedi |
@@ -241,7 +241,7 @@ Her dosya için durum ayrı tutulur. Build'in geçmesi, bir dosyanın kullanıc�
 | `atlasen-phase-05/apps/storefront/app/cart/cart-client.tsx` | İncelendi |
 | `atlasen-phase-05/apps/storefront/app/cart/cart.css` | Düzeltildi |
 | `atlasen-phase-05/apps/storefront/app/cart/page.tsx` | İncelendi |
-| `atlasen-phase-05/apps/storefront/app/checkout/checkout-client.tsx` | İncelendi |
+| `atlasen-phase-05/apps/storefront/app/checkout/checkout-client.tsx` | Düzeltildi |
 | `atlasen-phase-05/apps/storefront/app/checkout/checkout.css` | İncelenmedi |
 | `atlasen-phase-05/apps/storefront/app/checkout/page.tsx` | İncelendi |
 | `atlasen-phase-05/apps/storefront/app/contact/page.tsx` | İncelenmedi |
@@ -262,7 +262,7 @@ Her dosya için durum ayrı tutulur. Build'in geçmesi, bir dosyanın kullanıc�
 | `atlasen-phase-05/apps/storefront/app/not-found.tsx` | İncelenmedi |
 | `atlasen-phase-05/apps/storefront/app/page.tsx` | Düzeltildi |
 | `atlasen-phase-05/apps/storefront/app/privacy/page.tsx` | İncelenmedi |
-| `atlasen-phase-05/apps/storefront/app/products/[slug]/page.tsx` | İncelendi |
+| `atlasen-phase-05/apps/storefront/app/products/[slug]/page.tsx` | Düzeltildi |
 | `atlasen-phase-05/apps/storefront/app/products/catalog.css` | İncelenmedi |
 | `atlasen-phase-05/apps/storefront/app/products/page.tsx` | Düzeltildi |
 | `atlasen-phase-05/apps/storefront/app/returns/page.tsx` | İncelenmedi |
@@ -276,7 +276,7 @@ Her dosya için durum ayrı tutulur. Build'in geçmesi, bir dosyanın kullanıc�
 | `atlasen-phase-05/apps/storefront/components/product/product-reviews.tsx` | İncelenmedi |
 | `atlasen-phase-05/apps/storefront/components/ui/service-icon.tsx` | İncelenmedi |
 | `atlasen-phase-05/apps/storefront/lib/catalog.ts` | Düzeltildi |
-| `atlasen-phase-05/apps/storefront/lib/checkout.ts` | İncelenmedi |
+| `atlasen-phase-05/apps/storefront/lib/checkout.ts` | Düzeltildi |
 | `atlasen-phase-05/apps/storefront/lib/format-money.ts` | İncelenmedi |
 | `atlasen-phase-05/apps/storefront/lib/public-api.ts` | İncelendi |
 | `atlasen-phase-05/apps/storefront/lib/wishlist.ts` | İncelenmedi |
@@ -284,7 +284,7 @@ Her dosya için durum ayrı tutulur. Build'in geçmesi, bir dosyanın kullanıc�
 | `atlasen-phase-05/apps/storefront/package.json` | Düzeltildi |
 | `atlasen-phase-05/apps/storefront/proxy.ts` | İncelenmedi |
 | `atlasen-phase-05/apps/storefront/tests/catalog-contract.test.cjs` | Test edildi |
-| `atlasen-phase-05/apps/storefront/tests/checkout-contract.test.cjs` | İncelenmedi |
+| `atlasen-phase-05/apps/storefront/tests/checkout-contract.test.cjs` | Test edildi |
 | `atlasen-phase-05/apps/storefront/tests/public-api-origin.test.cjs` | İncelenmedi |
 | `atlasen-phase-05/apps/storefront/tests/wishlist-contract.test.cjs` | İncelenmedi |
 | `atlasen-phase-05/apps/storefront/tsconfig.json` | İncelenmedi |
@@ -399,6 +399,8 @@ Her dosya için durum ayrı tutulur. Build'in geçmesi, bir dosyanın kullanıc�
 
 | `atlasen-phase-05/apps/storefront/lib/site-url.ts` | Test edildi |
 | `atlasen-phase-05/apps/storefront/tests/site-url.test.cjs` | Test edildi |
+| `atlasen-phase-05/apps/storefront/lib/product-jsonld.ts` | Test edildi |
+| `atlasen-phase-05/apps/storefront/tests/product-jsonld.test.cjs` | Test edildi |
 ## 2026-12-14 uygulama dilimi
 
 - API runtime asset kopyalama hatası düzeltildi; Preview API daha önce health/readiness 200 döndürdü. Güncel feature UI'si Vercel daily deployment quota nedeniyle henüz yayınlanmadı.

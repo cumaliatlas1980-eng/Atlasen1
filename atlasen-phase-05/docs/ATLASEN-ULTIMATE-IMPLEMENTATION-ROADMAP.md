@@ -182,3 +182,11 @@ Bir modül ancak aşağıdakiler sağlanırsa `Tamamlandı` kabul edilir:
 - Ürün API'si TR depolarındaki satılabilir durumu yalnız boolean olarak verir (onHand - reserved - quarantined > 0). Depo miktarları public API'den açılmaz; sepete ekleme/checkout sunucu doğrulaması devam eder.
 - Alan adı kuralları, katalog kategori/ürün payload sözleşmesi için yeni unit testleri eklendi. Güncel feature CI run 49208729026 success: kaynak sözdizimi, Prisma validate, disposable PostgreSQL migration testleri, API/domain/worker testleri ve tüm workspace build'i geçti.
 - Bu CI sonucu browser E2E, gerçek ödeme, canlı kargo, mobil görsel, erişilebilirlik veya penetrasyon testinin yerine geçmez. Production deploy/merge ve Production DB migration yapılmadı.
+## 2026-12-14 ikinci mağaza geliştirme dilimi — doğrulanmış
+
+- Ürün detay sayfalarına Schema.org Product JSON-LD eklendi. Teklif/fiyat yalnız gerçek aktif varyant fiyatından üretilir; fiyat yoksa Offer üretilmez; stok uygunluğu yalnız boolean olarak görünür.
+- JSON-LD tutar biçimlendirmesi BigInt/minor-unit üzerinden yapılır; script içeriğinde <, >, &, U+2028 ve U+2029 kaçışları uygulanır. Tek varyant SKU erişimi TypeScript noUncheckedIndexedAccess ile uyumlu ve undefined kontrollüdür.
+- Checkout quote public payload'undan kesin availableStock/availableQuantity/onHand/reserved/quarantined miktar alanları kaldırıldı. UI sadece 'Stok uygun / Stok yetersiz' gösterir; miktar backend içinde sipariş uygunluğu için hesaplanmaya devam eder.
+- Checkout sözleşmesi miktar alanları sızdıran payload'ları reddeder; ürün JSON-LD ve checkout stok gizliliği regresyon testleri eklendi.
+- Güncel yeşil CI run: 49209859877 — source syntax, Prisma validation, geçici PostgreSQL migration testi, API/domain/worker testleri ve tüm workspace build başarılı.
+- Bu doğrulama browser E2E, canlı ödeme/kargo, özel alan adı doğrulaması veya production deployment anlamına gelmez. Production DB ve main değişmedi.
