@@ -118,7 +118,7 @@ jobs:
               try {
                 const required = ["Product", "User", "Order", "Payment", "ShipmentItem", "Wishlist", "OutboxEvent"];
                 const result = await client.query(
-                  "SELECT name, to_regclass(format(%L, name)) IS NOT NULL AS present FROM unnest($1::text[]) AS name",
+                  "SELECT input AS name, to_regclass(input) IS NOT NULL AS present FROM unnest($1::text[]) AS input",
                   [required.map((name) => "public.\"" + name + "\"")]
                 );
                 const missing = result.rows.filter((row) => !row.present).map((row) => row.name);
