@@ -6,14 +6,18 @@ import './cookie-consent.css';
 import './service-pages.css';
 import { CookieConsent } from './cookie-consent';
 import { getPublicApiOrigin } from '../lib/public-api';
+import { getStorefrontUrl } from '../lib/site-url';
+
+const storefrontUrl = getStorefrontUrl();
+const indexingEnabled = process.env.ROBOTS_INDEXING_ENABLED === 'true' && storefrontUrl !== null;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.STOREFRONT_URL ?? 'http://localhost:3000'),
+  ...(storefrontUrl ? { metadataBase: storefrontUrl } : {}),
   title: { default: 'ATLASEN — Form, material, meaning', template: '%s — ATLASEN' },
   description: 'Mimari düşünce, çağdaş form ve zamansız karakterin kesişiminde bağımsız tasarım.',
   applicationName: 'ATLASEN',
   openGraph: { type: 'website', siteName: 'ATLASEN', title: 'ATLASEN — Form, material, meaning', description: 'Independent design from Türkiye.' },
-  robots: { index: process.env.ROBOTS_INDEXING_ENABLED === 'true', follow: process.env.ROBOTS_INDEXING_ENABLED === 'true' },
+  robots: { index: indexingEnabled, follow: indexingEnabled },
   ...(process.env.GOOGLE_SITE_VERIFICATION?.trim()
     ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION.trim() } }
     : {}),

@@ -12,6 +12,25 @@ type Variant = {
   price: { amountMinor: string; currency: string } | null;
 };
 
+type ApparelOptions = { size: string; color: string };
+
+function readApparelOptions(options: unknown): ApparelOptions | null {
+  if (!options || typeof options !== 'object' || Array.isArray(options)) return null;
+  const entries = Object.entries(options as Record<string, unknown>);
+  if (entries.length !== 2) return null;
+
+  const normalized = new Map(entries.map(([key, value]) => [key.trim().toLowerCase(), value]));
+  const size = normalized.get('size');
+  const color = normalized.get('color');
+  if ((typeof size !== 'string' && typeof size !== 'number')
+    || (typeof color !== 'string' && typeof color !== 'number')) return null;
+
+  const sizeValue = String(size).trim();
+  const colorValue = String(color).trim();
+  if (!sizeValue || !colorValue || sizeValue.length > 48 || colorValue.length > 48) return null;
+  return { size: sizeValue, color: colorValue };
+}
+
 function optionLabel(options: unknown): string {
   if (!options || typeof options !== 'object' || Array.isArray(options)) return 'Standart';
   const entries = Object.entries(options as Record<string, unknown>)
@@ -19,12 +38,19 @@ function optionLabel(options: unknown): string {
       && (typeof value === 'string' || typeof value === 'number')
       && String(value).length <= 48)
     .slice(0, 5);
-  return entries.length ? entries.map(([key, value]) => `${key}: ${String(value)}`).join(' · ') : 'Standart';
+  const labels: Record<string, string> = { size: 'Beden', color: 'Renk', length: 'Boy', material: 'Materyal', fit: 'Kalıp' };
+  return entries.length
+    ? entries.map(([key, value]) => `${labels[key.toLowerCase()] ?? key}: ${String(value)}`).join(' · ')
+    : 'Standart';
+}
+
+function uniqueValues(values: string[]): string[] {
+  return [...new Set(values)].sort((a, b) => a.localeCompare(b, 'tr', { numeric: true, sensitivity: 'base' }));
 }
 
 async function readPayload(response: Response): Promise<Record<string, unknown>> {
   const length = response.headers.get('content-length');
-  if (length && /^\d+$/.test(length) && Number(length) > 500_000) return {};
+  if (length && /^\\d+$/.test(length) && Number(length) > 500_000) return {};
   const text = await response.text();
   if (new TextEncoder().encode(text).byteLength > 500_000) return {};
   try {
@@ -36,7 +62,11 @@ async function readPayload(response: Response): Promise<Record<string, unknown>>
 }
 
 export function AddToCart({ apiBase, variants }: { apiBase: string | null; variants: Variant[] }) {
-  const [variantId, setVariantId] = useState(variants.find((variant) => variant.price !== null)?.id ?? variants[0]?.id ?? '');
+  const initialVariant = variants.find((variant) => variant.price !== null) ?? variants[0];
+  const initialApparel = readApparelOptions(initialVariant?.options);
+  const [variantId, setVariantId] = useState(initialVariant?.id ?? '');
+  const [selectedSize, setSelectedSize] = useState(initialApparel?.size ?? '');
+  const [selectedColor, setSelectedColor] = useState(initialApparel?.color ?? '');
   const [quantity, setQuantity] = useState(1);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
@@ -44,7 +74,39 @@ export function AddToCart({ apiBase, variants }: { apiBase: string | null; varia
   const [wishlistIds, setWishlistIds] = useState<string[]>([]);
   const [wishlistBusy, setWishlistBusy] = useState(false);
   const [wishlistMessage, setWishlistMessage] = useState('');
-  const selected = variants.find((variant) => variant.id === variantId) ?? variants[0];
+
+  const apparelVariants = useMemo(
+    () => variants.map((variant) => ({ variant, apparel: readApparelOptions(variant.options) })),
+    [variants],
+  );
+  const isSizeColorProduct = variants.length > 0 && apparelVariants.every((item) => item.apparel !== null);
+  const sizes = useMemo(
+    () => uniqueValues(apparelVariants.flatMap((item) => item.apparel ? [item.apparel.size] : [])),
+    [apparelVariants],
+  );
+  const colors = useMemo(
+    () => uniqueValues(apparelVariants.flatMap((item) => item.apparel ? [item.apparel.color] : [])),
+    [apparelVariants],
+  );
+
+  const availableColors = useMemo(
+    () => isSizeColorProduct
+      ? uniqueValues(apparelVariants.flatMap((item) => item.apparel?.size === selectedSize && item.apparel.color ? [item.apparel.color] : []))
+      : [],
+    [apparelVariants, isSizeColorProduct, selectedSize],
+  );
+  const availableSizes = useMemo(
+    () => isSizeColorProduct
+      ? uniqueValues(apparelVariants.flatMap((item) => item.apparel?.color === selectedColor && item.apparel.size ? [item.apparel.size] : []))
+      : [],
+    [apparelVariants, isSizeColorProduct, selectedColor],
+  );
+
+  const selected = isSizeColorProduct
+    ? apparelVariants.find((item) => item.apparel?.size === selectedSize && item.apparel.color === selectedColor)?.variant
+      ?? variants.find((variant) => variant.id === variantId)
+      ?? variants[0]
+    : variants.find((variant) => variant.id === variantId) ?? variants[0];
   const selectedIsWishlisted = !!selected && wishlistIds.includes(selected.id);
 
   useEffect(() => {
@@ -60,6 +122,36 @@ export function AddToCart({ apiBase, variants }: { apiBase: string | null; varia
       .catch(() => { /* Wishlist is optional until a signed-in customer opens the action. */ });
     return () => { active = false; };
   }, [apiBase]);
+
+  function selectSize(size: string) {
+    const matching = apparelVariants.filter((item) => item.apparel?.size === size);
+    const next = matching.find((item) => item.apparel?.color === selectedColor)
+      ?? matching.find((item) => item.variant.price !== null)
+      ?? matching[0];
+    setSelectedSize(size);
+    if (next?.apparel) {
+      setSelectedColor(next.apparel.color);
+      setVariantId(next.variant.id);
+    }
+    setMessage('');
+    setAdded(false);
+    setWishlistMessage('');
+  }
+
+  function selectColor(color: string) {
+    const matching = apparelVariants.filter((item) => item.apparel?.color === color);
+    const next = matching.find((item) => item.apparel?.size === selectedSize)
+      ?? matching.find((item) => item.variant.price !== null)
+      ?? matching[0];
+    setSelectedColor(color);
+    if (next?.apparel) {
+      setSelectedSize(next.apparel.size);
+      setVariantId(next.variant.id);
+    }
+    setMessage('');
+    setAdded(false);
+    setWishlistMessage('');
+  }
 
   async function add() {
     if (!apiBase || !selected || !selected.price || busy) return;
@@ -126,9 +218,24 @@ export function AddToCart({ apiBase, variants }: { apiBase: string | null; varia
 
   return (
     <div className="add-to-cart" aria-live="polite">
-      {variants.length > 1 ? <label className="cart-field">
+      {isSizeColorProduct ? (
+        <div className="product-variant-dimensions">
+          {sizes.length > 1 ? <label className="cart-field">
+            <span>Beden</span>
+            <select value={selectedSize} onChange={(event: ChangeEvent<HTMLSelectElement>) => selectSize(event.target.value)} disabled={busy || wishlistBusy}>
+              {availableSizes.map((size) => <option key={size} value={size}>{size}</option>)}
+            </select>
+          </label> : <p className="cart-variant-fact">Beden: {selectedSize || sizes[0]}</p>}
+          {colors.length > 1 ? <label className="cart-field">
+            <span>Renk</span>
+            <select value={selectedColor} onChange={(event: ChangeEvent<HTMLSelectElement>) => selectColor(event.target.value)} disabled={busy || wishlistBusy}>
+              {availableColors.map((color) => <option key={color} value={color}>{color}</option>)}
+            </select>
+          </label> : <p className="cart-variant-fact">Renk: {selectedColor || colors[0]}</p>}
+        </div>
+      ) : variants.length > 1 ? <label className="cart-field">
         <span>Varyant</span>
-        <select value={selected?.id ?? ''} onChange={(event: ChangeEvent<HTMLSelectElement>) => { setVariantId(event.target.value); setMessage(''); setWishlistMessage(''); }} disabled={busy || wishlistBusy}>
+        <select value={selected?.id ?? ''} onChange={(event: ChangeEvent<HTMLSelectElement>) => { setVariantId(event.target.value); setMessage(''); setAdded(false); setWishlistMessage(''); }} disabled={busy || wishlistBusy}>
           {variants.map((variant) => <option key={variant.id} value={variant.id}>{optionLabel(variant.options)}{variant.price ? '' : ' — fiyat yok'}</option>)}
         </select>
       </label> : <p className="cart-variant-label">{optionLabel(selected?.options)}</p>}
