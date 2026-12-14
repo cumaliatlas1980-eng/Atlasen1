@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- CDN host is runtime-configured and images are served unoptimized. */
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { getProducts } from '../../lib/catalog';
+import { getCategories, getProducts } from '../../lib/catalog';
 import { formatMoneyMinor } from '../../lib/format-money';
 
 export const metadata: Metadata = { title: 'Koleksiyon', description: 'ATLASEN çağdaş klasik ve lüks sokak giyimi koleksiyonu.', alternates: { canonical: '/products' } };
@@ -63,7 +63,8 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
   const sort: CatalogFilters['sort'] = rawSort === 'name-asc' || rawSort === 'name-desc' ? rawSort : 'newest';
   const filters: CatalogFilters = {
     q: safeText(first(params.q), 100),
-    category: safeText(first(params.category), 180).toLowerCase(),
+    category: /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(safeText(first(params.category), 180).toLowerCase())
+      ? safeText(first(params.category), 180).toLowerCase() : '',
     size: safeText(first(params.size), 32),
     color: safeText(first(params.color), 32),
     material: safeText(first(params.material), 80),
@@ -72,7 +73,11 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
     sort,
   };
   const page = safePage(first(params.page));
-  const result = await getProducts({ ...filters, page, pageSize: 24 });
+  const [result, categoryResult] = await Promise.all([
+    getProducts({ ...filters, page, pageSize: 24 }),
+    getCategories(),
+  ]);
+  const categories = categoryResult.status === 'ok' ? categoryResult.categories : [];
   const hasActiveFilters = Object.entries(filters).some(([key, value]) => key !== 'sort' && value !== '');
 
   return (
@@ -85,6 +90,16 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
         <>
           <form className="catalog-toolbar" method="get" action="/products">
             <label>Parça ara<input type="search" name="q" maxLength={100} defaultValue={filters.q} placeholder="Ürün adı" /></label>
+            <label>Kategori<select name="category" defaultValue={filters.category}>
+              <option value="">Tüm kategoriler</option>
+              {filters.category && !categories.some((category) => category.slug === filters.category)
+                ? <option value={filters.category}>Seçili kategori</option> : null}
+              {categories.map((category) => <option value={category.slug} key={category.slug}>{category.name}</option>)}
+              {categoryResult.status === 'ok' && categories.length === 0
+                ? <option disabled value="__empty">Yayında kategori bulunmuyor</option> : null}
+              {categoryResult.status === 'unavailable'
+                ? <option disabled value="__unavailable">Kategori listesi şu anda yüklenemiyor</option> : null}
+            </select></label>
             <label>Beden<input type="text" name="size" maxLength={32} defaultValue={filters.size} placeholder="Örn. M / 42" /></label>
             <label>Renk<input type="text" name="color" maxLength={32} defaultValue={filters.color} placeholder="Örn. Krem" /></label>
             <label>Materyal<input type="text" name="material" maxLength={80} defaultValue={filters.material} placeholder="Örn. Pamuk" /></label>

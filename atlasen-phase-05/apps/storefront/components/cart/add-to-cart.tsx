@@ -48,6 +48,23 @@ function uniqueValues(values: string[]): string[] {
   return [...new Set(values)].sort((a, b) => a.localeCompare(b, 'tr', { numeric: true, sensitivity: 'base' }));
 }
 
+function uniqueSizes(values: string[]): string[] {
+  const order = ['XXS', '2XS', 'XS', 'S', 'M', 'L', 'XL', '2XL', 'XXL', '3XL', 'XXXL', '4XL', '5XL'];
+  return [...new Set(values)].sort((left, right) => {
+    const leftRank = order.indexOf(left.toUpperCase());
+    const rightRank = order.indexOf(right.toUpperCase());
+    if (leftRank >= 0 || rightRank >= 0) {
+      if (leftRank < 0) return 1;
+      if (rightRank < 0) return -1;
+      return leftRank - rightRank;
+    }
+    const leftNumeric = /^\d+(?:\.\d+)?$/.test(left);
+    const rightNumeric = /^\d+(?:\.\d+)?$/.test(right);
+    if (leftNumeric && rightNumeric) return Number(left) - Number(right);
+    return left.localeCompare(right, 'tr', { numeric: true, sensitivity: 'base' });
+  });
+}
+
 async function readPayload(response: Response): Promise<Record<string, unknown>> {
   const length = response.headers.get('content-length');
   if (length && /^\\d+$/.test(length) && Number(length) > 500_000) return {};
@@ -81,7 +98,7 @@ export function AddToCart({ apiBase, variants }: { apiBase: string | null; varia
   );
   const isSizeColorProduct = variants.length > 0 && apparelVariants.every((item) => item.apparel !== null);
   const sizes = useMemo(
-    () => uniqueValues(apparelVariants.flatMap((item) => item.apparel ? [item.apparel.size] : [])),
+    () => uniqueSizes(apparelVariants.flatMap((item) => item.apparel ? [item.apparel.size] : [])),
     [apparelVariants],
   );
   const colors = useMemo(
@@ -97,13 +114,13 @@ export function AddToCart({ apiBase, variants }: { apiBase: string | null; varia
   );
   const availableSizes = useMemo(
     () => isSizeColorProduct
-      ? uniqueValues(apparelVariants.flatMap((item) => item.apparel?.color === selectedColor && item.apparel.size ? [item.apparel.size] : []))
+      ? uniqueSizes(apparelVariants.flatMap((item) => item.apparel?.color === selectedColor && item.apparel.size ? [item.apparel.size] : []))
       : [],
     [apparelVariants, isSizeColorProduct, selectedColor],
   );
 
   const selected = isSizeColorProduct
-    ? apparelVariants.find((item) => item.apparel?.size === selectedSize && item.apparel.color === selectedColor)?.variant
+    ? apparelVariants.find((item) => item.apparel?.size === selectedSize && item.apparel?.color === selectedColor)?.variant
       ?? variants.find((variant) => variant.id === variantId)
       ?? variants[0]
     : variants.find((variant) => variant.id === variantId) ?? variants[0];

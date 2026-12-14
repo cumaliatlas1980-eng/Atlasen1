@@ -21,6 +21,43 @@ export class CatalogService {
     }
   }
 
+  async listPublishedCategories(marketCode = 'TR', currency = 'TRY') {
+    this.assertEnabledMarket(marketCode, currency);
+    const now = new Date();
+    const marketPriceWhere = {
+      marketCode,
+      currency,
+      validFrom: { lte: now },
+      OR: [{ validUntil: null }, { validUntil: { gt: now } }],
+    };
+
+    const categories = await this.database.category.findMany({
+      where: {
+        products: {
+          some: {
+            product: {
+              is: {
+                status: 'ACTIVE',
+                publishedAt: { lte: now },
+                variants: {
+                  some: {
+                    status: 'ACTIVE',
+                    prices: { some: marketPriceWhere },
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+      select: { slug: true, name: true, parentId: true },
+      orderBy: [{ name: 'asc' }, { slug: 'asc' }],
+      take: 100,
+    });
+
+    return { items: categories };
+  }
+
   /** Converts a private object-storage key to a public CDN URL, if one is configured. */
   private toPublicMedia(storageKey: string, altText: string | null, mediaType?: string): PublicMedia {
     const cdnValue = process.env.CDN_URL;

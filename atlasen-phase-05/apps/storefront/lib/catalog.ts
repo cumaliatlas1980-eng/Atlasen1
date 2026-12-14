@@ -40,6 +40,16 @@ export interface CatalogSearchOptions {
   sort?: CatalogSort;
 }
 
+export interface PublicCatalogCategory {
+  slug: string;
+  name: string;
+  parentId: string | null;
+}
+
+export type CatalogCategoryResult =
+  | { status: 'ok'; categories: PublicCatalogCategory[] }
+  | { status: 'unavailable'; message: string };
+
 export type CatalogResult =
   | { status: 'ok'; products: PublicProduct[]; pagination: CatalogPagination }
   | { status: 'unavailable'; message: string };
@@ -75,6 +85,23 @@ function isSafePublicImageUrl(value: unknown): value is string | null {
   } catch {
     return false;
   }
+}
+
+export function isPublicCatalogCategory(value: unknown): value is PublicCatalogCategory {
+  return isRecord(value)
+    && typeof value.slug === 'string'
+    && value.slug.length <= 180
+    && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value.slug)
+    && typeof value.name === 'string'
+    && value.name.trim().length > 0
+    && value.name.length <= 160
+    && (value.parentId === null || (typeof value.parentId === 'string' && value.parentId.length <= 80));
+}
+
+export function isCatalogCategoryListPayload(value: unknown): value is { items: PublicCatalogCategory[] } {
+  if (!isRecord(value) || !Array.isArray(value.items) || value.items.length > 100) return false;
+  if (!value.items.every(isPublicCatalogCategory)) return false;
+  return new Set(value.items.map((item) => item.slug)).size === value.items.length;
 }
 
 export function isPublicProductPayload(value: unknown): value is PublicProduct {
@@ -153,6 +180,27 @@ export function isCatalogListPayload(value: unknown): value is { items: PublicPr
     && page <= Math.max(totalPages, 1)
     && pagination.hasPreviousPage === (page > 1)
     && pagination.hasNextPage === (page < totalPages);
+}
+
+export async function getCategories(): Promise<CatalogCategoryResult> {
+  const apiBase = getApiBase();
+  if (!apiBase) return { status: 'unavailable', message: 'Catalog API URL is not configured safely for this environment.' };
+  try {
+    const query = new URLSearchParams({ market: 'TR', currency: 'TRY' });
+    const response = await fetch(`${apiBase}/api/v1/products/categories?${query.toString()}`, {
+      headers: { accept: 'application/json' },
+      cache: 'no-store',
+      signal: AbortSignal.timeout(4_000),
+    });
+    if (!response.ok) return { status: 'unavailable', message: `Category API returned HTTP ${response.status}.` };
+    const payload: unknown = await readJsonWithLimit(response, 256_000);
+    if (!isCatalogCategoryListPayload(payload)) {
+      return { status: 'unavailable', message: 'Category API response did not match the expected schema.' };
+    }
+    return { status: 'ok', categories: payload.items };
+  } catch {
+    return { status: 'unavailable', message: 'Category service is not reachable in this environment.' };
+  }
 }
 
 export async function getProducts(options: CatalogSearchOptions = {}): Promise<CatalogResult> {

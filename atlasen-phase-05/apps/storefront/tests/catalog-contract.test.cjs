@@ -103,3 +103,25 @@ test('rejects unbounded or malformed fit and garment measurement values', () => 
   invalidMeasurements.variants[0].garmentMeasurements = { unit: 'INCH', measurements: { chest: 54.5, internalCost: 999 } };
   assert.equal(isPublicProductPayload(invalidMeasurements), false);
 });
+
+const { isCatalogCategoryListPayload } = require('../.test-dist/catalog.js');
+
+test('accepts published catalogue categories with safe slugs', () => {
+  assert.equal(isCatalogCategoryListPayload({
+    items: [
+      { slug: 'women-outerwear', name: 'Kadın dış giyim', parentId: null },
+      { slug: 'unisex-tops', name: 'Unisex üst giyim', parentId: '91ec51ed-4758-4f1f-8f31-5f42151bb03f' },
+    ],
+  }), true);
+});
+
+test('rejects unsafe, duplicate, empty or oversized category records', () => {
+  for (const items of [
+    [{ slug: '../admin', name: 'Invalid', parentId: null }],
+    [{ slug: 'empty-name', name: '   ', parentId: null }],
+    [{ slug: 'same-category', name: 'A', parentId: null }, { slug: 'same-category', name: 'B', parentId: null }],
+    Array.from({ length: 101 }, (_, index) => ({ slug: `category-${index}`, name: 'Category', parentId: null })),
+  ]) {
+    assert.equal(isCatalogCategoryListPayload({ items }), false);
+  }
+});

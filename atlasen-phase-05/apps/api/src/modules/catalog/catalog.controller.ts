@@ -26,6 +26,14 @@ export class CatalogController {
     return this.catalog.listPublished(query);
   }
 
+  @Get('categories')
+  @ApiOperation({ summary: 'List categories that contain at least one currently purchasable published product' })
+  @ApiQuery({ name: 'market', required: false, example: 'TR' })
+  @ApiQuery({ name: 'currency', required: false, example: 'TRY' })
+  listCategories(@Query('market') market?: string, @Query('currency') currency?: string) {
+    return this.catalog.listPublishedCategories(market ?? 'TR', currency ?? 'TRY');
+  }
+
   @Get(':slug')
   @ApiOperation({ summary: 'Retrieve a published product by its public slug' })
   async getBySlug(@Param('slug') slug: string, @Query('market') market?: string, @Query('currency') currency?: string) {
