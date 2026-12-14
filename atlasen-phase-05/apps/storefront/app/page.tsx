@@ -95,6 +95,19 @@ export default async function HomePage() {
         <p>Parçalar bir araya geldiğinde dengeli bir bütün oluşturur; ayrı ayrı kullanıldığında da kendi karakterini korur. Katmanlı, rahat ve dört mevsime uyarlanabilir bir gardırop fikri.</p>
       </section>
 
+      <section className="material-study" aria-labelledby="material-study-title">
+        <div className="material-study-copy">
+          <p className="eyebrow">MATERIAL RESEARCH / 001</p>
+          <h2 id="material-study-title">Yakından bak.<br /><i>Farkı hisset.</i></h2>
+          <p>Renk, doku ve dikiş; tasarımın yalnızca görünen yüzü değil, kullanım hissinin de parçası. ATLASEN'in görsel dili malzemeye, ölçülü detaylara ve zamansız forma odaklanır.</p>
+          <span className="material-study-note">CONCEPTUAL MATERIAL STUDY · NOT A PRODUCT LISTING</span>
+        </div>
+        <figure className="material-study-figure">
+          <img src="https://cdn.creativeclaw.co/u/f54c0952/images/3b7654e2-f6be-4972-81c3-41f00f146148.jpg" alt="ATLASEN için krem, adaçayı ve mavi tonlarda katmanlı kumaş, dikiş ve metal aksesuar konsept çalışması" loading="lazy" decoding="async" />
+          <figcaption><span>TEXTURE / CONSTRUCTION / TONE</span><span>STUDY Nº 002</span></figcaption>
+        </figure>
+      </section>
+
       <section className="direction-section" aria-labelledby="direction-title">
         <div className="section-label"><span>THE WARDROBE SYSTEM</span><span>02 / DESIGN DIRECTIONS</span></div>
         <div className="direction-heading"><h2 id="direction-title">Günlük hayatın<br /><i>farklı katmanları.</i></h2><p>Birbirini tamamlayan formlar, tekli kullanımda da güçlü bir ifade.</p></div>
