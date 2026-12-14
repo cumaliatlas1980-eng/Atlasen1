@@ -150,7 +150,7 @@ path,bytes,sha256
 "apps/storefront/app/account/page.tsx",1031,504c15ea76b4f18258d90c4c4963922e983404772085328ee8d64222a20986c4
 "apps/storefront/app/care/page.tsx",2836,ad6b024913e7b70827f4a30428e8b0f20051c283c4a743b42435a9d720c3f73d
 "apps/storefront/app/cart/cart-client.tsx",9835,b81ea304ec64aaa8f2735e999c3ba0860ddf31e7f908a9f997f04275946ba970
-"apps/storefront/app/cart/cart.css",6500,745f0029eb5e8a23b6a7fbb6438e4a8102884be6b40df80b2111f97e8930fb28
+"apps/storefront/app/cart/cart.css",7045,9d6b6de5bc86b348a0dc4fc9db7291d320eda4702b8a701aebdab4797a562bd3
 "apps/storefront/app/cart/page.tsx",986,8f6aae2f056b48d226f9b80c2b4a8f88a5a9783bbeb2284b444cc48afac14c57
 "apps/storefront/app/checkout/checkout-client.tsx",5747,e253d616f07357269f42d2c6f788264772ba8afa140e9f70e72c72af3dfb57cb
 "apps/storefront/app/checkout/checkout.css",2961,68f491bd9e946d2e5b5ec53af3800f72e39de1590456d558f2f38a5b63e749fd
@@ -168,7 +168,7 @@ path,bytes,sha256
 "apps/storefront/app/fit-guide/page.tsx",4042,510532e25cb1c5df155fb38f0207a59a72c69cd28f523633dff414336edbad5b
 "apps/storefront/app/global-error.tsx",529,bf9a3968c2252e9feb7eb1a4b1600a39a2897e4c4650b58df9efddd8ca272928
 "apps/storefront/app/help/page.tsx",7979,bbf03fc04431e79c5b8730446cb07bd615e892b257d5fd6a34814f1042567ace
-"apps/storefront/app/layout.tsx",1382,c04a8058ff2efbb056eba8e670e94a6247d275cde64d7677eba24215d6cf78e4
+"apps/storefront/app/layout.tsx",1494,558adcba62872c46d7bbf68d9c8f99612b8f68a4ce595b3c7acc17b3534b3401
 "apps/storefront/app/loading.tsx",324,c0669f6472191e0766a4594937c8a619613b79146f68f4467d61c74c9b706e96
 "apps/storefront/app/not-found.tsx",419,5c13fb1eac75f12aa86ba1501ea254eec8ecd95d52882fc06f57ad307c2a5a9f
 "apps/storefront/app/page.tsx",10864,a502acdaab20b174f3607e6ca1e59a61b329ab7066018aab6aeed1120eefbbfe
@@ -182,7 +182,7 @@ path,bytes,sha256
 "apps/storefront/app/shipping/page.tsx",2764,44430123ee29709dc92a5b247240fc7121411157228e81cbec6b9ff220199a5e
 "apps/storefront/app/site.css",16146,84aa854afefe922343eb671187f29c4396c3828c4a2f3a6e1ec6732fd6923cf9
 "apps/storefront/app/sitemap.ts",1927,15826546cc7f96e4e7d4d139de16a3e6cdd760c1f51841dcb597170cf43c2e32
-"apps/storefront/components/cart/add-to-cart.tsx",7638,b21cf10cf235ac1dbe01989c63df7e87127de8e293564d263ab7d00276e1e76c
+"apps/storefront/components/cart/add-to-cart.tsx",12526,59a766de926b87e8753beeff6fcbc2277d3322628bd44598420b24514741e071
 "apps/storefront/components/product/product-gallery.tsx",1714,c9b34325650da32dafe20cb179dba012589a5786988d8da614785e4c878e7269
 "apps/storefront/components/product/product-reviews.tsx",5690,3266338ed09434772a9123b5e8f207283f281788e64a4368823b5def2f6b7251
 "apps/storefront/components/ui/service-icon.tsx",798,a01a6d573182305e79d0eef2fc292a4ba78964662144e9b25e0877232b281650
