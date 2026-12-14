@@ -39,10 +39,10 @@ export default async function HomePage() {
       <header className="site-header">
         <Link className="wordmark" href="/" aria-label="ATLASEN ana sayfa">ATLASEN<span>®</span></Link>
         <nav aria-label="Ana navigasyon" className="primary-nav">
-          <Link href="/products">Koleksiyon</Link><Link href="/about">Marka</Link><a href="#point-of-view">Tasarım dili</a><a href="#journal">Yaklaşım</a>
+          <Link href="/products">Koleksiyon</Link><Link href="/designers">Tasarım & üretim</Link><Link href="/about">Marka</Link><a href="#point-of-view">Tasarım dili</a><a href="#journal">Yaklaşım</a>
         </nav>
         <div className="header-actions"><Link href="/products">Keşfet</Link><Link href="/fit-guide">Kalıp</Link><Link href="/cart" aria-label="Sepet">Sepet</Link><Link href="/account" aria-label="Hesap">Hesap</Link></div>
-        <details className="mobile-menu"><summary aria-label="Menüyü aç">Menü <span aria-hidden="true">＋</span></summary><nav aria-label="Mobil navigasyon"><Link href="/products">Koleksiyon</Link><Link href="/about">Marka hakkında</Link><Link href="/fit-guide">Beden ve kalıp</Link><Link href="/contact">İletişim</Link><Link href="/help">Yardım merkezi</Link><Link href="/account">Hesabım</Link></nav></details>
+        <details className="mobile-menu"><summary aria-label="Menüyü aç">Menü <span aria-hidden="true">＋</span></summary><nav aria-label="Mobil navigasyon"><Link href="/products">Koleksiyon</Link><Link href="/designers">Tasarımcı ol</Link><Link href="/about">Marka hakkında</Link><Link href="/fit-guide">Beden ve kalıp</Link><Link href="/contact">İletişim</Link><Link href="/help">Yardım merkezi</Link><Link href="/account">Hesabım</Link></nav></details>
       </header>
 
       <section className="hero" aria-labelledby="hero-title">
@@ -112,7 +112,7 @@ export default async function HomePage() {
 
       <section className="journal-band" id="journal"><div><p className="eyebrow">OBJECT · MATERIAL · FORM</p><h2>Bir üründen fazlası.<br /><i>Bir bakış açısı.</i></h2></div><div className="journal-copy"><p>ATLASEN; tasarım kararlarını, materyal araştırmasını ve gündelik kullanım kültürünü bir araya getiren bağımsız bir marka yaklaşımıdır.</p><Link href="/about">Markayı tanı <span aria-hidden="true">↗</span></Link></div></section>
 
-      <footer className="site-footer"><Link className="footer-wordmark" href="/">ATLASEN</Link><div><span>Independent by design</span><span>Türkiye · 2026</span></div><nav aria-label="Alt navigasyon"><Link href="/about">Marka</Link><Link href="/contact">İletişim</Link><Link href="/products">Koleksiyon</Link><Link href="/fit-guide">Beden rehberi</Link><Link href="/care">Bakım</Link><Link href="/shipping">Kargo</Link><Link href="/returns">İade</Link><Link href="/help">Yardım</Link><Link href="/privacy">Gizlilik</Link></nav></footer>
+      <footer className="site-footer"><Link className="footer-wordmark" href="/">ATLASEN</Link><div><span>Independent by design</span><span>Türkiye · 2026</span></div><nav aria-label="Alt navigasyon"><Link href="/about">Marka</Link><Link href="/contact">İletişim</Link><Link href="/products">Koleksiyon</Link><Link href="/fit-guide">Beden rehberi</Link><Link href="/care">Bakım</Link><Link href="/shipping">Kargo</Link><Link href="/returns">İade</Link><Link href="/help">Yardım</Link><Link href="/privacy">Gizlilik</Link><Link href="/designers">Tasarım & üretim</Link></nav></footer>
     </main>
   );
 }
