@@ -10,11 +10,11 @@ type StructuredOffer = {
 };
 
 function toMajorCurrencyUnit(amountMinor: string): string {
-  if (!/^\\d{1,30}$/.test(amountMinor)) throw new Error('Invalid minor-unit amount');
+  if (!/^\d{1,30}$/.test(amountMinor)) throw new Error('Invalid minor-unit amount');
   const amount = BigInt(amountMinor);
   const major = (amount / 100n).toString();
   const minor = (amount % 100n).toString().padStart(2, '0');
-  return `${major}.${minor}`;
+  return major + '.' + minor;
 }
 
 function isCanonicalUrl(value: string): boolean {
@@ -68,14 +68,11 @@ export function buildProductStructuredData(product: PublicProduct, canonicalUrl:
 
 /** Escape HTML-significant characters before placing JSON in a script element. */
 export function serializeJsonLd(value: Record<string, unknown>): string {
-  return JSON.stringify(value).replace(/[<>&\\u2028\\u2029]/g, (character) => {
-    const escapes: Record<string, string> = {
-      '<': '\\u003c',
-      '>': '\\u003e',
-      '&': '\\u0026',
-      '\\u2028': '\\u2028',
-      '\\u2029': '\\u2029',
-    };
-    return escapes[character] ?? character;
-  });
+  const json = JSON.stringify(value);
+  return json
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
 }

@@ -59,11 +59,13 @@ test('rejects non-canonical and non-HTTPS production URLs', () => {
   }
 });
 
-test('escapes script-breaking characters in product-controlled content', () => {
-  const json = serializeJsonLd({ name: '</script><img src=x onerror=alert(1)>&', line: '\u2028' });
+test('escapes script-breaking characters and Unicode separators in product data', () => {
+  const separator = String.fromCharCode(0x2028);
+  const json = serializeJsonLd({ name: '</script><img src=x onerror=alert(1)>&', line: separator });
   assert.equal(json.includes('</script>'), false);
   assert.equal(json.includes('<img'), false);
   assert.equal(json.includes('\\u003c'), true);
   assert.equal(json.includes('\\u0026'), true);
   assert.equal(json.includes('\\u2028'), true);
+  assert.equal(JSON.parse(json).line, separator);
 });
