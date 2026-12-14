@@ -9,6 +9,8 @@ type Profile = {
   displayName: string;
   brandName: string | null;
   status: string;
+  applicationReviewNote?: string | null;
+  reviewedAt?: string | null;
 };
 
 async function readObject(response: Response): Promise<Record<string, unknown>> {
@@ -124,6 +126,7 @@ export function DesignerApplyClient({ apiBase }: { apiBase: string | null }) {
       <h2>Profilin oluşturuldu.</h2>
       <p><strong>{profile.displayName}</strong> · @{profile.handle}</p>
       <p className={styles.statusPill}>{profile.status === 'PENDING' ? 'Yönetici incelemesi bekleniyor' : profile.status}</p>
+      {profile.applicationReviewNote ? <p className={styles.formMessage}>Yönetici notu: {profile.applicationReviewNote}</p> : null}
       <p>Başvuru kabulü ve tasarım gönderme yetkisi ayrı yönetici kontrolüne tabidir.</p>
       <a className={styles.formButton} href="/designers/dashboard">Tasarımcı paneline git</a>
       {message ? <p className={styles.formMessage} role="status">{message}</p> : null}
