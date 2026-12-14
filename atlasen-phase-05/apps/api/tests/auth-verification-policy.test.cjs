@@ -42,3 +42,12 @@ test('enforces verification resend cooldown using server timestamps', () => {
 test('normalizes customer emails using NFKC, trimming and lowercase', () => {
   assert.equal(normalizeCustomerEmail('  USER@Example.COM  '), 'user@example.com');
 });
+
+test('creates a separate short-lived password reset token', () => {
+  const now = new Date('2026-12-14T12:00:00.000Z');
+  const reset = require('../.test-dist/auth/auth-verification.policy.js').createPasswordResetToken(now);
+  assert.equal(reset.token.length, 43);
+  assert.match(reset.token, /^[A-Za-z0-9_-]{43}$/);
+  assert.equal(reset.tokenHash, hashEmailVerificationToken(reset.token));
+  assert.equal(reset.expiresAt.getTime(), now.getTime() + 30 * 60 * 1_000);
+});
