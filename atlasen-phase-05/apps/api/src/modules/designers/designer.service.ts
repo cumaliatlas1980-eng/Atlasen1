@@ -6,8 +6,8 @@ import {
   ServiceUnavailableException,
 } from '@nestjs/common';
 import { randomBytes } from 'node:crypto';
-import { AtlasenDatabase, type AtlasenTransactionClient } from '@atlasen/database';
-import { normalizeDesignerProfile, normalizeDesignerSubmission } from './designer.policy';
+import { AtlasenDatabase, Prisma, type AtlasenTransactionClient } from '@atlasen/database';
+import { normalizeDesignerProfile, normalizeDesignerSubmission, normalizeDesignerSubmissionUpdate } from './designer.policy';
 import type {
   ApplyDesignerProfileDto,
   CreateDesignerSubmissionDto,
@@ -69,7 +69,7 @@ export class DesignerService {
       select: { id: true, status: true },
     });
     if (!profile) throw new NotFoundException('Designer profile not found. Submit a designer application first.');
-    if (profile.status === 'REJECTED' || profile.status === 'SUSPENDED') {
+    if (profile.status === 'REJECTED' || profile.status === 'SUSPENDED' || profile.status === 'PAUSED') {
       throw new ConflictException('This designer profile cannot submit or edit designs');
     }
     return profile;
@@ -241,7 +241,7 @@ export class DesignerService {
   }
 
   async updateSubmission(customerId: string, userId: string, submissionId: string, input: UpdateDesignerSubmissionDto) {
-    const normalized = normalizeDesignerSubmission(input);
+    const normalized = normalizeDesignerSubmissionUpdate(input);
     if (Object.keys(normalized).length === 0) throw new BadRequestException('At least one field is required');
     return this.transaction(async (tx) => {
       const profile = await this.getOwnedProfile(tx, customerId);
@@ -255,7 +255,7 @@ export class DesignerService {
       }
       const updated = await tx.designerSubmission.update({
         where: { id: existing.id },
-        data: { ...normalized, status: 'DRAFT', aiReviewStatus: 'PENDING', aiScoreBasisPoints: null, aiSummary: null, aiFindings: undefined, aiReviewedAt: null },
+        data: { ...normalized, status: 'DRAFT', aiReviewStatus: 'PENDING', aiScoreBasisPoints: null, aiSummary: null, aiFindings: Prisma.DbNull, aiReviewedAt: null },
         select: { id: true, submissionNumber: true, title: true, status: true, aiReviewStatus: true, updatedAt: true },
       });
       await tx.designerReviewEvent.create({
