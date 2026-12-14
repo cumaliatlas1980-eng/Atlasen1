@@ -1,5 +1,5 @@
 path,bytes,sha256
-".env.example",1524,637f07358c3865226ec8849d7ef1d423a854393e9b2e3a075c2cbc6185f7be53
+".env.example",1550,62c3d1ca375cc9375acbab7689c772fd24549d8865e8e884b2db09099e0c24b7
 ".gitignore",113,196bb4e146a02fb57905b37bba3fae75a33d99061c2c99461e1dcbb0ecad5ab8
 ".npmrc",73,682f9ad4dd31a0a109ee8b43d5f8aac4b2b9ff307e0d08dd7812b5d74cf376cf
 ".nvmrc",8,b911698dc3cf3227d34d0ad6727f1c4408791203c9665de99ab959331a1fb07d
@@ -168,7 +168,7 @@ path,bytes,sha256
 "apps/storefront/app/fit-guide/page.tsx",4042,510532e25cb1c5df155fb38f0207a59a72c69cd28f523633dff414336edbad5b
 "apps/storefront/app/global-error.tsx",529,bf9a3968c2252e9feb7eb1a4b1600a39a2897e4c4650b58df9efddd8ca272928
 "apps/storefront/app/help/page.tsx",7979,bbf03fc04431e79c5b8730446cb07bd615e892b257d5fd6a34814f1042567ace
-"apps/storefront/app/layout.tsx",1240,fdc80a71bf0057ae160859ffe7be7d6036963fb1f4ab53d0ef68b297b2f4ce81
+"apps/storefront/app/layout.tsx",1382,c04a8058ff2efbb056eba8e670e94a6247d275cde64d7677eba24215d6cf78e4
 "apps/storefront/app/loading.tsx",324,c0669f6472191e0766a4594937c8a619613b79146f68f4467d61c74c9b706e96
 "apps/storefront/app/not-found.tsx",419,5c13fb1eac75f12aa86ba1501ea254eec8ecd95d52882fc06f57ad307c2a5a9f
 "apps/storefront/app/page.tsx",10864,a502acdaab20b174f3607e6ca1e59a61b329ab7066018aab6aeed1120eefbbfe
@@ -177,11 +177,11 @@ path,bytes,sha256
 "apps/storefront/app/products/catalog.css",6474,a4433872ed646d1cb3b1b6402f46c68392f41d3144c44514c6adf443e862eaeb
 "apps/storefront/app/products/page.tsx",7885,c45741b0a93080f54e09d38ba30768c1ea1fd78f22923818ddd98fdfc20a5c7a
 "apps/storefront/app/returns/page.tsx",5624,3efce6897bfed880461b7ac195a8334a01e41b3b333e51c477bbf7542f18dd30
-"apps/storefront/app/robots.ts",524,5c35d7ce7a82832718579d7302301a1063a1e1a164f3375b1859ef914a593d96
+"apps/storefront/app/robots.ts",602,eee8986adbe0e73aced26370892068182c3bbc7e1e13416ae08018254dbf469f
 "apps/storefront/app/service-pages.css",19101,002dea8a6cfb41ff8505dd150b5f9a8a88e516b73785e5c6552fd674840de025
 "apps/storefront/app/shipping/page.tsx",2764,44430123ee29709dc92a5b247240fc7121411157228e81cbec6b9ff220199a5e
 "apps/storefront/app/site.css",16146,84aa854afefe922343eb671187f29c4396c3828c4a2f3a6e1ec6732fd6923cf9
-"apps/storefront/app/sitemap.ts",608,390e4285e06a755f88b1a94f2d2f5079a608acf53c1cc59d3a6f8d463f56bf7a
+"apps/storefront/app/sitemap.ts",1927,15826546cc7f96e4e7d4d139de16a3e6cdd760c1f51841dcb597170cf43c2e32
 "apps/storefront/components/cart/add-to-cart.tsx",7638,b21cf10cf235ac1dbe01989c63df7e87127de8e293564d263ab7d00276e1e76c
 "apps/storefront/components/product/product-gallery.tsx",1714,c9b34325650da32dafe20cb179dba012589a5786988d8da614785e4c878e7269
 "apps/storefront/components/product/product-reviews.tsx",5690,3266338ed09434772a9123b5e8f207283f281788e64a4368823b5def2f6b7251
@@ -190,6 +190,7 @@ path,bytes,sha256
 "apps/storefront/lib/checkout.ts",8542,c3f4426e51de671880e36de48f3a2562cb9d2e2d6822271a25f26af2ac766f18
 "apps/storefront/lib/format-money.ts",1800,a1fb4649fbe9dc4233a25715077ab1d438b06bfc0aeb913677e8b0ab11f111af
 "apps/storefront/lib/public-api.ts",632,09263835885c33dd60d7817eeccca44abf27b4dbcc6fc0320a58d4e775f9228d
+"apps/storefront/lib/site-url.ts",653,4b94dbb6e246472fde8bfcc7ab14d8b172dc82ef283921722e927bd24f851627
 "apps/storefront/lib/wishlist.ts",1812,cf68092408b45b1a6cf04713f54e623d7495da804f67c71a3304de2c5d4dcdb5
 "apps/storefront/next.config.ts",442,27e1716b6df80fd96b00db46b361d1cdd536d1fd7658ce75a85292b1471d05ad
 "apps/storefront/package.json",921,7cb3280ad914bd5c03062129685571cf31ad74002744cc0d67826ae62ac19cd2
@@ -291,7 +292,7 @@ path,bytes,sha256
 "packages/domain/src/referral.ts",3270,8a1f7b1d788225027bff3c80d9c61e6576345f6e72451ad132e96b54bd4a680f
 "packages/domain/tests/domain.test.cjs",19459,da4e72263f4bfecab4c821382f3a7fb66ac218ca3cc2687a21de0a6f669eeb4c
 "packages/domain/tsconfig.json",235,bd9aaf7e5769ebd394132babffd4be86957aeee1bf022b710a4262bc1be900bb
-"pnpm-lock.yaml",166257,4546caee7c2d6d0b29712540c8c9453139765be10c6d2a0055cfb2424731ff65
+"pnpm-lock.yaml",166257,195b1f2b04b6138cbb95db92de0eaa238816cd5e2d02b7b4c6b7ed61579df8cc
 "pnpm-workspace.yaml",120,b85389930ce8a74d244a32658a2a7ea8fefb704289a83f0b406b3073dea80f81
 "README.md",11335,e8e93e8d9620e58d0e198eaf9fb1a32626106ca727dc99de61df0246a5ba7357
 "scripts/audit-project.cjs",7498,074b45da4ebd6a483c0aac140d4288b467edbf692ac1caa600a78019bc986679
