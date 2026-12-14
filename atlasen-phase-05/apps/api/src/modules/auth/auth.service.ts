@@ -105,7 +105,7 @@ export class AuthService {
         where: { id: user.id, emailVerificationTokenHash: verification.tokenHash },
         data: { emailVerificationSentAt: new Date(0) },
       }).catch(() => undefined);
-      throw new ServiceUnavailableException('Hesap taslağın oluşturuldu ancak doğrulama e-postası gönderilemedi. Biraz sonra doğrulama bağlantısını yeniden iste.');
+      return { message: this.genericVerificationMessage };
     }
 
     return { message: this.genericVerificationMessage };
@@ -177,7 +177,7 @@ export class AuthService {
         where: { id: user.id, emailVerificationTokenHash: verification.tokenHash },
         data: { emailVerificationSentAt: new Date(0) },
       }).catch(() => undefined);
-      throw new ServiceUnavailableException('Doğrulama e-postası şu anda gönderilemedi. Lütfen daha sonra yeniden dene.');
+      return { message: this.genericVerificationMessage };
     }
 
     return { message: this.genericVerificationMessage };
