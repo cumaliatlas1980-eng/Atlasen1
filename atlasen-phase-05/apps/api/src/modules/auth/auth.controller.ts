@@ -3,7 +3,7 @@ import { ApiCookieAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import type { Request, Response } from 'express';
 import { clearSessionCookie, setSessionCookie } from './auth.cookies';
-import { LoginDto, RegisterCustomerDto, ResendVerificationDto, VerifyEmailDto } from './auth.dto';
+import { LoginDto, PasswordResetDto, PasswordResetRequestDto, RegisterCustomerDto, ResendVerificationDto, VerifyEmailDto } from './auth.dto';
 import { AuthService } from './auth.service';
 import { CustomerSessionGuard } from './customer-session.guard';
 import { SameOriginMutationGuard } from './origin.guard';
@@ -21,6 +21,24 @@ export class AuthController {
   @ApiOperation({ summary: 'Create a pending customer account and send a single-use email verification link' })
   register(@Body() input: RegisterCustomerDto) {
     return this.auth.register(input);
+  }
+
+  @Post('password-reset-request')
+  @HttpCode(202)
+  @Throttle({ default: { limit: 3, ttl: 15 * 60_000 } })
+  @UseGuards(SameOriginMutationGuard)
+  @ApiOperation({ summary: 'Request a single-use password reset link without revealing whether a customer account exists' })
+  requestPasswordReset(@Body() input: PasswordResetRequestDto) {
+    return this.auth.requestPasswordReset(input.email);
+  }
+
+  @Post('password-reset')
+  @HttpCode(200)
+  @Throttle({ default: { limit: 10, ttl: 15 * 60_000 } })
+  @UseGuards(SameOriginMutationGuard)
+  @ApiOperation({ summary: 'Reset a customer password with a single-use token and revoke all existing sessions' })
+  resetPassword(@Body() input: PasswordResetDto) {
+    return this.auth.resetPassword(input);
   }
 
   @Post('verify-email')
