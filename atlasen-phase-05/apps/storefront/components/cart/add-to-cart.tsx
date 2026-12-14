@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { formatMoneyMinor } from '../../lib/format-money';
 import { parsePublicWishlist } from '../../lib/wishlist';
+import posthog from 'posthog-js';
 
 type Variant = {
   id: string;
@@ -193,6 +194,14 @@ export function AddToCart({ apiBase, variants }: { apiBase: string | null; varia
         return;
       }
       setAdded(true);
+      if (posthog.has_opted_in_capturing()) {
+        posthog.capture('cart_item_added', {
+          variant_id: selected.id,
+          sku: selected.sku,
+          quantity,
+          currency: selected.price.currency,
+        });
+      }
       setMessage('Ürün sepetine eklendi. Stok henüz rezerve edilmedi; checkout sırasında yeniden doğrulanacak.');
     } catch {
       setMessage('Sepet servisine ulaşılamıyor. Lütfen tekrar dene.');
@@ -225,6 +234,12 @@ export function AddToCart({ apiBase, variants }: { apiBase: string | null; varia
       setWishlistIds((previous) => removing
         ? previous.filter((id) => id !== selected.id)
         : previous.includes(selected.id) ? previous : [...previous, selected.id]);
+      if (posthog.has_opted_in_capturing()) {
+        posthog.capture(removing ? 'wishlist_item_removed' : 'wishlist_item_added', {
+          variant_id: selected.id,
+          sku: selected.sku,
+        });
+      }
       setWishlistMessage(removing ? 'Ürün favorilerinden çıkarıldı.' : 'Ürün favorilerine eklendi.');
     } catch {
       setWishlistMessage('Favori servisine şu anda ulaşılamıyor.');
