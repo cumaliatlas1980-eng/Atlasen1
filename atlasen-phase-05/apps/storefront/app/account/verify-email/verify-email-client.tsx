@@ -20,7 +20,7 @@ async function readMessage(response: Response): Promise<string> {
     : 'Doğrulama bağlantısı geçersiz veya süresi dolmuş olabilir.';
 }
 
-export function VerifyEmailClient({ apiBase, token }: { apiBase: string | null; token: string | null }) {
+export function VerifyEmailClient({ apiBase }: { apiBase: string | null }) {
   const [state, setState] = useState<VerificationState>('checking');
   const [message, setMessage] = useState('Doğrulama bağlantısı kontrol ediliyor…');
   const started = useRef(false);
@@ -29,7 +29,10 @@ export function VerifyEmailClient({ apiBase, token }: { apiBase: string | null; 
     if (started.current) return;
     started.current = true;
 
-    if (!token || !/^[A-Za-z0-9_-]{43}$/.test(token)) {
+    const token = window.location.hash.startsWith('#') ? window.location.hash.slice(1) : '';
+    // Keep the single-use token in the URL fragment only; remove it before any later navigation or analytics.
+    window.history.replaceState(window.history.state, '', window.location.pathname);
+    if (!/^[A-Za-z0-9_-]{43}$/.test(token)) {
       setState('error');
       setMessage('Doğrulama bağlantısı eksik veya geçersiz.');
       return;
@@ -59,7 +62,7 @@ export function VerifyEmailClient({ apiBase, token }: { apiBase: string | null; 
     });
 
     return () => { active = false; };
-  }, [apiBase, token]);
+  }, [apiBase]);
 
   return (
     <section className="account-verification-status" aria-live="polite">
