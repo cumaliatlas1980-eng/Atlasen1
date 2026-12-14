@@ -1,14 +1,14 @@
 # ATLASEN project inventory and static review
 
-Generated: 2026-12-12T03:02:16.319Z
+Generated: 2026-12-14T01:41:53.843Z
 
 ## Scope and inventory
 
-- Files inventoried: **305**
-- Total text-file bytes: **1,014,485**
-- Source/config files: **219**
+- Files inventoried: **313**
+- Total text-file bytes: **1,298,242**
+- Source/config files: **221**
 - Test/spec files: **31**
-- Markdown documents: **60**
+- Markdown documents: **62**
 - Storefront route page files: **14**
 - API module directories detected: **15**
 
@@ -16,22 +16,23 @@ Generated: 2026-12-12T03:02:16.319Z
 
 | Extension | Count |
 |---|---:|
-| `.cjs` | 31 |
+| `.cjs` | 32 |
 | `.css` | 12 |
 | `.csv` | 1 |
 | `.cts` | 1 |
 | `.example` | 1 |
-| `.json` | 17 |
-| `.md` | 60 |
+| `.json` | 18 |
+| `.md` | 62 |
 | `.prisma` | 1 |
 | `.ps1` | 1 |
 | `.sh` | 4 |
-| `.sql` | 15 |
+| `.sql` | 16 |
+| `.toml` | 1 |
 | `.ts` | 119 |
 | `.tsx` | 37 |
-| `.yaml` | 1 |
+| `.yaml` | 2 |
 | `.yml` | 1 |
-| `[no extension]` | 3 |
+| `[no extension]` | 4 |
 
 ## Static review signals
 
