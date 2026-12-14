@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
 import posthog from 'posthog-js';
@@ -198,6 +199,7 @@ export function AccountClient({ apiBase }: { apiBase: string | null }) {
           <button type="button" className="account-mode-toggle" onClick={() => toggleRegisterMode(!registerMode)} disabled={submitting}>
             {registerMode ? 'Zaten hesabın var mı? Giriş yap.' : 'Yeni misin? ATLASEN hesabı oluştur.'}
           </button>
+          {!registerMode ? <Link className="account-mode-toggle" href="/account/forgot-password">Şifremi unuttum</Link> : null}
           {registerMode && canResend ? <button type="button" className="account-resend-button" onClick={() => void resendVerification()} disabled={submitting}>
             Doğrulama e-postasını yeniden gönder
           </button> : null}
