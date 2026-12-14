@@ -56,13 +56,18 @@ export default async function HomePage() {
           </div>
           <div className="hero-color-note"><span>COLOR STUDY / 001</span><div className="hero-swatches" aria-label="Krem, adaçayı yeşili, derin mavi ve toprak tonları"><i className="swatch-cream" /><i className="swatch-sage" /><i className="swatch-blue" /><i className="swatch-clay" /></div></div>
         </div>
-        <div className="hero-art" aria-label="ATLASEN için krem, adaçayı ve mavi tonlarda soyut mimari form kompozisyonu" role="img">
-          <div className="art-frame">
-            <div className="art-sun" /><div className="art-plane art-plane-a" /><div className="art-plane art-plane-b" /><div className="art-plane art-plane-c" /><div className="art-column" /><div className="art-orbit" />
-            <span className="art-coordinate">37° 00′ N / 35° 19′ E</span><span className="art-caption">STUDY Nº 01 — VOLUME / LIGHT / BALANCE</span>
-          </div>
+        <div className="hero-art">
+          <img
+            className="hero-art-image"
+            src="https://cdn.creativeclaw.co/u/f54c0952/images/ff5a8441-66f9-4df1-b597-7cf11b50b933.jpg"
+            alt="ATLASEN'in krem, adaçayı ve mavi tonlarında mimari moda editoryal kampanya konsepti"
+            fetchPriority="high"
+            decoding="async"
+          />
+          <span className="hero-art-shade" aria-hidden="true" />
           <span className="hero-index">01 — 04 / ATLASEN</span>
           <span className="hero-side-note">FORM FOLLOWS FEELING</span>
+          <span className="hero-art-caption">EDITORIAL STUDY / 001</span>
         </div>
       </section>
 
