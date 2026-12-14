@@ -13,6 +13,13 @@ export const metadata: Metadata = {
     title: 'ATLASEN — Form, materyal, karakter',
     description: 'Mimari formdan ilham alan, gündelik hayata uyarlanan çağdaş giyim.',
     url: '/',
+    images: [{ url: 'https://cdn.creativeclaw.co/u/f54c0952/images/ff5a8441-66f9-4df1-b597-7cf11b50b933.jpg' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'ATLASEN — Form, materyal, karakter',
+    description: 'Mimari formdan ilham alan, gündelik hayata uyarlanan çağdaş giyim.',
+    images: ['https://cdn.creativeclaw.co/u/f54c0952/images/ff5a8441-66f9-4df1-b597-7cf11b50b933.jpg'],
   },
 };
 
