@@ -22,11 +22,21 @@ jobs:
       run:
         working-directory: atlasen-phase-05
     steps:
-      - name: Checkout feature branch
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
-          fetch-depth: 0
+      - name: Initialize SHA-256 compatible repository
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          # This repository uses Git's SHA-256 object format; actions/checkout's
+          # default SHA-1 initialization cannot fetch it.
+          git init --object-format=sha256
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          AUTH_HEADER="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w 0)"
+          git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $AUTH_HEADER"
+          git fetch --no-tags --depth=1 origin "+${GITHUB_REF}:refs/remotes/origin/${GITHUB_REF_NAME}"
+          git checkout -B "${GITHUB_REF_NAME}" "refs/remotes/origin/${GITHUB_REF_NAME}"
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -63,7 +73,7 @@ jobs:
             test -s "$TEMP_SQL"
 
             {
-              printf '%s\n' '-- ATLASEN canonical fresh-database baseline.'                 '-- Generated from packages/database/prisma/schema.prisma using Prisma migrate diff.'                 '-- Custom invariants below are maintained as reviewed SQL alongside the Prisma schema.'                 '-- Existing incremental migrations remain in place and execute after this baseline.'
+              printf '%s\n'                 '-- ATLASEN canonical fresh-database baseline.'                 '-- Generated from packages/database/prisma/schema.prisma using Prisma migrate diff.'                 '-- Custom invariants below are maintained as reviewed SQL alongside the Prisma schema.'                 '-- Existing incremental migrations remain in place and execute after this baseline.'
               cat "$TEMP_SQL"
               printf '\n%s\n' '-- Reviewed PostgreSQL domain constraints and ledger invariants.'
               cat scripts/database/POSTGRESQL_DOMAIN_INVARIANTS.sql
