@@ -10,3 +10,14 @@ CREATE UNIQUE INDEX "User_emailVerificationTokenHash_key"
 
 CREATE INDEX "User_emailVerificationExpiresAt_idx"
   ON "User"("emailVerificationExpiresAt");
+
+ALTER TABLE "User"
+  ADD COLUMN "passwordResetTokenHash" VARCHAR(64),
+  ADD COLUMN "passwordResetExpiresAt" TIMESTAMP(3),
+  ADD COLUMN "passwordResetSentAt" TIMESTAMP(3);
+
+CREATE UNIQUE INDEX "User_passwordResetTokenHash_key"
+  ON "User"("passwordResetTokenHash");
+
+CREATE INDEX "User_passwordResetExpiresAt_idx"
+  ON "User"("passwordResetExpiresAt");
