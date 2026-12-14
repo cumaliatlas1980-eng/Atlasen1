@@ -173,7 +173,7 @@ path,bytes,sha256
 "apps/storefront/app/not-found.tsx",419,5c13fb1eac75f12aa86ba1501ea254eec8ecd95d52882fc06f57ad307c2a5a9f
 "apps/storefront/app/page.tsx",10864,a502acdaab20b174f3607e6ca1e59a61b329ab7066018aab6aeed1120eefbbfe
 "apps/storefront/app/privacy/page.tsx",791,b4511b84332131dd027c37e82e2fb149f72c34e2e913999fe6f08933adf17185
-"apps/storefront/app/products/[slug]/page.tsx",8004,46fc23de1a0b8cab3adeff96c5ccc34ad817ae4656c257cb3aec8b831bd2e5c4
+"apps/storefront/app/products/[slug]/page.tsx",8616,4a782dd7a4013b39f0f5af386422ae67b9ca734a58ad6aa105b3154eabab60e3
 "apps/storefront/app/products/catalog.css",6474,a4433872ed646d1cb3b1b6402f46c68392f41d3144c44514c6adf443e862eaeb
 "apps/storefront/app/products/page.tsx",8967,f7e09d3db615579bb2b96e99fe5f56ca4581f713235bb2e7c01905428d7341f4
 "apps/storefront/app/returns/page.tsx",5624,3efce6897bfed880461b7ac195a8334a01e41b3b333e51c477bbf7542f18dd30
@@ -189,14 +189,16 @@ path,bytes,sha256
 "apps/storefront/lib/catalog.ts",12550,eb8714b935a0d798170a7712ee3cbf5d30f54dadb1910d0aa670f2c559cb98c6
 "apps/storefront/lib/checkout.ts",8542,c3f4426e51de671880e36de48f3a2562cb9d2e2d6822271a25f26af2ac766f18
 "apps/storefront/lib/format-money.ts",1800,a1fb4649fbe9dc4233a25715077ab1d438b06bfc0aeb913677e8b0ab11f111af
+"apps/storefront/lib/product-jsonld.ts",2976,e9f1d594bc9acdefd0b6577136d6998e2bc98686b7fe395731a4f71732cd14b8
 "apps/storefront/lib/public-api.ts",632,09263835885c33dd60d7817eeccca44abf27b4dbcc6fc0320a58d4e775f9228d
 "apps/storefront/lib/site-url.ts",653,4b94dbb6e246472fde8bfcc7ab14d8b172dc82ef283921722e927bd24f851627
 "apps/storefront/lib/wishlist.ts",1812,cf68092408b45b1a6cf04713f54e623d7495da804f67c71a3304de2c5d4dcdb5
 "apps/storefront/next.config.ts",442,27e1716b6df80fd96b00db46b361d1cdd536d1fd7658ce75a85292b1471d05ad
-"apps/storefront/package.json",937,f0278f75d03a4797443510b70e4f2d736086573ee072906184d8c2aa8e0e0bac
+"apps/storefront/package.json",959,674e774aba03c8057b7584852ce6045b1c881b5b8bc09c4b48bcf2cd1046be53
 "apps/storefront/proxy.ts",2024,5dd74c0bc46ef4c6cb59e7ab424b0f974dc0669c927db730a585755515ad50fb
 "apps/storefront/tests/catalog-contract.test.cjs",5868,8714f33c588083204ae68c067365ea7c2b39fadfe3272afad2a947e1085c8894
 "apps/storefront/tests/checkout-contract.test.cjs",3776,694c12314f9dd9e78748f7cfef56363fab284a64136f7728dbfbb8d756847676
+"apps/storefront/tests/product-jsonld.test.cjs",3305,080beaabb3889f97f558d6d369836721806d28ac0f501e3386443301cd7fee70
 "apps/storefront/tests/public-api-origin.test.cjs",1333,c393a5f54e90f7a9a425c5a5c9674edf5e47615459e3dceec71452e40b160159
 "apps/storefront/tests/site-url.test.cjs",2299,c304f7c69228201d85d4d91d4dc25a31e2a49b2c31e5144ad1f817660a8a682f
 "apps/storefront/tests/wishlist-contract.test.cjs",1950,a9283e7d5a930b06c70db57bea59b193d54f42a3363fafcf9fd6bf6919055fd2

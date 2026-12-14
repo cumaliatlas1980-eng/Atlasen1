@@ -1,13 +1,13 @@
 # ATLASEN project inventory and static review
 
-Generated: 2026-12-14T03:59:57.279Z
+Generated: 2026-12-14T04:04:59.355Z
 
 ## Scope and inventory
 
-- Files inventoried: **331**
-- Total text-file bytes: **1,426,276**
-- Source/config files: **239**
-- Test/spec files: **33**
+- Files inventoried: **333**
+- Total text-file bytes: **1,433,191**
+- Source/config files: **241**
+- Test/spec files: **34**
 - Markdown documents: **62**
 - Storefront route page files: **17**
 - API module directories detected: **16**
@@ -16,7 +16,7 @@ Generated: 2026-12-14T03:59:57.279Z
 
 | Extension | Count |
 |---|---:|
-| `.cjs` | 34 |
+| `.cjs` | 35 |
 | `.css` | 13 |
 | `.csv` | 1 |
 | `.cts` | 1 |
@@ -28,7 +28,7 @@ Generated: 2026-12-14T03:59:57.279Z
 | `.sh` | 4 |
 | `.sql` | 18 |
 | `.toml` | 1 |
-| `.ts` | 127 |
+| `.ts` | 128 |
 | `.tsx` | 42 |
 | `.yaml` | 2 |
 | `.yml` | 1 |
@@ -40,12 +40,14 @@ This scan is a repository inventory and heuristic source review. Findings requir
 
 - CRITICAL: **0**
 - HIGH: **0**
-- REVIEW: **0**
+- REVIEW: **1**
 - INFO: **0**
 
 ### Findings
 
-No heuristic findings were detected by the configured patterns.
+| Severity | Rule | File | Line |
+|---|---|---|---:|
+| REVIEW | `DANGEROUSLY_SET_INNER_HTML` | `apps/storefront/app/products/[slug]/page.tsx` | 56 |
 
 ## Storefront route files
 
