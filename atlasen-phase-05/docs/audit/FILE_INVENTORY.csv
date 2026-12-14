@@ -1,5 +1,5 @@
 path,bytes,sha256
-".env.example",1550,62c3d1ca375cc9375acbab7689c772fd24549d8865e8e884b2db09099e0c24b7
+".env.example",1697,82f41a8e0b5ec05e6aa003bded925d0861f6d9c1060e14877262a63a3c24823b
 ".gitignore",113,196bb4e146a02fb57905b37bba3fae75a33d99061c2c99461e1dcbb0ecad5ab8
 ".npmrc",73,682f9ad4dd31a0a109ee8b43d5f8aac4b2b9ff307e0d08dd7812b5d74cf376cf
 ".nvmrc",8,b911698dc3cf3227d34d0ad6727f1c4408791203c9665de99ab959331a1fb07d
@@ -138,7 +138,7 @@ path,bytes,sha256
 "apps/api/tsconfig.json",654,be8e28401466a376c92e2b746e621345efe6efcc4317867ed94290cced5772c6
 "apps/api/vitest.config.ts",268,d6a0faed9fb74ceda6c6e4a551425be381eaf7cfd6cf617d9e94b70cff940520
 "apps/storefront/app/about/page.tsx",5925,176491ed961fcfd74ec02bc746ded81043806140b4072541adc59e05682b09c1
-"apps/storefront/app/account/account-client.tsx",5796,b0103b74bf30533e0f73b59d9a41c35234e8ec80afc924088813d6548fb4ef36
+"apps/storefront/app/account/account-client.tsx",6010,c6a3fb7e5280e7b88fb8eb8f11da1a511105a6b9392c9c12f0ccff3b468982be
 "apps/storefront/app/account/account-membership.tsx",5378,21cc80c94669327c8ccd2b3414960653bfa0163d92df017abab7c426895668a7
 "apps/storefront/app/account/account-resources.tsx",18571,ca96b02e4290da1e2c9673c442fc28aa99f9b5975f4e9021c06f148052169f83
 "apps/storefront/app/account/account-returns.tsx",21753,854642494a64ed8ce7eb0cb08afd1bd68802a73e032245d43936563262426837
@@ -157,7 +157,7 @@ path,bytes,sha256
 "apps/storefront/app/checkout/page.tsx",1061,7f5e39466035c3d1d0f6e895345641d8b0acecf8db7e76e26c7f898bbcad9190
 "apps/storefront/app/contact/page.tsx",3927,2000b6b6cd49584c78828af96293e157d2efc7968411373927afd615f5d06878
 "apps/storefront/app/cookie-consent.css",2418,c14eb1ef72d438741bf091f538b0e2e3c7238d93a43a0015bb2ffc0f1892a567
-"apps/storefront/app/cookie-consent.tsx",7202,8fe0c6824be89ad2703d4afb04495471f980514d0dc5f6c5e8eab27d10c5f653
+"apps/storefront/app/cookie-consent.tsx",7698,3f908517f339d54a865180507f363eca8dbc862dc23f1ef10cc5d0e86058e9c2
 "apps/storefront/app/designers/apply/designer-apply-client.tsx",8178,17daede9ea54e94c1206349e37c8cc4287c62b032bbda1d53b709ff0f472e984
 "apps/storefront/app/designers/apply/page.tsx",1344,b222492ee3e71b03f43fcfa630696a53b6fb09cbbcb5eeac331b41666837f1b0
 "apps/storefront/app/designers/dashboard/designer-dashboard-client.tsx",9422,62972bedc770100f9e9ca515b5f424b52536371ba2a752e9125c0c4b349ee7ab
@@ -171,7 +171,7 @@ path,bytes,sha256
 "apps/storefront/app/layout.tsx",1494,558adcba62872c46d7bbf68d9c8f99612b8f68a4ce595b3c7acc17b3534b3401
 "apps/storefront/app/loading.tsx",324,c0669f6472191e0766a4594937c8a619613b79146f68f4467d61c74c9b706e96
 "apps/storefront/app/not-found.tsx",419,5c13fb1eac75f12aa86ba1501ea254eec8ecd95d52882fc06f57ad307c2a5a9f
-"apps/storefront/app/page.tsx",11639,4670a14951c872ae0754d7edbf295b65019f092fd3ac7609442d81c2528ec734
+"apps/storefront/app/page.tsx",12694,db885e9d3a881828f503379b8eee24ae1c6a4e6aa4bce896ab6dc6c68c6267b3
 "apps/storefront/app/privacy/page.tsx",791,b4511b84332131dd027c37e82e2fb149f72c34e2e913999fe6f08933adf17185
 "apps/storefront/app/products/[slug]/page.tsx",8616,4a782dd7a4013b39f0f5af386422ae67b9ca734a58ad6aa105b3154eabab60e3
 "apps/storefront/app/products/catalog.css",6474,a4433872ed646d1cb3b1b6402f46c68392f41d3144c44514c6adf443e862eaeb
@@ -180,12 +180,13 @@ path,bytes,sha256
 "apps/storefront/app/robots.ts",602,eee8986adbe0e73aced26370892068182c3bbc7e1e13416ae08018254dbf469f
 "apps/storefront/app/service-pages.css",19101,002dea8a6cfb41ff8505dd150b5f9a8a88e516b73785e5c6552fd674840de025
 "apps/storefront/app/shipping/page.tsx",2764,44430123ee29709dc92a5b247240fc7121411157228e81cbec6b9ff220199a5e
-"apps/storefront/app/site.css",17302,80274eff6ab7b023fa7eb24177576e9aefe18be96616959c7f19d84d7f09f7f5
+"apps/storefront/app/site.css",18595,ae053442688e9d98f2b58f3f4de80f2eaf919492dc69857d5aaf072706c3ca00
 "apps/storefront/app/sitemap.ts",1927,15826546cc7f96e4e7d4d139de16a3e6cdd760c1f51841dcb597170cf43c2e32
-"apps/storefront/components/cart/add-to-cart.tsx",14625,3a65fcae6a42bcc3b0fecf30d375d7ed98c838aedaa136f9a65a323313d6e4bf
+"apps/storefront/components/cart/add-to-cart.tsx",15115,04d30ef27562e5f8a6277102b6e35ba4d9263019ba0e05403a63ab82845027dd
 "apps/storefront/components/product/product-gallery.tsx",1714,c9b34325650da32dafe20cb179dba012589a5786988d8da614785e4c878e7269
 "apps/storefront/components/product/product-reviews.tsx",5690,3266338ed09434772a9123b5e8f207283f281788e64a4368823b5def2f6b7251
 "apps/storefront/components/ui/service-icon.tsx",798,a01a6d573182305e79d0eef2fc292a4ba78964662144e9b25e0877232b281650
+"apps/storefront/instrumentation-client.ts",430,66d4f2d33f9ceff661ddb921d14436ebfd69f4baa36638d5e219b62823d07f1d
 "apps/storefront/lib/catalog.ts",12550,eb8714b935a0d798170a7712ee3cbf5d30f54dadb1910d0aa670f2c559cb98c6
 "apps/storefront/lib/checkout.ts",8443,7030ee5b950ad2a5e93f86e0cd0793d7b5ca9b162c67b8826403101fadf5a125
 "apps/storefront/lib/format-money.ts",1800,a1fb4649fbe9dc4233a25715077ab1d438b06bfc0aeb913677e8b0ab11f111af
@@ -194,7 +195,7 @@ path,bytes,sha256
 "apps/storefront/lib/site-url.ts",653,4b94dbb6e246472fde8bfcc7ab14d8b172dc82ef283921722e927bd24f851627
 "apps/storefront/lib/wishlist.ts",1812,cf68092408b45b1a6cf04713f54e623d7495da804f67c71a3304de2c5d4dcdb5
 "apps/storefront/next.config.ts",442,27e1716b6df80fd96b00db46b361d1cdd536d1fd7658ce75a85292b1471d05ad
-"apps/storefront/package.json",959,674e774aba03c8057b7584852ce6045b1c881b5b8bc09c4b48bcf2cd1046be53
+"apps/storefront/package.json",989,72e1c0853d2b8dfe1ee38623ffde4b777fa6c1a6ae139086cda8a299724dbb01
 "apps/storefront/proxy.ts",2024,5dd74c0bc46ef4c6cb59e7ab424b0f974dc0669c927db730a585755515ad50fb
 "apps/storefront/tests/catalog-contract.test.cjs",5868,8714f33c588083204ae68c067365ea7c2b39fadfe3272afad2a947e1085c8894
 "apps/storefront/tests/checkout-contract.test.cjs",4585,ef8d2e47a9a755fdfa149e470e078dcea86a1c1fe9b606e5a0fb26b0c87adf42
@@ -295,7 +296,7 @@ path,bytes,sha256
 "packages/domain/src/referral.ts",3270,8a1f7b1d788225027bff3c80d9c61e6576345f6e72451ad132e96b54bd4a680f
 "packages/domain/tests/domain.test.cjs",19459,da4e72263f4bfecab4c821382f3a7fb66ac218ca3cc2687a21de0a6f669eeb4c
 "packages/domain/tsconfig.json",235,bd9aaf7e5769ebd394132babffd4be86957aeee1bf022b710a4262bc1be900bb
-"pnpm-lock.yaml",166257,195b1f2b04b6138cbb95db92de0eaa238816cd5e2d02b7b4c6b7ed61579df8cc
+"pnpm-lock.yaml",169645,5b807993f27edd549c504748937ef675d691b60b0d0de091fa0897d8ea36ea30
 "pnpm-workspace.yaml",120,b85389930ce8a74d244a32658a2a7ea8fefb704289a83f0b406b3073dea80f81
 "README.md",11335,e8e93e8d9620e58d0e198eaf9fb1a32626106ca727dc99de61df0246a5ba7357
 "scripts/audit-project.cjs",7498,074b45da4ebd6a483c0aac140d4288b467edbf692ac1caa600a78019bc986679

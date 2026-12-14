@@ -1,12 +1,12 @@
 # ATLASEN project inventory and static review
 
-Generated: 2026-12-14T04:36:57.317Z
+Generated: 2026-12-14T04:41:50.759Z
 
 ## Scope and inventory
 
-- Files inventoried: **333**
-- Total text-file bytes: **1,437,121**
-- Source/config files: **241**
+- Files inventoried: **334**
+- Total text-file bytes: **1,444,664**
+- Source/config files: **242**
 - Test/spec files: **34**
 - Markdown documents: **62**
 - Storefront route page files: **17**
@@ -28,7 +28,7 @@ Generated: 2026-12-14T04:36:57.317Z
 | `.sh` | 4 |
 | `.sql` | 18 |
 | `.toml` | 1 |
-| `.ts` | 128 |
+| `.ts` | 129 |
 | `.tsx` | 42 |
 | `.yaml` | 2 |
 | `.yml` | 1 |
