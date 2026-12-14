@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 
 type VerificationState = 'checking' | 'success' | 'error';
+type VerificationResult = { state: 'success' | 'error'; message: string };
 
 async function readMessage(response: Response): Promise<string> {
   try {
@@ -23,16 +24,19 @@ async function readMessage(response: Response): Promise<string> {
 export function VerifyEmailClient({ apiBase }: { apiBase: string | null }) {
   const [state, setState] = useState<VerificationState>('checking');
   const [message, setMessage] = useState('Doğrulama bağlantısı kontrol ediliyor…');
-  const started = useRef(false);
+  const tokenRef = useRef<string | null | undefined>(undefined);
+  const requestRef = useRef<Promise<VerificationResult> | null>(null);
 
   useEffect(() => {
-    if (started.current) return;
-    started.current = true;
+    if (tokenRef.current === undefined) {
+      const fragment = window.location.hash.startsWith('#') ? window.location.hash.slice(1) : '';
+      // Keep the single-use token in the URL fragment only; remove it before any later navigation or analytics.
+      window.history.replaceState(window.history.state, '', window.location.pathname);
+      tokenRef.current = /^[A-Za-z0-9_-]{43}$/.test(fragment) ? fragment : null;
+    }
 
-    const token = window.location.hash.startsWith('#') ? window.location.hash.slice(1) : '';
-    // Keep the single-use token in the URL fragment only; remove it before any later navigation or analytics.
-    window.history.replaceState(window.history.state, '', window.location.pathname);
-    if (!/^[A-Za-z0-9_-]{43}$/.test(token)) {
+    const token = tokenRef.current;
+    if (!token) {
       setState('error');
       setMessage('Doğrulama bağlantısı eksik veya geçersiz.');
       return;
@@ -43,24 +47,27 @@ export function VerifyEmailClient({ apiBase }: { apiBase: string | null }) {
       return;
     }
 
-    let active = true;
-    void fetch(`${apiBase}/api/v1/auth/verify-email`, {
+    // Reuse the same request across React Strict Mode's setup/cleanup replay.
+    requestRef.current ??= fetch(`${apiBase}/api/v1/auth/verify-email`, {
       method: 'POST',
       credentials: 'include',
       cache: 'no-store',
       headers: { 'content-type': 'application/json', accept: 'application/json' },
       body: JSON.stringify({ token }),
-    }).then(async (response) => {
-      const nextMessage = await readMessage(response);
-      if (!active) return;
-      setMessage(nextMessage);
-      setState(response.ok ? 'success' : 'error');
-    }).catch(() => {
-      if (!active) return;
-      setState('error');
-      setMessage('Doğrulama servisine şu anda ulaşılamıyor. Bağlantını kontrol edip yeniden deneyebilirsin.');
-    });
+    }).then(async (response) => ({
+      state: response.ok ? 'success' as const : 'error' as const,
+      message: await readMessage(response),
+    })).catch(() => ({
+      state: 'error' as const,
+      message: 'Doğrulama servisine şu anda ulaşılamıyor. Bağlantını kontrol edip yeniden deneyebilirsin.',
+    }));
 
+    let active = true;
+    void requestRef.current.then((result) => {
+      if (!active) return;
+      setMessage(result.message);
+      setState(result.state);
+    });
     return () => { active = false; };
   }, [apiBase]);
 
