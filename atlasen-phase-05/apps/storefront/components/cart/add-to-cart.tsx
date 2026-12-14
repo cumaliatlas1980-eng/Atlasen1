@@ -67,7 +67,7 @@ function uniqueSizes(values: string[]): string[] {
 
 async function readPayload(response: Response): Promise<Record<string, unknown>> {
   const length = response.headers.get('content-length');
-  if (length && /^\\d+$/.test(length) && Number(length) > 500_000) return {};
+  if (length && /^\d+$/.test(length) && Number(length) > 500_000) return {};
   const text = await response.text();
   if (new TextEncoder().encode(text).byteLength > 500_000) return {};
   try {
