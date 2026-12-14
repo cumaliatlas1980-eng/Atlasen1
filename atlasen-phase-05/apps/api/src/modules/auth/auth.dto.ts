@@ -43,3 +43,20 @@ export class ResendVerificationDto {
   @MaxLength(320)
   email!: string;
 }
+
+export class PasswordResetRequestDto {
+  @IsEmail()
+  @MaxLength(320)
+  email!: string;
+}
+
+export class PasswordResetDto {
+  @IsString()
+  @Matches(/^[A-Za-z0-9_-]{43}$/)
+  token!: string;
+
+  @IsString()
+  @MinLength(12)
+  @MaxLength(128)
+  password!: string;
+}
