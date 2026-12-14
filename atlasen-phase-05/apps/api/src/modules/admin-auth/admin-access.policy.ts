@@ -42,6 +42,8 @@ const STEP_UP_ADMIN_PERMISSIONS = new Set([
   'security.secrets.rotate',
   'integrations.credentials.rotate',
   'users.mfa.reset',
+  'designers.applications.approve',
+  'designers.submissions.review',
 ]);
 
 export const ADMIN_STEP_UP_MFA_MAX_AGE_MS = 5 * 60 * 1_000;
