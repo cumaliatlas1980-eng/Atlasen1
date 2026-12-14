@@ -116,7 +116,7 @@ jobs:
               const client = new Client({ connectionString: process.env.DATABASE_URL });
               await client.connect();
               try {
-                const required = ["Product", "User", "Order", "Payment", "ShipmentItem", "Wishlist", "OutboxEvent"];
+                const required = ["Product", "User", "Order", "Payment", "ShipmentItem", "Wishlist", "OutboxEvent", "DesignerProfile", "DesignerSubmission", "DesignerSubmissionAsset", "DesignerReviewEvent"];
                 const result = await client.query(
                   "SELECT input AS name, to_regclass(input) IS NOT NULL AS present FROM unnest($1::text[]) AS input",
                   [required.map((name) => "public.\"" + name + "\"")]
@@ -126,7 +126,7 @@ jobs:
                   "SELECT migration_name FROM \"_prisma_migrations\" WHERE finished_at IS NOT NULL ORDER BY started_at"
                 );
                 if (missing.length) throw new Error("Missing required tables: " + missing.join(", "));
-                if (migrations.rowCount !== 7) throw new Error("Expected 7 successful migrations, found " + migrations.rowCount);
+                if (migrations.rowCount !== 8) throw new Error("Expected 8 successful migrations, found " + migrations.rowCount);
                 console.log("Disposable PostgreSQL migration smoke test passed:", migrations.rows.map((row) => row.migration_name).join(", "));
               } finally {
                 await client.end();
