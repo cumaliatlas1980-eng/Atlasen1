@@ -268,6 +268,9 @@ export class DesignerService {
   async submitSubmission(customerId: string, userId: string, submissionId: string) {
     return this.transaction(async (tx) => {
       const profile = await this.getOwnedProfile(tx, customerId);
+      if (profile.status !== 'ACTIVE') {
+        throw new ConflictException('Designer application must be approved before a submission can enter review');
+      }
       const submission = await tx.designerSubmission.findFirst({
         where: { id: submissionId, designerId: profile.id },
         select: {
