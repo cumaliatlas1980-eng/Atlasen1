@@ -131,12 +131,28 @@ export class DesignerService {
         proposedCurrency: true,
         createdAt: true,
         updatedAt: true,
-        _count: { select: { assets: true, reviewEvents: true } },
+        assets: {
+          select: {
+            id: true,
+            originalFilename: true,
+            contentType: true,
+            sizeBytes: true,
+            scanStatus: true,
+            createdAt: true,
+          },
+          orderBy: { createdAt: 'asc' },
+        },
+        _count: { select: { reviewEvents: true } },
       },
     });
     return submissions.map((submission) => ({
       ...submission,
       proposedPriceMinor: submission.proposedPriceMinor?.toString() ?? null,
+      assets: submission.assets.map((asset) => ({
+        ...asset,
+        sizeBytes: asset.sizeBytes.toString(),
+        createdAt: asset.createdAt.toISOString(),
+      })),
       createdAt: submission.createdAt.toISOString(),
       updatedAt: submission.updatedAt.toISOString(),
     }));
