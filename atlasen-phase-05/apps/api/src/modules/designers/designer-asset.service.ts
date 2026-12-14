@@ -84,6 +84,17 @@ export class DesignerAssetService {
 
     try {
       const asset = await this.database.$transaction(async (tx) => {
+        const currentCount = await tx.designerSubmissionAsset.count({ where: { submissionId } });
+        if (currentCount >= MAX_DESIGNER_ASSETS_PER_SUBMISSION) {
+          throw new BadRequestException('A submission can contain at most 10 files');
+        }
+        const duplicateInsideTransaction = await tx.designerSubmissionAsset.findFirst({
+          where: { submissionId, sha256 },
+          select: { id: true },
+        });
+        if (duplicateInsideTransaction) {
+          throw new ConflictException('This exact file has already been uploaded to this submission');
+        }
         const created = await tx.designerSubmissionAsset.create({
           data: {
             id: assetId,
@@ -122,7 +133,7 @@ export class DesignerAssetService {
           },
         });
         return created;
-      });
+      }, { isolationLevel: 'Serializable', maxWait: 5_000, timeout: 10_000 });
 
       return {
         ...asset,
