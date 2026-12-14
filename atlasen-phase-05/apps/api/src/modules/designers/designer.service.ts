@@ -295,7 +295,7 @@ export class DesignerService {
       }
       const updated = await tx.designerSubmission.update({
         where: { id: submission.id },
-        data: { status: 'SUBMITTED', aiReviewStatus: 'PENDING', aiScoreBasisPoints: null, aiSummary: null, aiFindings: undefined, aiReviewedAt: null },
+        data: { status: 'SUBMITTED', aiReviewStatus: 'PENDING', aiScoreBasisPoints: null, aiSummary: null, aiFindings: Prisma.DbNull, aiReviewedAt: null },
         select: { id: true, submissionNumber: true, status: true, aiReviewStatus: true, updatedAt: true },
       });
       await tx.designerReviewEvent.create({
