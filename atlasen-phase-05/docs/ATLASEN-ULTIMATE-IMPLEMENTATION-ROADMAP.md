@@ -171,3 +171,14 @@ Bir modül ancak aşağıdakiler sağlanırsa `Tamamlandı` kabul edilir:
 - Kargo, transactional email, Sentry, GA4 ve özel alan adı henüz entegre/verified değil.
 - Gerçek ürün görselleri, ürün verisi, üretim partnerleri, BOM ve maliyet tabloları yok.
 - Güncel feature için browser-driven E2E, visual regression, gerçek cihaz/mobile, accessibility/performance ve security penetration audit henüz tamamlanmadı (Vercel quota blokajı).
+
+## 2026-12-14 mağaza geliştirme dilimi — doğrulanmış
+
+- Canonical storefront URL doğrulaması eklendi; üretimde HTTPS dışında URL kabul edilmez. Alan adı yoksa metadataBase uydurulmaz ve indeksleme kilidi kapalı kalır.
+- Google Search Console için GOOGLE_SITE_VERIFICATION metadata desteği eklendi. Sahiplik doğrulaması gerçek alan adı kaydı yapıldıktan sonra tamamlanmalıdır.
+- Sitemap'e yalnızca API'den yayınlanmış, aktif TRY fiyatlı ürünler eklenir; ürün sayfa sorgusu sınırlandırılmıştır.
+- Katalog kategorileri için API uç noktası eklendi. Sadece yayında, fiyatı aktif ürünle ilişkili kategoriler döner; storefront filtresi canlı kategori verisini kullanır.
+- Apparel varyantlarında beden/renk ayrı seçimlere ayrıldı; beden sıralaması standardize edildi. Diğer varyant yapıları için birleşik seçim korunur.
+- Ürün API'si TR depolarındaki satılabilir durumu yalnız boolean olarak verir (onHand - reserved - quarantined > 0). Depo miktarları public API'den açılmaz; sepete ekleme/checkout sunucu doğrulaması devam eder.
+- Alan adı kuralları, katalog kategori/ürün payload sözleşmesi için yeni unit testleri eklendi. Güncel feature CI run 49208729026 success: kaynak sözdizimi, Prisma validate, disposable PostgreSQL migration testleri, API/domain/worker testleri ve tüm workspace build'i geçti.
+- Bu CI sonucu browser E2E, gerçek ödeme, canlı kargo, mobil görsel, erişilebilirlik veya penetrasyon testinin yerine geçmez. Production deploy/merge ve Production DB migration yapılmadı.
