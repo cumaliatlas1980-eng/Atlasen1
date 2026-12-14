@@ -71,6 +71,7 @@ export default async function HomePage() {
             loop
             playsInline
             preload="metadata"
+            src="https://cdn.creativeclaw.co/u/f54c0952/videos/a3257b0e-36f6-4e54-a235-f0e5112b4de4.mp4"
             poster="https://cdn.creativeclaw.co/u/f54c0952/images/ff5a8441-66f9-4df1-b597-7cf11b50b933.jpg"
             aria-hidden="true"
           />
