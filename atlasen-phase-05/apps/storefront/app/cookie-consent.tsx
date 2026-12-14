@@ -13,7 +13,7 @@ function applyAnalyticsConsent(enabled: boolean, capturePageview = false) {
   if (!process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN || !process.env.NEXT_PUBLIC_POSTHOG_HOST) return;
   if (enabled) {
     posthog.opt_in_capturing();
-    if (capturePageview) posthog.capture('$pageview');
+    if (capturePageview) window.dispatchEvent(new Event('atlasen:analytics-consent-enabled'));
   } else {
     posthog.opt_out_capturing();
   }
