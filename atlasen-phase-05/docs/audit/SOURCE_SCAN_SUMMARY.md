@@ -1,22 +1,22 @@
 # ATLASEN project inventory and static review
 
-Generated: 2026-12-14T05:02:41.046Z
+Generated: 2026-12-14T05:26:29.353Z
 
 ## Scope and inventory
 
-- Files inventoried: **334**
-- Total text-file bytes: **1,452,189**
-- Source/config files: **242**
-- Test/spec files: **34**
+- Files inventoried: **348**
+- Total text-file bytes: **1,518,980**
+- Source/config files: **256**
+- Test/spec files: **36**
 - Markdown documents: **62**
-- Storefront route page files: **17**
+- Storefront route page files: **20**
 - API module directories detected: **16**
 
 ### File extensions
 
 | Extension | Count |
 |---|---:|
-| `.cjs` | 35 |
+| `.cjs` | 37 |
 | `.css` | 13 |
 | `.csv` | 1 |
 | `.cts` | 1 |
@@ -26,10 +26,10 @@ Generated: 2026-12-14T05:02:41.046Z
 | `.prisma` | 1 |
 | `.ps1` | 1 |
 | `.sh` | 4 |
-| `.sql` | 18 |
+| `.sql` | 19 |
 | `.toml` | 1 |
-| `.ts` | 129 |
-| `.tsx` | 42 |
+| `.ts` | 133 |
+| `.tsx` | 49 |
 | `.yaml` | 2 |
 | `.yml` | 1 |
 | `[no extension]` | 4 |
@@ -52,7 +52,10 @@ This scan is a repository inventory and heuristic source review. Findings requir
 ## Storefront route files
 
 - `apps/storefront/app/about/page.tsx`
+- `apps/storefront/app/account/forgot-password/page.tsx`
 - `apps/storefront/app/account/page.tsx`
+- `apps/storefront/app/account/reset-password/page.tsx`
+- `apps/storefront/app/account/verify-email/page.tsx`
 - `apps/storefront/app/care/page.tsx`
 - `apps/storefront/app/cart/page.tsx`
 - `apps/storefront/app/checkout/page.tsx`
