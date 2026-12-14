@@ -226,7 +226,7 @@ export function DesignerDashboardClient({ apiBase }: { apiBase: string | null })
           </div>
           {message ? <p className={styles.formMessage} role="status">{message}</p> : null}
           <button className={styles.formButton} type="submit" disabled={saving}>{saving ? 'Kaydediliyor…' : 'Taslağı kaydet'}</button>
-          <p className={styles.formDisclaimer}>Bu ekranda dosya yükleme ve incelemeye gönderme henüz açılmadı. Güvenli dosya deposu, zararlı dosya taraması ve başvuru onay akışı tamamlanmadan taslak üretime gönderilemez.</p>
+          <p className={styles.formDisclaimer}>Görseller özel depoya yüklenir ve doğrulanmış güvenlik taraması tamamlanana kadar karantinada tutulur. PENDING dosyalar incelemeye gönderilemez; tarama servisi bağlanmadan hiçbir dosya CLEAN olarak işaretlenmez.</p>
         </form>
       </section>
     </div>
