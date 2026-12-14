@@ -10,7 +10,7 @@ export function StorefrontPageview() {
 
   useEffect(() => {
     function trackCurrentPath(force = false) {
-      if (!pathname || pathname === '/account/verify-email') {
+      if (!pathname || pathname === '/account/verify-email' || pathname === '/account/reset-password') {
         lastTrackedPath.current = pathname;
         return;
       }
