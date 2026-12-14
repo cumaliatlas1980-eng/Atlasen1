@@ -1,23 +1,23 @@
 # ATLASEN project inventory and static review
 
-Generated: 2026-12-14T01:48:02.172Z
+Generated: 2026-12-14T02:01:48.689Z
 
 ## Scope and inventory
 
-- Files inventoried: **314**
-- Total text-file bytes: **1,317,229**
-- Source/config files: **222**
-- Test/spec files: **31**
+- Files inventoried: **327**
+- Total text-file bytes: **1,387,745**
+- Source/config files: **235**
+- Test/spec files: **32**
 - Markdown documents: **62**
-- Storefront route page files: **14**
-- API module directories detected: **15**
+- Storefront route page files: **17**
+- API module directories detected: **16**
 
 ### File extensions
 
 | Extension | Count |
 |---|---:|
-| `.cjs` | 32 |
-| `.css` | 12 |
+| `.cjs` | 33 |
+| `.css` | 13 |
 | `.csv` | 1 |
 | `.cts` | 1 |
 | `.example` | 1 |
@@ -26,10 +26,10 @@ Generated: 2026-12-14T01:48:02.172Z
 | `.prisma` | 1 |
 | `.ps1` | 1 |
 | `.sh` | 4 |
-| `.sql` | 16 |
+| `.sql` | 17 |
 | `.toml` | 1 |
-| `.ts` | 120 |
-| `.tsx` | 37 |
+| `.ts` | 125 |
+| `.tsx` | 42 |
 | `.yaml` | 2 |
 | `.yml` | 1 |
 | `[no extension]` | 4 |
@@ -55,6 +55,9 @@ No heuristic findings were detected by the configured patterns.
 - `apps/storefront/app/cart/page.tsx`
 - `apps/storefront/app/checkout/page.tsx`
 - `apps/storefront/app/contact/page.tsx`
+- `apps/storefront/app/designers/apply/page.tsx`
+- `apps/storefront/app/designers/dashboard/page.tsx`
+- `apps/storefront/app/designers/page.tsx`
 - `apps/storefront/app/fit-guide/page.tsx`
 - `apps/storefront/app/help/page.tsx`
 - `apps/storefront/app/page.tsx`
