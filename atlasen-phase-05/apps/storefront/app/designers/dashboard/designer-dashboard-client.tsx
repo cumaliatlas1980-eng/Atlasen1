@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import styles from '../designer-pages.module.css';
 
-type Profile = { id: string; handle: string; displayName: string; status: string };
+type Profile = { id: string; handle: string; displayName: string; status: string; applicationReviewNote?: string | null };
 type Submission = { id: string; submissionNumber: string; title: string; status: string; aiReviewStatus: string; createdAt: string };
 
 async function readObject(response: Response): Promise<Record<string, unknown>> {
@@ -147,6 +147,7 @@ export function DesignerDashboardClient({ apiBase }: { apiBase: string | null })
       <section className={styles.profileBanner}>
         <div><p className={styles.statusLabel}>DESIGNER PROFILE</p><h2>{profile.displayName}</h2><p>@{profile.handle}</p></div>
         <span className={styles.statusPill}>{profile.status === 'PENDING' ? 'Başvuru incelemede' : profile.status}</span>
+        {profile.applicationReviewNote ? <p className={styles.formMessage}>Yönetici notu: {profile.applicationReviewNote}</p> : null}
       </section>
 
       <section className={styles.dashboardSection}>
