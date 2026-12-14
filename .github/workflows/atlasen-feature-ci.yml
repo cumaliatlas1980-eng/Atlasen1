@@ -1,0 +1,105 @@
+name: ATLASEN feature CI and initial schema
+
+on:
+  push:
+    branches:
+      - feature/atlasen-ultimate-foundation
+    paths:
+      - "atlasen-phase-05/**"
+      - ".github/workflows/atlasen-feature-ci.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atlasen-feature-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-and-baseline:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: atlasen-phase-05
+    steps:
+      - name: Checkout feature branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: atlasen-phase-05/pnpm-lock.yaml
+
+      - name: Enable pinned pnpm
+        run: |
+          corepack enable
+          corepack prepare pnpm@10.24.0 --activate
+          node --version
+          pnpm --version
+
+      - name: Install workspace dependencies
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Validate Prisma schema
+        run: pnpm --filter @atlasen/database db:validate
+
+      - name: Generate canonical baseline without touching a database
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          PRISMA_DIR="packages/database/prisma"
+          MIGRATIONS_DIR="$PRISMA_DIR/migrations"
+          BASELINE_DIR="$MIGRATIONS_DIR/0_init"
+          if [[ ! -e "$BASELINE_DIR" ]]; then
+            mkdir -p "$BASELINE_DIR"
+            TEMP_SQL="$(mktemp)"
+            trap 'rm -f "$TEMP_SQL"' EXIT
+            pnpm --filter @atlasen/database exec prisma migrate diff --from-empty --to-schema prisma/schema.prisma --script > "$TEMP_SQL"
+            test -s "$TEMP_SQL"
+
+            {
+              printf '%s\n' '-- ATLASEN canonical fresh-database baseline.'                 '-- Generated from packages/database/prisma/schema.prisma using Prisma migrate diff.'                 '-- Custom invariants below are maintained as reviewed SQL alongside the Prisma schema.'                 '-- Existing incremental migrations remain in place and execute after this baseline.'
+              cat "$TEMP_SQL"
+              printf '\n%s\n' '-- Reviewed PostgreSQL domain constraints and ledger invariants.'
+              cat scripts/database/POSTGRESQL_DOMAIN_INVARIANTS.sql
+              printf '\n%s\n' '-- Default-wishlist uniqueness invariant.'
+              cat scripts/database/POSTGRESQL_WISHLIST_INVARIANTS.sql
+              printf '\n%s\n' '-- PII-minimized return analytics views.'
+              cat scripts/database/POSTGRESQL_RETURN_ANALYTICS_VIEWS.sql
+              printf '\n%s\n' '-- Shipment line-allocation function and trigger.'
+              sed -n '/CREATE OR REPLACE FUNCTION public.atlasen_enforce_shipment_item_quantity()/,$p' \
+                packages/database/prisma/migrations/20261212090000_shipment_item_delivery/migration.sql
+            } > "$BASELINE_DIR/migration.sql"
+
+            printf 'provider = "postgresql"\n' > "$MIGRATIONS_DIR/migration_lock.toml"
+          fi
+
+      - name: Run API and domain test suites
+        run: |
+          pnpm --filter @atlasen/api test
+          pnpm --filter @atlasen/domain test
+          pnpm --filter @atlasen/worker test
+
+      - name: Build all workspace applications
+        run: pnpm build
+
+      - name: Commit baseline if generated
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add packages/database/prisma/migrations/0_init/migration.sql packages/database/prisma/migrations/migration_lock.toml
+          if git diff --cached --quiet; then
+            echo "No new baseline file was generated."
+            exit 0
+          fi
+          git commit -m "Add canonical Prisma baseline without replacing historical migrations"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
