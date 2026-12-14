@@ -55,17 +55,28 @@ export type CatalogResult =
   | { status: 'ok'; products: PublicProduct[]; pagination: CatalogPagination }
   | { status: 'unavailable'; message: string };
 
-function getApiBase(): string | null {
-  const raw = process.env.API_INTERNAL_URL ?? process.env.API_URL ?? (process.env.NODE_ENV === 'production' ? '' : 'http://localhost:4000');
-  if (!raw.trim()) return null;
-  try {
-    const url = new URL(raw);
-    if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.search || url.hash) return null;
-    if (process.env.NODE_ENV === 'production' && url.protocol !== 'https:' && !['localhost', '127.0.0.1', 'api'].includes(url.hostname)) return null;
-    return url.toString().replace(/\/$/, '');
-  } catch {
-    return null;
+export function getApiBase(): string | null {
+  const isProduction = process.env.NODE_ENV === 'production';
+  const candidates = [
+    process.env.API_INTERNAL_URL,
+    process.env.API_URL,
+    process.env.PUBLIC_API_URL,
+    isProduction ? null : 'http://localhost:4000',
+  ];
+
+  for (const raw of candidates) {
+    if (!raw?.trim()) continue;
+    try {
+      const url = new URL(raw);
+      if (!['http:', 'https:'].includes(url.protocol)
+        || url.username || url.password || url.search || url.hash) continue;
+      if (isProduction && url.protocol !== 'https:' && !['localhost', '127.0.0.1', 'api'].includes(url.hostname)) continue;
+      return url.toString().replace(/\/$/, '');
+    } catch {
+      // A malformed higher-priority value must not hide a valid configured fallback.
+    }
   }
+  return null;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
