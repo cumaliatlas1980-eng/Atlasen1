@@ -110,3 +110,20 @@ export class UpdateDesignerSubmissionDto {
   @IsOptional() @IsIn(['TRY'])
   proposedCurrency?: string | null;
 }
+
+
+export class ReviewDesignerApplicationDto {
+  @IsIn(['APPROVE', 'REJECT'])
+  decision!: 'APPROVE' | 'REJECT';
+
+  @IsString() @MinLength(5) @MaxLength(1_500)
+  note!: string;
+}
+
+export class ReviewDesignerSubmissionDto {
+  @IsIn(['APPROVE', 'REQUEST_CHANGES', 'REJECT'])
+  decision!: 'APPROVE' | 'REQUEST_CHANGES' | 'REJECT';
+
+  @IsString() @MinLength(5) @MaxLength(1_500)
+  note!: string;
+}
