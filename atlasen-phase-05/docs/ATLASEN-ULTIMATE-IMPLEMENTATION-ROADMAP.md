@@ -14,7 +14,7 @@
 - Monorepo: pnpm + Turborepo.
 - Uygulamalar: Next.js storefront, Next.js admin, NestJS API, worker.
 - Paketler: database/Prisma, domain, design-system.
-- Git ağacı: 311 dosya; tür dağılımı bu klasördeki `ATLASEN-FILE-REVIEW-REGISTER.md` dosyasında.
+- Git ağacı: 316 dosya; tür dağılımı bu klasördeki `ATLASEN-FILE-REVIEW-REGISTER.md` dosyasında.
 - Uygulama dosyaları: {"admin":9,"api":118,"storefront":56,"worker":7}.
 - Test dosyası: 31.
 - Tasarımcı/pazaryeri API modülü veya `designer/marketplace/royalty/payout/production-order` adlı mevcut kaynak klasörü yok.
@@ -39,6 +39,18 @@
 - Repodaki aktif altı migration dosyası incremental parçadır; kendi SQL açıklamalarında canonical baseline'ın önceden uygulanmasını ister.
 - `SETUP-KIT/database/02-create-fresh-database-baseline.sh` yalnızca boş ve yerel loopback PostgreSQL'de kullanılmak üzere tasarlanmıştır; remote/managed DB'ye uygulanmamalıdır.
 - Bu sebeple migration uygulanmadı. Önce migration geçmişi ve canonical baseline local izole testte oluşturulup doğrulanmalı; sonra staging/preview branch üzerinde test edilmeli; son olarak Production'a ayrı onayla taşınmalıdır.
+
+
+### 2026-12-14 doğrulanmış P0 sonuçları
+
+- Feature branch CI run: `49193323848` — **success**.
+- TypeScript kaynak sözdizimi taraması: 156 dosya geçti.
+- Prisma şeması geçerli.
+- Canonical `0_init` + altı migration tek kullanımlık PostgreSQL 17 veritabanında uygulandı; migration status up to date; gerekli tablolar doğrulandı.
+- API, domain ve worker test adımları geçti; tüm monorepo build'i geçti.
+- Neon Preview dalında 55 temel tablo, 2 view ve 7 Prisma migration kaydı doğrulandı. Preview başlangıç verisinde 0 ürün ve 0 kullanıcı var.
+- Vercel Preview'da `/api/v1/health/ready` 200 ve `/api/v1/products` 200 boş katalog sonucu veriyor. Bu, API'nin veritabanını okuduğunu kanıtlar; gerçek checkout/ödeme E2E'sini kanıtlamaz.
+- Production DB'ye migration uygulanmadı; Production deploy yapılmadı.
 
 ## 3. P0 — çalışma zamanı ve güvenli veri temeli
 
