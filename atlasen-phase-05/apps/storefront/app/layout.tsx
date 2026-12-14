@@ -14,6 +14,9 @@ export const metadata: Metadata = {
   applicationName: 'ATLASEN',
   openGraph: { type: 'website', siteName: 'ATLASEN', title: 'ATLASEN — Form, material, meaning', description: 'Independent design from Türkiye.' },
   robots: { index: process.env.ROBOTS_INDEXING_ENABLED === 'true', follow: process.env.ROBOTS_INDEXING_ENABLED === 'true' },
+  ...(process.env.GOOGLE_SITE_VERIFICATION?.trim()
+    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION.trim() } }
+    : {}),
 };
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#f2efe8' };
