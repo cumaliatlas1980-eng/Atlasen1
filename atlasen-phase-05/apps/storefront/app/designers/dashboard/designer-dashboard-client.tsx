@@ -19,7 +19,10 @@ function toMinorUnits(value: string): string | null {
   const normalized = value.trim().replace(',', '.');
   if (!normalized) return null;
   if (!/^(0|[1-9]\d{0,8})(?:\.\d{1,2})?$/.test(normalized)) throw new Error('Fiyatı 1.250 veya 1.250,50 gibi gir.');
-  const [whole, fraction = ''] = normalized.split('.');
+  const parts = normalized.split('.');
+  const whole = parts[0] ?? '';
+  const fraction = parts[1] ?? '';
+  if (!whole) throw new Error('Fiyat tutarı okunamadı.');
   const minor = BigInt(whole) * 100n + BigInt((fraction + '00').slice(0, 2));
   if (minor <= 0n) throw new Error('Önerilen fiyat sıfırdan büyük olmalı.');
   return minor.toString();
