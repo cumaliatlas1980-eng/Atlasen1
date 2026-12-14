@@ -154,3 +154,24 @@
 .material-study-figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .material-study-figure figcaption{display:flex;justify-content:space-between;gap:16px;padding:12px 14px;color:var(--atlasen-muted);font-size:7px;letter-spacing:.14em}
 @media(max-width:760px){.material-study{grid-template-columns:1fr;gap:26px;padding:12px 0 72px}.material-study-copy{max-width:560px}.material-study-copy h2{font-size:54px;margin:18px 0}.material-study-note{margin-top:22px}.material-study-figure img{aspect-ratio:4/3}}
+
+
+/* ATLASEN / editorial lookbook concepts (not product listings) */
+.editorial-lookbook{padding:18px 0 112px;border-bottom:1px solid var(--atlasen-line)}
+.editorial-lookbook-heading{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-bottom:34px}
+.editorial-lookbook-heading h2{margin:20px 0 0;font:400 clamp(44px,6.5vw,78px)/.96 var(--atlasen-font-serif);letter-spacing:-.06em}
+.editorial-lookbook-heading h2 i{font-weight:400;color:var(--atlasen-accent)}
+.editorial-lookbook-heading>p{max-width:350px;margin:0 0 6px;color:var(--atlasen-ink-soft);font-size:11px;line-height:1.9}
+.editorial-lookbook-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.editorial-lookbook-card{position:relative;min-width:0;margin:0;background:#e8e2d7;overflow:hidden}
+.editorial-lookbook-card img{display:block;width:100%;height:clamp(250px,38vw,520px);object-fit:cover;object-position:center 42%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.editorial-lookbook-card:hover img{transform:scale(1.025)}
+.editorial-lookbook-card figcaption{display:grid;gap:7px;padding:16px 17px 18px}
+.editorial-lookbook-card figcaption span{font-size:7px;letter-spacing:.15em;color:var(--atlasen-muted)}
+.editorial-lookbook-card figcaption strong{font:400 27px var(--atlasen-font-serif);color:var(--atlasen-ink)}
+.editorial-lookbook-card figcaption small{font-size:7px;letter-spacing:.13em;color:var(--atlasen-accent)}
+.editorial-lookbook-detail{grid-column:1/-1;display:grid;grid-template-columns:1.25fr .75fr;align-items:stretch;background:#e3e0d8}
+.editorial-lookbook-detail img{height:clamp(210px,28vw,360px)}
+.editorial-lookbook-detail figcaption{align-content:center;padding:28px}
+@media(max-width:760px){.editorial-lookbook{padding-bottom:76px}.editorial-lookbook-heading{display:block}.editorial-lookbook-heading>p{margin-top:22px}.editorial-lookbook-grid{gap:10px}.editorial-lookbook-card img{height:clamp(190px,56vw,300px)}.editorial-lookbook-card figcaption{padding:12px 11px 14px}.editorial-lookbook-card figcaption strong{font-size:21px}.editorial-lookbook-card figcaption small{font-size:6px}.editorial-lookbook-detail{grid-template-columns:1fr;grid-column:1/-1}.editorial-lookbook-detail img{height:clamp(200px,58vw,300px)}.editorial-lookbook-detail figcaption{padding:15px}}
+@media(prefers-reduced-motion:reduce){.editorial-lookbook-card img{transition:none}.editorial-lookbook-card:hover img{transform:none}}
