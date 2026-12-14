@@ -5,10 +5,11 @@ import { AtlasenDatabase } from '@atlasen/database';
 import type { Request } from 'express';
 import { SESSION_TTL_SECONDS } from './auth.cookies';
 import type { AuthenticatedActor } from './auth.types';
-import type { LoginDto, RegisterCustomerDto } from './auth.dto';
+import type { LoginDto, PasswordResetDto, RegisterCustomerDto } from './auth.dto';
 import { AuthEmailService } from './auth-email.service';
 import {
   createEmailVerificationToken,
+  createPasswordResetToken,
   hashEmailVerificationToken,
   isValidEmailVerificationToken,
   isVerificationResendAllowed,
@@ -181,6 +182,111 @@ export class AuthService {
     }
 
     return { message: this.genericVerificationMessage };
+  }
+
+
+  async requestPasswordReset(rawEmail: string) {
+    this.ensureEmailDeliveryConfigured();
+    const email = normalizeCustomerEmail(rawEmail);
+    const user = await this.database.user.findUnique({
+      where: { email },
+      select: {
+        id: true,
+        status: true,
+        emailVerifiedAt: true,
+        passwordResetSentAt: true,
+        customer: { select: { firstName: true } },
+        adminProfile: { select: { id: true } },
+      },
+    });
+    if (!user || user.status !== 'ACTIVE' || !user.emailVerifiedAt || !user.customer || user.adminProfile) {
+      return { message: 'E-posta adresin sistemde kayıtlıysa ve uygunsa şifre sıfırlama bağlantısı gönderilecektir.' };
+    }
+
+    const now = new Date();
+    if (!isVerificationResendAllowed(user.passwordResetSentAt, now)) {
+      return { message: 'E-posta adresin sistemde kayıtlıysa ve uygunsa şifre sıfırlama bağlantısı gönderilecektir.' };
+    }
+
+    const reset = createPasswordResetToken(now);
+    const updated = await this.database.user.updateMany({
+      where: {
+        id: user.id,
+        status: 'ACTIVE',
+        emailVerifiedAt: { not: null },
+        passwordResetSentAt: user.passwordResetSentAt,
+      },
+      data: {
+        passwordResetTokenHash: reset.tokenHash,
+        passwordResetExpiresAt: reset.expiresAt,
+        passwordResetSentAt: now,
+      },
+    });
+    if (updated.count !== 1) {
+      return { message: 'E-posta adresin sistemde kayıtlıysa ve uygunsa şifre sıfırlama bağlantısı gönderilecektir.' };
+    }
+
+    try {
+      await this.authEmail.sendPasswordReset(email, user.customer.firstName ?? '', reset.token, reset.tokenHash);
+    } catch {
+      await this.database.user.updateMany({
+        where: { id: user.id, passwordResetTokenHash: reset.tokenHash },
+        data: { passwordResetSentAt: new Date(0) },
+      }).catch(() => undefined);
+    }
+    return { message: 'E-posta adresin sistemde kayıtlıysa ve uygunsa şifre sıfırlama bağlantısı gönderilecektir.' };
+  }
+
+  async resetPassword(input: PasswordResetDto) {
+    if (!isValidEmailVerificationToken(input.token)) {
+      throw new BadRequestException('Şifre sıfırlama bağlantısı geçersiz veya süresi dolmuş');
+    }
+    const now = new Date();
+    const tokenHash = hashEmailVerificationToken(input.token);
+    const user = await this.database.user.findFirst({
+      where: {
+        passwordResetTokenHash: tokenHash,
+        passwordResetExpiresAt: { gt: now },
+        status: 'ACTIVE',
+        emailVerifiedAt: { not: null },
+      },
+      select: {
+        id: true,
+        customer: { select: { id: true } },
+        adminProfile: { select: { id: true } },
+      },
+    });
+    if (!user || !user.customer || user.adminProfile) {
+      throw new BadRequestException('Şifre sıfırlama bağlantısı geçersiz, daha önce kullanılmış veya süresi dolmuş');
+    }
+
+    const passwordHash = await argon2.hash(input.password, ARGON2ID_OPTIONS);
+    await this.database.$transaction(async (tx) => {
+      const updated = await tx.user.updateMany({
+        where: {
+          id: user.id,
+          passwordResetTokenHash: tokenHash,
+          passwordResetExpiresAt: { gt: now },
+          status: 'ACTIVE',
+          emailVerifiedAt: { not: null },
+        },
+        data: {
+          passwordHash,
+          passwordResetTokenHash: null,
+          passwordResetExpiresAt: null,
+          passwordResetSentAt: null,
+        },
+      });
+      if (updated.count !== 1) {
+        throw new BadRequestException('Şifre sıfırlama bağlantısı geçersiz, daha önce kullanılmış veya süresi dolmuş');
+      }
+      await tx.session.updateMany({
+        where: { userId: user.id, revokedAt: null },
+        data: { revokedAt: now },
+      });
+    });
+
+    return { message: 'Şifren güncellendi. Güvenlik için tüm oturumların kapatıldı; yeni şifrenle giriş yapabilirsin.' };
   }
 
   async login(input: LoginDto, request: Request): Promise<{ token: string; actor: AuthenticatedActor }> {
