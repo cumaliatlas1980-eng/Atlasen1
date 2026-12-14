@@ -1,5 +1,7 @@
-import { Body, Controller, Get, Param, ParseUUIDPipe, Patch, Post, Req, UseGuards } from '@nestjs/common';
-import { ApiCookieAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { BadRequestException, Body, Controller, Get, Header, Param, ParseUUIDPipe, Patch, Post, Req, StreamableFile, UploadedFile, UseGuards, UseInterceptors } from '@nestjs/common';
+import { ApiBody, ApiConsumes, ApiCookieAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { Readable } from 'node:stream';
 import { Throttle } from '@nestjs/throttler';
 import type { AuthenticatedRequest } from '../auth/auth.types';
 import { CustomerSessionGuard } from '../auth/customer-session.guard';
@@ -10,13 +12,18 @@ import {
   UpdateDesignerSubmissionDto,
 } from './designer.dto';
 import { DesignerService } from './designer.service';
+import { DesignerAssetService, type UploadedDesignerImage } from './designer-asset.service';
+import { MAX_DESIGNER_IMAGE_BYTES } from './designer-asset.policy';
 
 @ApiTags('designers')
 @Controller('designers/me')
 @UseGuards(CustomerSessionGuard)
 @ApiCookieAuth('atlasen_session')
 export class DesignerController {
-  constructor(private readonly designers: DesignerService) {}
+  constructor(
+    private readonly designers: DesignerService,
+    private readonly assets: DesignerAssetService,
+  ) {}
 
   @Get('profile')
   @ApiOperation({ summary: 'Read the current customer account designer application/profile' })
@@ -75,4 +82,37 @@ export class DesignerController {
   ) {
     return this.designers.submitSubmission(request.auth!.customerId, request.auth!.userId, submissionId);
   }
+  @Post('submissions/:submissionId/assets')
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
+  @UseGuards(SameOriginMutationGuard)
+  @UseInterceptors(FileInterceptor('file', { limits: { fileSize: MAX_DESIGNER_IMAGE_BYTES, files: 1 } }))
+  @ApiConsumes('multipart/form-data')
+  @ApiBody({ schema: { type: 'object', properties: { file: { type: 'string', format: 'binary' } }, required: ['file'] } })
+  @ApiOperation({ summary: 'Upload a JPEG, PNG or WebP design image to private quarantine; no asset is marked clean automatically' })
+  uploadAsset(
+    @Req() request: AuthenticatedRequest,
+    @Param('submissionId', new ParseUUIDPipe()) submissionId: string,
+    @UploadedFile() file?: UploadedDesignerImage,
+  ) {
+    if (!file) throw new BadRequestException('Choose one JPEG, PNG or WebP image');
+    return this.assets.upload(request.auth!.customerId, request.auth!.userId, submissionId, file);
+  }
+
+  @Get('submissions/:submissionId/assets/:assetId/content')
+  @Header('Cache-Control', 'private, no-store')
+  @Header('X-Content-Type-Options', 'nosniff')
+  @Header('Content-Security-Policy', "default-src 'none'; sandbox")
+  @ApiOperation({ summary: 'Stream a designer asset only after a verified security scan marks it CLEAN and ownership is confirmed' })
+  async assetContent(
+    @Req() request: AuthenticatedRequest,
+    @Param('submissionId', new ParseUUIDPipe()) submissionId: string,
+    @Param('assetId', new ParseUUIDPipe()) assetId: string,
+  ) {
+    const asset = await this.assets.getCleanAsset(request.auth!.customerId, submissionId, assetId);
+    return new StreamableFile(Readable.fromWeb(asset.stream), {
+      type: asset.contentType,
+      disposition: `inline; filename*=UTF-8''${encodeURIComponent(asset.originalFilename)}`,
+    });
+  }
+
 }
