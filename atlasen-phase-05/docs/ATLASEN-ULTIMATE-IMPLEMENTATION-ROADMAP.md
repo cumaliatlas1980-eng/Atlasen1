@@ -14,8 +14,8 @@
 - Monorepo: pnpm + Turborepo.
 - Uygulamalar: Next.js storefront, Next.js admin, NestJS API, worker.
 - Paketler: database/Prisma, domain, design-system.
-- Git ağacı: 330 dosya; tür dağılımı bu klasördeki `ATLASEN-FILE-REVIEW-REGISTER.md` dosyasında.
-- Uygulama dosyaları: {"admin":9,"api":124,"storefront":62,"worker":7}.
+- Git ağacı: 332 dosya; tür dağılımı bu klasördeki `ATLASEN-FILE-REVIEW-REGISTER.md` dosyasında.
+- Uygulama dosyaları: {"admin":9,"api":125,"storefront":62,"worker":7}.
 - Test/spec dosyası: 32.
 - Tasarımcı API modülü ve ilk tasarımcı sayfaları eklendi; tam pazaryeri, AI inceleme, lisans/teklif, üretim emri, hakediş ve payout modülleri henüz yok.
 - Mevcut Prisma şeması müşteri, kullanıcı, ürün/varyant/fiyat, sepet, sipariş/kalem, ödeme/webhook, stok/depo, kargo, iade, kampanya/kupon, üyelik, favori, yorum, destek, onay ve yönetici/RBAC tablolarını içeriyor. Dört ek tasarımcı modeli (DesignerProfile, DesignerSubmission, DesignerSubmissionAsset, DesignerReviewEvent) eklendi.
@@ -35,22 +35,22 @@
 
 - Neon `atlasen-production` projesi Frankfurt bölgesinde oluşturuldu; veritabanı adı `atlasen`; PostgreSQL 17.
 - Neon Production dalı doğrudan sorguyla doğrulandı: public şemada **0 tablo**; Production'a migration uygulanmadı.
-- Neon Preview dalında `0_init` + yedi artımlı migration uygulandı; 59 base table, 2 view ve sekiz tamamlanmış Prisma migration kaydı doğrulandı.
+- Neon Preview dalında `0_init` + sekiz artımlı migration uygulandı; 59 base table, 2 view ve dokuz tamamlanmış Prisma migration kaydı doğrulandı.
 - Preview'da `DesignerProfile`, `DesignerSubmission`, `DesignerSubmissionAsset`, `DesignerReviewEvent` tabloları mevcut; kullanıcı/ürün/tasarımcı seed verisi eklenmedi.
 - `DATABASE_URL` hem Vercel Production hem ilgili feature Preview ortamları için encrypted variable olarak kaydedildi; sırlar dokümana konulmaz.
 - Canonical `0_init` CI tarafından `schema.prisma` üzerinden üretildi; tarihsel migration'lar silinmedi veya yeniden yazılmadı.
-- Disposable PostgreSQL 17 üzerinde sekiz migration tam olarak test edildi. Preview migration işlemi sadece preview branch'e uygulandı.
+- Disposable PostgreSQL 17 üzerinde dokuz migration tam olarak test edildi. Preview migration işlemi sadece preview branch'e uygulandı.
 
 
 ### 2026-12-14 doğrulanmış P0/P2 sonuçları
 
-- Son tamamlanmış yeşil CI: `49195522650` — **success**. Kaynak sözdizimi, Prisma validate, disposable PostgreSQL 17'de sekiz migration, API/domain/worker testleri ve tüm workspace build'i geçti.
-- Sonrasında yalnızca tasarımcı fiyat placeholder/error metni düzeltildi; bu son commit için CI run `49196001261` kontrol aşamasındaydı. Önceki yeşil CI sonucu bu son metin commit'ine otomatik atfedilmemelidir.
+- Son tamamlanmış yeşil CI: `49196877567` — **success**. Kaynak sözdizimi, Prisma validate, disposable PostgreSQL 17'de sekiz migration, API/domain/worker testleri ve tüm workspace build'i geçti.
+- En güncel feature ağacı için son tamamlanmış CI run `49196877567` success; son admin review-note UI değişiklikleri dahil tüm workspace build geçti.
 - API runtime asset kopyalama düzeltmesi CI build'inde doğrulandı; daha önceki Preview API health/readiness 200 dönmüştü.
 - Tasarımcı API profili/başvurusu/taslak uçları, mevcut müşteri oturumuna bağlı, owner-scoped şekilde eklendi.
-- Tasarımcı tanıtım, başvuru ve özel panel sayfaları eklendi; dosya yükleme, AI inceleme, yönetici onayı, üretim ve ödeme uçları henüz yok.
+- Tasarımcı tanıtım, başvuru ve özel panel sayfaları eklendi; admin başvuru ve konsept review API uçları da mevcut MFA/RBAC ile eklendi. Dosya yükleme, AI inceleme, lisans, üretim ve ödeme entegrasyonu tamamlanmadı.
 - Birim ekonomi motoru BigInt/minor-unit tabanlıdır; beş paylaşım modeli için testler geçti. Sipariş muhasebe snapshot'ı, ledger ve payout entegrasyonu yok.
-- Neon Preview: 59 base table + 2 view; 8 migration kaydı; ürün/kullanıcı/tasarımcı sayıları 0.
+- Neon Preview: 59 base table + 2 view; 9 migration kaydı; ürün/kullanıcı/tasarımcı sayıları 0.
 - Neon Production: 0 table; migration yok; production deployment veya merge yapılmadı.
 - Vercel günlük 100 deployment API kotası aşıldığı için güncel feature Preview deploy'u 402 `api-deployments-free-per-day` ile reddedildi. Bu nedenle güncel tasarımcı sayfalarının Vercel üzerinde HTTP/E2E doğrulaması henüz yapılamadı.
 
@@ -89,6 +89,16 @@
 Tasarım gönderim akışı: draft → submitted → AI triage → human review → request_changes/rejected/approved → offer → license agreement signed → prototype → production approved → product published → sales → return-window settlement → payout.
 
 AI yalnızca eksik/spam/teknik/IP risk sinyali ve özet üretir. Telif sahipliği, marka benzerliği, nihai kabul ve üretim kararı insanda kalır.
+
+
+### Admin designer moderation (feature branch)
+
+- Bekleyen tasarımcı başvurularını listeleme ve APPROVE/REJECT kararı için API uçları eklendi.
+- Submitted design concepts için APPROVE/REQUEST_CHANGES/REJECT uçları eklendi.
+- İşlemler mevcut `AdminSessionGuard`, `AdminPermissionGuard`, `SameOriginMutationGuard` ve rol izinleri üzerinden gider.
+- Hassas onay/review izinleri step-up MFA permission set'ine eklendi. Yeni izinler hiçbir role otomatik atanmaz; uygun yönetici rolüne süper yönetici tarafından verilmelidir.
+- Admin onayı tasarımcının profilini ACTIVE yapabilir ancak public hale getirmez. Konsept onayı lisans, production veya ürünü yayımlama yetkisi vermez.
+- Profil inceleme notu/tarihi/admin kimliği saklanır; tasarımcı kendi başvuru ekranında notu görür.
 
 ## 6. P3 — sürümlü fiyatlama ve hakediş
 
@@ -155,8 +165,8 @@ Bir modül ancak aşağıdakiler sağlanırsa `Tamamlandı` kabul edilir:
 
 - API runtime asset copy fix CI build'inde doğrulandı; güncel feature deployment'ı Vercel kotası nedeniyle henüz yayınlanamadı.
 - Neon Production şeması boş ve migration bekliyor; Preview ise sekiz migration ve 59 base table ile hazır.
-- Admin UI placeholder; gerçek katalog/sipariş/finans modülleri tamamlanmadı.
-- Tasarımcı profil/başvuru/taslak ve unit-economics ilk dilimi eklendi; AI, dosya deposu, admin review, lisans, üretim, ledger/payout, reklam modülleri açık.
+- Admin UI hâlâ placeholder; tasarımcı moderation API uçları mevcut ama admin panel ekranları henüz yapılmadı. Gerçek katalog/sipariş/finans modülleri tamamlanmadı.
+- Tasarımcı profil/başvuru/taslak, admin review API uçları ve unit-economics ilk dilimi eklendi; AI, dosya deposu, lisans, teklif, üretim, ledger/payout, reklam modülleri açık.
 - Ödeme sağlayıcı merchant credentials, sandbox verification, production acceptance yok.
 - Kargo, transactional email, Sentry, GA4 ve özel alan adı henüz entegre/verified değil.
 - Gerçek ürün görselleri, ürün verisi, üretim partnerleri, BOM ve maliyet tabloları yok.
