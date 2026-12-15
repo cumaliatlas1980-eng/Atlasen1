@@ -90,7 +90,7 @@ export function AccountReturns({ apiBase }: { apiBase: string | null }) {
   const [message, setMessage] = useState('');
 
   const refresh = useCallback(async () => {
-    if (!apiBase) { setLoading(false); setMessage('İade servisi yapılandırılmamış.'); return; }
+    if (apiBase === null) { setLoading(false); setMessage('İade servisi yapılandırılmamış.'); return; }
     setLoading(true);
     try {
       const [orderResponse, returnResponse] = await Promise.all([
@@ -114,7 +114,7 @@ export function AccountReturns({ apiBase }: { apiBase: string | null }) {
   useEffect(() => { void refresh(); }, [refresh]);
 
   async function loadOlderDeliveredOrders() {
-    if (!apiBase || !ordersCursor || loadingMoreOrders) return;
+    if (apiBase === null || !ordersCursor || loadingMoreOrders) return;
     setLoadingMoreOrders(true);
     try {
       const response = await fetch(`${apiBase}/api/v1/customers/me/return-eligible-orders?cursor=${encodeURIComponent(ordersCursor)}`, {
@@ -146,7 +146,7 @@ export function AccountReturns({ apiBase }: { apiBase: string | null }) {
   const readyToSubmit = selectedLineIds.length > 0 && selectedLineIds.every((id) => !!selectedReasons[id]);
 
   async function submit() {
-    if (!apiBase || !selectedOrder || saving) return;
+    if (apiBase === null || !selectedOrder || saving) return;
     const selectedLines = Object.entries(selectedQuantities).filter(([, quantity]) => quantity >= 1);
     if (!selectedLines.length) { setMessage('İade talebine en az bir ürün ekle.'); return; }
     if (selectedLines.some(([orderItemId]) => !selectedReasons[orderItemId])) { setMessage('Lütfen talebe eklediğin her ürün için ayrı bir iade nedeni seç.'); return; }
@@ -226,7 +226,7 @@ export function AccountReturns({ apiBase }: { apiBase: string | null }) {
       <label className="account-return-label">Tercih ettiğin çözüm<select value={resolutionPreference} onChange={(event: ChangeEvent<HTMLSelectElement>) => { setResolutionPreference(event.target.value as keyof typeof resolutionLabels); idempotencyKeyRef.current = null; }}>{Object.entries(resolutionLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
       <p className="account-return-help">Tercihin kaydedilir; uygulanabilirlik, ilgili pazarın koşulları, stok ve inceleme sonucuna göre teyit edilir. Mağaza kredisi veya değişim seçmek, yasal iade haklarından vazgeçtiğin anlamına gelmez.</p>
       <label className="account-return-label">Talebinle ilgili ek bilgi (isteğe bağlı)<textarea maxLength={1000} rows={3} value={note} onChange={(event: ChangeEvent<HTMLTextAreaElement>) => { setNote(event.target.value); idempotencyKeyRef.current = null; }} placeholder="Talebini daha iyi anlamamıza yardımcı olacak ek bilgi…" /></label>
-      <button type="button" className="account-button" onClick={() => void submit()} disabled={saving || !apiBase || !selectedOrder || !readyToSubmit}>{saving ? 'Talep gönderiliyor…' : 'İade / değişim talebini gönder'}</button>
+      <button type="button" className="account-button" onClick={() => void submit()} disabled={saving || apiBase === null || !selectedOrder || !readyToSubmit}>{saving ? 'Talep gönderiliyor…' : 'İade / değişim talebini gönder'}</button>
       <p className="account-session-note">Talep, gönderildiğinde inceleme kuyruğuna alınır. Bu ekran kargo etiketi, iade onayı, stok girişi veya para transferi başlatmaz. Süre ve uygunluk, siparişin verildiği pazar ve ürün koşulları üzerinden doğrulanır.</p>
     </div> : null}
     {!loading && deliveredOrders.length === 0 ? <p className="account-resource-empty">Şu anda teslimatı taşıyıcı tarafından doğrulanmış bir ürün bulunamadı. Kısmi gönderimlerde yalnızca teslim edildiği doğrulanan ürün adetleri seçilebilir. İlgili yasal hakların saklıdır.</p> : null}
