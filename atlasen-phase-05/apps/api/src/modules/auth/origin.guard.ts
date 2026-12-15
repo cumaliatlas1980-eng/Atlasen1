@@ -1,5 +1,6 @@
 import { CanActivate, ExecutionContext, ForbiddenException, Injectable } from '@nestjs/common';
 import type { Request } from 'express';
+import { isSameRequestOrigin } from './proxy-policy';
 
 @Injectable()
 export class SameOriginMutationGuard implements CanActivate {
@@ -19,7 +20,7 @@ export class SameOriginMutationGuard implements CanActivate {
     };
     const requestHost = firstHeader(forwardedHostHeader) || request.get('host') || '';
     const requestProtocol = firstHeader(forwardedProtoHeader) || request.protocol || '';
-    let matchesRequestOrigin = false;
+    const matchesRequestOrigin = isSameRequestOrigin(origin, requestHost, requestProtocol);
 
     if (typeof origin === 'string' && requestHost && requestProtocol) {
       try {
