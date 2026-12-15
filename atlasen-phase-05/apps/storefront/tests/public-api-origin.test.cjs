@@ -15,15 +15,15 @@ test('uses the local development API origin when not configured', () => {
   restore();
 });
 
-test('accepts only a canonical HTTPS production API origin', () => {
+test('uses same-origin rewrites in production regardless of the configured public API origin', () => {
   process.env.NODE_ENV = 'production';
   process.env.PUBLIC_API_URL = 'https://api.atlasen.example';
-  assert.equal(getPublicApiOrigin(), 'https://api.atlasen.example');
+  assert.equal(getPublicApiOrigin(), '');
   process.env.PUBLIC_API_URL = 'http://api.atlasen.example';
-  assert.equal(getPublicApiOrigin(), null);
+  assert.equal(getPublicApiOrigin(), '');
   process.env.PUBLIC_API_URL = 'https://user:pass@api.atlasen.example';
-  assert.equal(getPublicApiOrigin(), null);
-  process.env.PUBLIC_API_URL = 'https://api.atlasen.example/path';
-  assert.equal(getPublicApiOrigin(), null);
+  assert.equal(getPublicApiOrigin(), '');
+  delete process.env.PUBLIC_API_URL;
+  assert.equal(getPublicApiOrigin(), '');
   restore();
 });
