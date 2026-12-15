@@ -8,7 +8,7 @@
     "pnpm": ">=10.0.0"
   },
   "scripts": {
-    "build": "turbo run build",
+    "build": "cd atlasen-phase-05 && corepack pnpm@10.24.0 install --no-frozen-lockfile && corepack pnpm@10.24.0 run build",
     "dev": "turbo run dev --parallel",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
