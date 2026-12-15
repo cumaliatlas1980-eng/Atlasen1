@@ -31,9 +31,9 @@ const principles = [
 ];
 
 const directions = [
-  { number: '01', title: 'Kadın', copy: 'Çağdaş terzilik, rahat oranlar ve mimari dikiş çizgileri.', tone: 'sand', image: 'https://cdn.creativeclaw.co/u/f54c0952/images/e0e45cc5-3800-4154-b19d-27f78139f438.jpg', imageAlt: 'ATLASEN kadın koleksiyonu için espresso blazer ve taş tonlu geniş paça pantolon konsepti', tag: 'WOMEN / SILHOUETTE STUDY' },
-  { number: '02', title: 'Unisex', copy: 'Katmanlı günlük formlar ve güçlü, dengeli siluetler.', tone: 'sage', image: 'https://cdn.creativeclaw.co/u/f54c0952/images/b6b6dad7-cc3a-4c08-a1b5-b7d6d1439e59.jpg', imageAlt: 'ATLASEN unisex koleksiyonu için zeytin overshirt ve geniş paça pantolon konsepti', tag: 'UNISEX / EVERYDAY LAYER' },
-  { number: '03', title: 'Signature', copy: 'Anatomik detaylar ve yakından keşfedilen özel işçilik.', tone: 'blue', image: 'https://cdn.creativeclaw.co/u/f54c0952/images/ca9f4c41-4028-48bc-8ad0-9cedfe767ef6.jpg', imageAlt: 'ATLASEN Anatomical Heart fermuarlı hoodie tasarım konsepti', tag: 'SIGNATURE / DESIGN CONCEPT' },
+  { number: '01', title: 'Kadın', copy: 'Çağdaş terzilik, rahat oranlar ve mimari dikiş çizgileri.', tone: 'sand', image: 'https://cdn.creativeclaw.co/u/f54c0952/images/e0e45cc5-3800-4154-b19d-27f78139f438.jpg', imageAlt: 'ATLASEN kadın koleksiyonu için espresso blazer ve taş tonlu geniş paça pantolon konsepti', tag: 'WOMEN / SILHOUETTE STUDY', href: '/products?category=women' },
+  { number: '02', title: 'Unisex', copy: 'Katmanlı günlük formlar ve güçlü, dengeli siluetler.', tone: 'sage', image: 'https://cdn.creativeclaw.co/u/f54c0952/images/b6b6dad7-cc3a-4c08-a1b5-b7d6d1439e59.jpg', imageAlt: 'ATLASEN unisex koleksiyonu için zeytin overshirt ve geniş paça pantolon konsepti', tag: 'UNISEX / EVERYDAY LAYER', href: '/products?category=unisex' },
+  { number: '03', title: 'Signature', copy: 'Anatomik detaylar ve yakından keşfedilen özel işçilik.', tone: 'blue', image: 'https://cdn.creativeclaw.co/u/f54c0952/images/ca9f4c41-4028-48bc-8ad0-9cedfe767ef6.jpg', imageAlt: 'ATLASEN Anatomical Heart fermuarlı hoodie tasarım konsepti', tag: 'SIGNATURE / DESIGN CONCEPT', href: '/concepts/anatomical-heart-zip-hoodie' },
 ];
 
 export default async function HomePage() {
@@ -47,10 +47,10 @@ export default async function HomePage() {
       <header className="site-header">
         <Link className="wordmark" href="/" aria-label="ATLASEN ana sayfa">ATLASEN<span>®</span></Link>
         <nav aria-label="Ana navigasyon" className="primary-nav">
-          <Link href="/products">Koleksiyon</Link><Link href="/designers">Tasarım & üretim</Link><Link href="/about">Marka</Link><a href="#point-of-view">Tasarım dili</a><a href="#journal">Yaklaşım</a>
+          <Link href="/products?sort=newest">Yeni gelenler</Link><Link href="/products?category=women">Kadın</Link><Link href="/products?category=unisex">Unisex</Link><Link href="/products">Koleksiyon</Link><Link href="/designers">Tasarım & üretim</Link><Link href="/about">Marka</Link>
         </nav>
         <div className="header-actions"><Link href="/products">Keşfet</Link><Link href="/fit-guide">Kalıp</Link><Link href="/cart" aria-label="Sepet">Sepet</Link><Link href="/account" aria-label="Hesap">Hesap</Link></div>
-        <details className="mobile-menu"><summary aria-label="Menüyü aç">Menü <span aria-hidden="true">＋</span></summary><nav aria-label="Mobil navigasyon"><Link href="/products">Koleksiyon</Link><Link href="/designers">Tasarımcı ol</Link><Link href="/about">Marka hakkında</Link><Link href="/fit-guide">Beden ve kalıp</Link><Link href="/contact">İletişim</Link><Link href="/help">Yardım merkezi</Link><Link href="/account">Hesabım</Link></nav></details>
+        <details className="mobile-menu"><summary aria-label="Menüyü aç">Menü <span aria-hidden="true">＋</span></summary><nav aria-label="Mobil navigasyon"><Link href="/products?sort=newest">Yeni gelenler</Link><Link href="/products?category=women">Kadın</Link><Link href="/products?category=unisex">Unisex</Link><Link href="/products">Koleksiyon</Link><Link href="/designers">Tasarımcı ol</Link><Link href="/about">Marka hakkında</Link><Link href="/fit-guide">Beden ve kalıp</Link><Link href="/contact">İletişim</Link><Link href="/help">Yardım merkezi</Link><Link href="/account">Hesabım</Link></nav></details>
       </header>
 
       <section className="hero" aria-labelledby="hero-title">
@@ -59,7 +59,7 @@ export default async function HomePage() {
           <h1 id="hero-title">Giyilebilir<br /><em>bir</em> duruş.</h1>
           <p className="hero-description">Çağdaş klasik ile lüks sokak giyiminin kesişimi. Mimari çizgiler, dengeli renkler ve her gün yeniden giyilmek için tasarlanan parçalar.</p>
           <div className="hero-actions">
-            <Link className="underlined-link" href="/products">Koleksiyonu keşfet <span aria-hidden="true">↗</span></Link>
+            <Link className="underlined-link" href="/products">Mağazayı keşfet <span aria-hidden="true">↗</span></Link>
             <Link className="quiet-link" href="/about">ATLASEN'in hikâyesi</Link>
           </div>
           <div className="hero-color-note"><span>COLOR STUDY / 001</span><div className="hero-swatches" aria-label="Krem, adaçayı yeşili, derin mavi ve toprak tonları"><i className="swatch-cream" /><i className="swatch-sage" /><i className="swatch-blue" /><i className="swatch-clay" /></div></div>
@@ -112,7 +112,7 @@ export default async function HomePage() {
         <div className="section-label"><span>THE ATLASEN WARDROBE</span><span>03 / DESIGN DIRECTIONS</span></div>
         <div className="direction-heading"><h2 id="direction-title">Farklı formlar.<br /><i>Aynı karakter.</i></h2><p>Kadın, unisex ve imza tasarım yönleri. Görseller tasarım araştırmasıdır; satıştaki ürün veya doğrulanmış üretim örneği değildir.</p></div>
         <div className="direction-grid">
-          {directions.map((item) => <Link className={`direction-card direction-${item.tone} direction-garment-${item.number}`} href="/products" key={item.number}>
+          {directions.map((item) => <Link className={`direction-card direction-${item.tone} direction-garment-${item.number}`} href={item.href} key={item.number}>
             <span className="direction-number">{item.number} / ATLASEN</span>
             <div className="direction-visual"><img src={item.image} alt={item.imageAlt} loading="lazy" decoding="async" /><span className="direction-image-tag">{item.tag}</span></div>
             <div className="direction-card-copy"><div><h3>{item.title}</h3><p>{item.copy}</p></div><span aria-hidden="true">↗</span></div>
