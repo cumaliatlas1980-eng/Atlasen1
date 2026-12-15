@@ -23,9 +23,33 @@ const principles = [
 ];
 
 const directions = [
-  { number: '01', title: 'Üst katman', copy: 'Hoodie, sweatshirt ve dış katmanlar.', tone: 'sand' },
-  { number: '02', title: 'Günlük form', copy: 'Tişörtler ve zamansız temel parçalar.', tone: 'sage' },
-  { number: '03', title: 'Alt katman', copy: 'Rahat kalıplar ve dengeli pantolonlar.', tone: 'blue' },
+  {
+    number: '01',
+    title: 'Women / Sculpted Form',
+    copy: 'Çağdaş terzilik, güçlü omuzlar ve yumuşak oranlar.',
+    tone: 'sand',
+    image: 'https://cdn.creativeclaw.co/u/f54c0952/images/e0e45cc5-3800-4154-b19d-27f78139f438.jpg',
+    alt: 'ATLASEN kadın koleksiyonu için taş ve toprak tonlarında çağdaş terzilik konsepti',
+    caption: 'WOMEN / CONTEMPORARY TAILORING',
+  },
+  {
+    number: '02',
+    title: 'Unisex / Refined Street',
+    copy: 'Rahat silüetler, katmanlar ve mimari dikiş dili.',
+    tone: 'sage',
+    image: 'https://cdn.creativeclaw.co/u/f54c0952/images/b6b6dad7-cc3a-4c08-a1b5-b7d6d1439e59.jpg',
+    alt: 'ATLASEN unisex koleksiyonu için zeytin ve antrasit tonlarında rahat giyim konsepti',
+    caption: 'UNISEX / REFINED STREETWEAR',
+  },
+  {
+    number: '03',
+    title: 'Signature / Heart',
+    copy: 'Özel astar, anatomik detay ve yakından fark edilen işçilik.',
+    tone: 'blue',
+    image: 'https://cdn.creativeclaw.co/u/f54c0952/images/ca9f4c41-4028-48bc-8ad0-9cedfe767ef6.jpg',
+    alt: 'ATLASEN Anatomical Heart imza hoodie tasarım konsepti',
+    caption: 'ANATOMICAL HEART / DESIGN STUDY',
+  },
 ];
 
 export default async function HomePage() {
@@ -77,7 +101,9 @@ export default async function HomePage() {
         <div className="direction-heading"><h2 id="direction-title">Günlük hayatın<br /><i>farklı katmanları.</i></h2><p>Birbirini tamamlayan formlar, tekli kullanımda da güçlü bir ifade.</p></div>
         <div className="direction-grid">
           {directions.map((item) => <Link className={`direction-card direction-${item.tone} direction-garment-${item.number}`} href="/products" key={item.number}>
-            <span className="direction-number">{item.number} / ATLASEN</span><div className="direction-visual"><span className="direction-shape direction-shape-one" /><span className="direction-shape direction-shape-two" /><span className="direction-shape direction-shape-three" /></div>
+            <span className="direction-number">{item.number} / ATLASEN</span><div className="direction-visual direction-visual-photo" role="img" aria-label={item.alt} style={{ backgroundImage: `linear-gradient(180deg, rgba(20, 21, 18, .02) 35%, rgba(20, 21, 18, .58) 100%), url("${item.image}")` }}>
+              <span className="direction-art-caption">{item.caption}</span>
+            </div>
             <div className="direction-card-copy"><div><h3>{item.title}</h3><p>{item.copy}</p></div><span aria-hidden="true">↗</span></div>
           </Link>)}
         </div>
