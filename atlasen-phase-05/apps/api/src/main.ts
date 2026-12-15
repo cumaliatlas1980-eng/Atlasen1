@@ -3,7 +3,7 @@ import helmet from 'helmet';
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import { json, urlencoded, type Request } from 'express';
+import { json, urlencoded, type NextFunction, type Request, type Response } from 'express';
 import { AppModule } from './app.module';
 import { isSameRequestOrigin, parseTrustedProxyHops } from './modules/auth/proxy-policy';
 
@@ -42,7 +42,7 @@ async function bootstrap(): Promise<void> {
     const raw = Array.isArray(value) ? value[0] : value;
     return typeof raw === 'string' ? (raw.split(',').at(0)?.trim() ?? '') : '';
   };
-  app.use((request: Request, _response, next) => {
+  app.use((request: Request, _response: Response, next: NextFunction) => {
     const origin = request.headers.origin;
     const host = firstForwardedValue(request.headers['x-forwarded-host']) || request.get('host') || '';
     const protocol = firstForwardedValue(request.headers['x-forwarded-proto']) || request.protocol || '';
@@ -62,7 +62,7 @@ async function bootstrap(): Promise<void> {
     allowedHeaders: ['Content-Type', 'Authorization', 'Idempotency-Key', 'X-Request-Id'],
     maxAge: 600,
   });
-  app.use((request: Request, _response, next) => {
+  app.use((request: Request, _response: Response, next: NextFunction) => {
     const originalOrigin = sameOriginRequests.get(request);
     if (originalOrigin) {
       request.headers.origin = originalOrigin;
