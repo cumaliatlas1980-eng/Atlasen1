@@ -12,14 +12,12 @@ export class SameOriginMutationGuard implements CanActivate {
       .map((value) => value.trim())
       .filter(Boolean);
 
-    const forwardedHostHeader = request.headers['x-forwarded-host'];
-    const forwardedProtoHeader = request.headers['x-forwarded-proto'];
     const firstHeader = (value: string | string[] | undefined): string => {
       const raw = Array.isArray(value) ? value[0] : value;
       return typeof raw === 'string' ? raw.split(',')[0].trim() : '';
     };
-    const requestHost = firstHeader(forwardedHostHeader) || request.get('host') || '';
-    const requestProtocol = firstHeader(forwardedProtoHeader) || request.protocol || '';
+    const requestHost = firstHeader(request.headers['x-forwarded-host']) || request.get('host') || '';
+    const requestProtocol = firstHeader(request.headers['x-forwarded-proto']) || request.protocol || '';
     const matchesRequestOrigin = isSameRequestOrigin(origin, requestHost, requestProtocol);
 
     if (typeof origin === 'string' && requestHost && requestProtocol) {
