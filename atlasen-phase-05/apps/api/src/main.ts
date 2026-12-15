@@ -65,4 +65,27 @@ async function bootstrap(): Promise<void> {
   await app.listen(port, '0.0.0.0');
 }
 
-void bootstrap();
+function safeStartupError(error: unknown): string {
+  const raw = error instanceof Error
+    ? `${error.name}: ${error.message}\n${error.stack ?? ''}`
+    : String(error);
+  return raw
+    .replace(/(postgres(?:ql)?:\\/\\/)[^\\s:@/]+:[^\\s@/]+@/gi, '$1[redacted]:[redacted]@')
+    .replace(/(Bearer\\s+)[A-Za-z0-9._~+\\/-]+=*/gi, '$1[redacted]')
+    .replace(/(?:sk-[A-Za-z0-9_-]{16,}|phc_[A-Za-z0-9_-]{16,})/g, '[redacted]')
+    .slice(0, 12_000);
+}
+
+bootstrap().catch((error: unknown) => {
+  const startupContext = {
+    service: 'atlasen-api',
+    nodeEnv: process.env['NODE_ENV'] ?? 'unset',
+    portConfigured: Boolean(process.env['PORT']),
+    databaseUrlConfigured: Boolean(process.env['DATABASE_URL']),
+    sessionSecretConfigured: Boolean(process.env['SESSION_SECRET']),
+    corsOriginsConfigured: Boolean(process.env['CORS_ALLOWED_ORIGINS']),
+  };
+  process.stderr.write(`ATLASEN_API_BOOT_FAILURE ${JSON.stringify(startupContext)}\\n`);
+  process.stderr.write(`${safeStartupError(error)}\\n`);
+  process.exitCode = 1;
+});
