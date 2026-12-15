@@ -63,10 +63,10 @@ export default async function HomePage() {
       <header className="site-header">
         <Link className="wordmark" href="/" aria-label="ATLASEN ana sayfa">ATLASEN<span>®</span></Link>
         <nav aria-label="Ana navigasyon" className="primary-nav">
-          <Link href="/products">Koleksiyon</Link><Link href="/about">Marka</Link><a href="#point-of-view">Tasarım dili</a><a href="#journal">Yaklaşım</a>
+          <Link href="/products?sort=newest">Yeni Gelenler</Link><Link href="/products?category=women">Kadın</Link><Link href="/products?category=unisex">Unisex</Link><Link href="/about">ATLASEN</Link>
         </nav>
         <div className="header-actions"><Link href="/products">Keşfet</Link><Link href="/fit-guide">Kalıp</Link><Link href="/cart" aria-label="Sepet">Sepet</Link><Link href="/account" aria-label="Hesap">Hesap</Link></div>
-        <details className="mobile-menu"><summary aria-label="Menüyü aç">Menü <span aria-hidden="true">＋</span></summary><nav aria-label="Mobil navigasyon"><Link href="/products">Koleksiyon</Link><Link href="/about">Marka hakkında</Link><Link href="/fit-guide">Beden ve kalıp</Link><Link href="/contact">İletişim</Link><Link href="/help">Yardım merkezi</Link><Link href="/account">Hesabım</Link></nav></details>
+        <details className="mobile-menu"><summary aria-label="Menüyü aç">Menü <span aria-hidden="true">＋</span></summary><nav aria-label="Mobil navigasyon"><Link href="/products?sort=newest">Yeni Gelenler</Link><Link href="/products?category=women">Kadın</Link><Link href="/products?category=unisex">Unisex</Link><Link href="/products">Tüm Koleksiyon</Link><Link href="/about">ATLASEN hakkında</Link><Link href="/fit-guide">Beden ve kalıp</Link><Link href="/contact">İletişim</Link><Link href="/help">Yardım merkezi</Link><Link href="/account">Hesabım</Link></nav></details>
       </header>
 
       <section className="hero" aria-labelledby="hero-title">
