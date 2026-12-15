@@ -40,7 +40,7 @@ async function bootstrap(): Promise<void> {
   const sameOriginRequests = new WeakMap<Request, string>();
   const firstForwardedValue = (value: string | string[] | undefined): string => {
     const raw = Array.isArray(value) ? value[0] : value;
-    return typeof raw === 'string' ? raw.split(',')[0].trim() : '';
+    return typeof raw === 'string' ? (raw.split(',').at(0)?.trim() ?? '') : '';
   };
   app.use((request: Request, _response, next) => {
     const origin = request.headers.origin;
