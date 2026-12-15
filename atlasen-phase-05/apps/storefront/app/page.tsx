@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getProducts } from '../lib/catalog';
+import { designConcepts } from '../lib/concepts';
 import { formatMoneyMinor } from '../lib/format-money';
 
 export const dynamic = 'force-dynamic';
@@ -13,13 +14,13 @@ export const metadata: Metadata = {
     title: 'ATLASEN — Form, materyal, karakter',
     description: 'Mimari formdan ilham alan, gündelik hayata uyarlanan çağdaş giyim.',
     url: '/',
-    images: [{ url: 'https://cdn.creativeclaw.co/u/f54c0952/images/ff5a8441-66f9-4df1-b597-7cf11b50b933.jpg' }],
+    images: [{ url: 'https://cdn.creativeclaw.co/u/f54c0952/images/71af7400-b9bf-4156-ab43-7a1566e0d7fd.jpg' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'ATLASEN — Form, materyal, karakter',
     description: 'Mimari formdan ilham alan, gündelik hayata uyarlanan çağdaş giyim.',
-    images: ['https://cdn.creativeclaw.co/u/f54c0952/images/ff5a8441-66f9-4df1-b597-7cf11b50b933.jpg'],
+    images: ['https://cdn.creativeclaw.co/u/f54c0952/images/71af7400-b9bf-4156-ab43-7a1566e0d7fd.jpg'],
   },
 };
 
@@ -30,9 +31,9 @@ const principles = [
 ];
 
 const directions = [
-  { number: '01', title: 'Üst katman', copy: 'Hoodie, sweatshirt ve dış katmanlar.', tone: 'sand' },
-  { number: '02', title: 'Günlük form', copy: 'Tişörtler ve zamansız temel parçalar.', tone: 'sage' },
-  { number: '03', title: 'Alt katman', copy: 'Rahat kalıplar ve dengeli pantolonlar.', tone: 'blue' },
+  { number: '01', title: 'Kadın', copy: 'Çağdaş terzilik, rahat oranlar ve mimari dikiş çizgileri.', tone: 'sand', image: 'https://cdn.creativeclaw.co/u/f54c0952/images/e0e45cc5-3800-4154-b19d-27f78139f438.jpg', imageAlt: 'ATLASEN kadın koleksiyonu için espresso blazer ve taş tonlu geniş paça pantolon konsepti', tag: 'WOMEN / SILHOUETTE STUDY' },
+  { number: '02', title: 'Unisex', copy: 'Katmanlı günlük formlar ve güçlü, dengeli siluetler.', tone: 'sage', image: 'https://cdn.creativeclaw.co/u/f54c0952/images/b6b6dad7-cc3a-4c08-a1b5-b7d6d1439e59.jpg', imageAlt: 'ATLASEN unisex koleksiyonu için zeytin overshirt ve geniş paça pantolon konsepti', tag: 'UNISEX / EVERYDAY LAYER' },
+  { number: '03', title: 'Signature', copy: 'Anatomik detaylar ve yakından keşfedilen özel işçilik.', tone: 'blue', image: 'https://cdn.creativeclaw.co/u/f54c0952/images/ca9f4c41-4028-48bc-8ad0-9cedfe767ef6.jpg', imageAlt: 'ATLASEN Anatomical Heart fermuarlı hoodie tasarım konsepti', tag: 'SIGNATURE / DESIGN CONCEPT' },
 ];
 
 export default async function HomePage() {
@@ -64,20 +65,10 @@ export default async function HomePage() {
           <div className="hero-color-note"><span>COLOR STUDY / 001</span><div className="hero-swatches" aria-label="Krem, adaçayı yeşili, derin mavi ve toprak tonları"><i className="swatch-cream" /><i className="swatch-sage" /><i className="swatch-blue" /><i className="swatch-clay" /></div></div>
         </div>
         <div className="hero-art">
-          <video
-            className="hero-art-video"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            src="https://cdn.creativeclaw.co/u/f54c0952/videos/a3257b0e-36f6-4e54-a235-f0e5112b4de4.mp4"
-            poster="https://cdn.creativeclaw.co/u/f54c0952/images/ff5a8441-66f9-4df1-b597-7cf11b50b933.jpg"
-            aria-hidden="true"
-          />
+          
           <img
             className="hero-art-image"
-            src="https://cdn.creativeclaw.co/u/f54c0952/images/ff5a8441-66f9-4df1-b597-7cf11b50b933.jpg"
+            src="https://cdn.creativeclaw.co/u/f54c0952/images/71af7400-b9bf-4156-ab43-7a1566e0d7fd.jpg"
             alt="ATLASEN'in krem, adaçayı ve mavi tonlarında mimari moda editoryal kampanya konsepti"
             fetchPriority="high"
             decoding="async"
@@ -86,6 +77,46 @@ export default async function HomePage() {
           <span className="hero-index">01 — 04 / ATLASEN</span>
           <span className="hero-side-note">FORM FOLLOWS FEELING</span>
           <span className="hero-art-caption">EDITORIAL STUDY / 001</span>
+        </div>
+      </section>
+
+      <section className="featured-section concept-showcase" aria-labelledby="featured-title">
+        <div className="section-label"><span>THE FIRST EDITION</span><span>02 / SELECTED PIECES</span></div>
+        <div className="featured-heading"><h2 id="featured-title">Seçili<br /><i>parçalar.</i></h2><Link className="underlined-link" href="/products">Mağazayı keşfet <span aria-hidden="true">↗</span></Link></div>
+        {featured.length > 0 ? <div className="featured-grid">
+          {featured.map((product, index) => {
+            const variant = product.variants.find((item) => item.price !== null);
+            const price = variant?.price;
+            return <article className="featured-card" key={product.id}>
+              <Link href={`/products/${encodeURIComponent(product.slug)}`} className="featured-card-link">
+                <div className="featured-art">{product.media[0]?.imageUrl ? <img src={product.media[0].imageUrl} alt={product.media[0].altText ?? product.name} loading="lazy" decoding="async" /> : <div className={`featured-placeholder featured-placeholder-${index % 4}`}><span>ATLASEN / OBJECT STUDY</span><strong>{product.name.slice(0, 1).toUpperCase()}</strong></div>}</div>
+                <div className="featured-meta"><h3>{product.name}</h3><span>{price ? formatMoneyMinor(price.amountMinor, price.currency, 'tr-TR') : 'Fiyat bilgisi yok'}</span></div>
+                {product.shortDescription ? <p>{product.shortDescription}</p> : null}
+              </Link>
+            </article>;
+          })}
+        </div> : <>
+          <div className="featured-empty"><span className="eyebrow">DESIGN ARCHIVE / NOT FOR SALE</span><h3>İlk koleksiyon hazırlanıyor.</h3><p>{catalogAvailable ? 'Henüz satışa açılmış, fiyatı ve stoğu doğrulanmış ürün bulunmuyor. Aşağıdaki görseller ATLASEN tasarım konseptleridir; sipariş veya stok anlamına gelmez.' : 'Canlı katalog servisine şu anda ulaşılamıyor. Mağaza verisi doğrulanana kadar satış ürünü veya sahte stok göstermiyoruz; aşağıda yalnızca tasarım konseptleri yer alıyor.'}</p></div>
+          <div className="concept-preview-grid">
+            {designConcepts.map((item) => <article className="concept-preview-card" key={item.slug}>
+              <Link href={`/concepts/${encodeURIComponent(item.slug)}`}>
+                <div className="concept-preview-media"><img src={item.image} alt={item.imageAlt} loading="lazy" decoding="async" /><span>DESIGN STUDY / NOT FOR SALE</span></div>
+                <div className="concept-preview-copy"><small>{item.category} / {item.code}</small><div><h3>{item.name}</h3><span aria-hidden="true">↗</span></div><p>{item.summary}</p></div>
+              </Link>
+            </article>)}
+          </div>
+        </>}
+      </section>
+
+      <section className="direction-section" aria-labelledby="direction-title">
+        <div className="section-label"><span>THE ATLASEN WARDROBE</span><span>03 / DESIGN DIRECTIONS</span></div>
+        <div className="direction-heading"><h2 id="direction-title">Farklı formlar.<br /><i>Aynı karakter.</i></h2><p>Kadın, unisex ve imza tasarım yönleri. Görseller tasarım araştırmasıdır; satıştaki ürün veya doğrulanmış üretim örneği değildir.</p></div>
+        <div className="direction-grid">
+          {directions.map((item) => <Link className={`direction-card direction-${item.tone} direction-garment-${item.number}`} href="/products" key={item.number}>
+            <span className="direction-number">{item.number} / ATLASEN</span>
+            <div className="direction-visual"><img src={item.image} alt={item.imageAlt} loading="lazy" decoding="async" /><span className="direction-image-tag">{item.tag}</span></div>
+            <div className="direction-card-copy"><div><h3>{item.title}</h3><p>{item.copy}</p></div><span aria-hidden="true">↗</span></div>
+          </Link>)}
         </div>
       </section>
 
@@ -129,34 +160,9 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="direction-section" aria-labelledby="direction-title">
-        <div className="section-label"><span>THE WARDROBE SYSTEM</span><span>02 / DESIGN DIRECTIONS</span></div>
-        <div className="direction-heading"><h2 id="direction-title">Günlük hayatın<br /><i>farklı katmanları.</i></h2><p>Birbirini tamamlayan formlar, tekli kullanımda da güçlü bir ifade.</p></div>
-        <div className="direction-grid">
-          {directions.map((item) => <Link className={`direction-card direction-${item.tone} direction-garment-${item.number}`} href="/products" key={item.number}>
-            <span className="direction-number">{item.number} / ATLASEN</span><div className="direction-visual"><span className="direction-shape direction-shape-one" /><span className="direction-shape direction-shape-two" /><span className="direction-shape direction-shape-three" /></div>
-            <div className="direction-card-copy"><div><h3>{item.title}</h3><p>{item.copy}</p></div><span aria-hidden="true">↗</span></div>
-          </Link>)}
-        </div>
-      </section>
+      
 
-      <section className="featured-section" aria-labelledby="featured-title">
-        <div className="section-label"><span>THE FIRST EDITION</span><span>03 / SELECTED PIECES</span></div>
-        <div className="featured-heading"><h2 id="featured-title">Seçili<br /><i>parçalar.</i></h2><Link className="underlined-link" href="/products">Tüm koleksiyonu gör <span aria-hidden="true">↗</span></Link></div>
-        {!catalogAvailable ? <div className="featured-empty"><span className="eyebrow">COLLECTION STATUS / 001</span><h3>Koleksiyon şu anda yüklenemiyor.</h3><p>Ürün bilgileri geçici olarak alınamıyor. Lütfen kısa süre sonra yeniden deneyin.</p><Link className="underlined-link" href="/">Yeniden dene <span aria-hidden="true">↗</span></Link></div> : featured.length > 0 ? <div className="featured-grid">
-          {featured.map((product, index) => {
-            const variant = product.variants.find((item) => item.price !== null);
-            const price = variant?.price;
-            return <article className="featured-card" key={product.id}>
-              <Link href={`/products/${encodeURIComponent(product.slug)}`} className="featured-card-link">
-                <div className="featured-art">{product.media[0]?.imageUrl ? <img src={product.media[0].imageUrl} alt={product.media[0].altText ?? product.name} loading="lazy" decoding="async" /> : <div className={`featured-placeholder featured-placeholder-${index % 4}`}><span>ATLASEN / OBJECT STUDY</span><strong>{product.name.slice(0, 1).toUpperCase()}</strong></div>}</div>
-                <div className="featured-meta"><h3>{product.name}</h3><span>{price ? formatMoneyMinor(price.amountMinor, price.currency, 'tr-TR') : 'Fiyat bilgisi yok'}</span></div>
-                {product.shortDescription ? <p>{product.shortDescription}</p> : null}
-              </Link>
-            </article>;
-          })}
-        </div> : <div className="featured-empty"><span className="eyebrow">COLLECTION STATUS / 001</span><h3>İlk parçalar hazırlanıyor.</h3><p>Yayınlanmış ürünler kataloğa eklendiğinde burada gerçek ürün görselleri, açıklamaları ve fiyatları yer alacak. Henüz doğrulanmamış ürün veya stok bilgisi göstermiyoruz.</p><Link className="underlined-link" href="/products">Kataloğu görüntüle <span aria-hidden="true">↗</span></Link></div>}
-      </section>
+      
 
       <section className="manifesto" id="point-of-view">
         <div className="section-label"><span>THE ATLASEN POINT OF VIEW</span><span>04 / PHILOSOPHY</span></div>
