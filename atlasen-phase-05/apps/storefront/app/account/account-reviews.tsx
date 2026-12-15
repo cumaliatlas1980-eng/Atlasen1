@@ -53,7 +53,7 @@ export function AccountReviews({ apiBase }: { apiBase: string | null }) {
   const [message, setMessage] = useState('');
 
   const refresh = useCallback(async () => {
-    if (!apiBase) { setLoading(false); setMessage('Değerlendirme servisi yapılandırılmamış.'); return; }
+    if (apiBase === null) { setLoading(false); setMessage('Değerlendirme servisi yapılandırılmamış.'); return; }
     setLoading(true);
     try {
       const [ordersResponse, reviewsResponse] = await Promise.all([
@@ -78,7 +78,7 @@ export function AccountReviews({ apiBase }: { apiBase: string | null }) {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!apiBase || saving) return;
+    if (apiBase === null || saving) return;
     if (!orderItemId || !Number.isSafeInteger(Number(rating)) || Number(rating) < 1 || Number(rating) > 5 || title.trim().length < 3 || body.trim().length < 5) {
       setMessage('Satın alınan ürünü, puanı, başlığı ve yorum metnini kontrol et.'); return;
     }
