@@ -1,12 +1,14 @@
-/** Returns only a validated public API origin; this value contains no credentials or secrets. */
+/** Returns the browser API base. Production uses same-origin Vercel rewrites so
+ * session cookies stay first-party on both production and deployment preview hosts.
+ */
 export function getPublicApiOrigin(): string | null {
-  const raw = process.env.PUBLIC_API_URL ?? (process.env.NODE_ENV === 'production' ? '' : 'http://localhost:4000');
-  if (!raw) return null;
+  if (process.env.NODE_ENV === 'production') return '';
+
+  const raw = process.env.PUBLIC_API_URL ?? 'http://localhost:4000';
   try {
     const url = new URL(raw);
     if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password
       || url.search || url.hash || url.pathname !== '/') return null;
-    if (process.env.NODE_ENV === 'production' && url.protocol !== 'https:') return null;
     return url.origin;
   } catch {
     return null;
