@@ -262,3 +262,18 @@
   .concept-preview-media img,.concept-related-card img{transition:none}
   .concept-preview-card:hover .concept-preview-media img,.concept-related-card:hover img{transform:none}
 }
+
+
+/* Product collection: separate the concept archive from saleable inventory. */
+.catalog-concept-archive{width:min(1320px,calc(100% - 11%));margin:0 auto 104px}
+.catalog-concept-heading{display:flex;align-items:end;justify-content:space-between;gap:34px;margin:0 0 28px;padding:30px 0 22px;border-top:1px solid var(--line,rgba(37,37,31,.18))}
+.catalog-concept-heading>div>span{font-size:8px;font-weight:700;letter-spacing:.16em;color:#77756b}
+.catalog-concept-heading h2{margin:11px 0 0;font-family:var(--display,Arial,sans-serif);font-size:clamp(35px,4vw,52px);font-weight:400;letter-spacing:-.065em}
+.catalog-concept-heading h2 em{font-family:var(--serif,Georgia,serif);font-weight:400}
+.catalog-concept-heading>p{max-width:370px;margin:0;color:#77756b;font-size:10px;line-height:1.8}
+@media(max-width:760px){
+  .catalog-concept-archive{width:calc(100% - 40px);margin-bottom:65px}
+  .catalog-concept-heading{display:block;margin-bottom:21px;padding-top:22px}
+  .catalog-concept-heading>p{margin-top:12px;font-size:9px}
+  .catalog-concept-heading h2{font-size:38px}
+}
