@@ -6,6 +6,10 @@
 - Root directory: `atlasen-phase-05`
 - Framework: Vercel Services
 
+## Preview and production
+- Preview deployments are enabled for the unified project.
+- The `feature/atlasen-ultimate-foundation` branch is used for isolated validation; production domains remain on the legacy Studio project until the preview passes.
+
 ## Service topology
 - `storefront`: Next.js customer-facing fashion store.
 - `api`: NestJS commerce API, deployed from `apps/api/Dockerfile`.
