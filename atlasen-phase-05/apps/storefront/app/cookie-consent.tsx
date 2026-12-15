@@ -48,9 +48,11 @@ export function CookieConsent({ apiBase }: { apiBase: string | null }) {
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
   const [policyVersion, setPolicyVersion] = useState('');
+  // Empty string means same-origin Vercel service routing; null means unconfigured.
+  const consentEndpoint = apiBase === null ? null : `${apiBase}/api/v1/consent`;
 
   const refresh = useCallback(async () => {
-    if (!apiBase) {
+    if (consentEndpoint === null) {
       setVisible(true);
       setMessage('Tercih servisi yapılandırılmamış. Zorunlu olmayan izleme araçları etkinleştirilmez.');
       setLoading(false);
@@ -58,7 +60,7 @@ export function CookieConsent({ apiBase }: { apiBase: string | null }) {
     }
     setLoading(true);
     try {
-      const response = await fetch(`${apiBase}/api/v1/consent`, {
+      const response = await fetch(consentEndpoint, {
         credentials: 'include', cache: 'no-store', headers: { accept: 'application/json' },
       });
       const payload = response.ok ? await readConsent(response) : null;
@@ -74,16 +76,16 @@ export function CookieConsent({ apiBase }: { apiBase: string | null }) {
     } finally {
       setLoading(false);
     }
-  }, [apiBase]);
+  }, [consentEndpoint]);
 
   useEffect(() => { void refresh(); }, [refresh]);
 
   async function save(next: Preferences) {
-    if (!apiBase || saving || loading) return;
+    if (consentEndpoint === null || saving || loading) return;
     setSaving(true);
     setMessage('');
     try {
-      const response = await fetch(`${apiBase}/api/v1/consent`, {
+      const response = await fetch(consentEndpoint, {
         method: 'PUT', credentials: 'include', cache: 'no-store',
         headers: { 'content-type': 'application/json', accept: 'application/json' },
         body: JSON.stringify(next),
