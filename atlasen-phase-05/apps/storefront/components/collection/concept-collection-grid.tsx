@@ -4,7 +4,7 @@ type Props = {
   eyebrow?: string;
   title?: string;
   intro?: string;
-  audience?: 'UNISEX' | 'WOMENSWEAR';
+  audience?: 'UNISEX' | 'WOMENSWEAR' | undefined;
 };
 
 export function ConceptCollectionGrid({
