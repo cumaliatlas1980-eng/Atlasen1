@@ -74,7 +74,10 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
   };
   const page = safePage(first(params.page));
   const result = await getProducts({ ...filters, page, pageSize: 24 });
-  const hasActiveFilters = Object.entries(filters).some(([key, value]) => key !== 'sort' && value !== '');
+  const hasActiveFilters = ['q', 'size', 'color', 'material', 'minPrice', 'maxPrice'].some((key) => filters[key as keyof CatalogFilters] !== '');
+  const conceptAudience = filters.category === 'women' ? 'WOMENSWEAR' : filters.category === 'unisex' ? 'UNISEX' : undefined;
+  const conceptEyebrow = filters.category === 'women' ? 'WOMEN / COLLECTION 001' : filters.category === 'unisex' ? 'UNISEX / COLLECTION 001' : 'THE COLLECTION / 001';
+  const conceptTitle = filters.category === 'women' ? 'Kadın tasarım\\nkonseptleri.' : filters.category === 'unisex' ? 'Unisex tasarım\\nkonseptleri.' : 'ATLASEN tasarım\\nkonseptleri.';
 
   return (
     <main className="catalog-shell">
@@ -96,7 +99,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
             {hasActiveFilters && <Link className="catalog-clear-filters" href="/products">Filtreleri temizle</Link>}
           </form>
           {result.products.length === 0 ? (
-            hasActiveFilters ? <section className="catalog-state" role="status"><span className="state-index">CATALOG STATUS / 02</span><h2>Aramana uygun ürün bulunamadı.</h2><p>Arama veya filtreleri değiştirerek yeniden deneyebilirsin.</p></section> : <ConceptCollectionGrid eyebrow="THE COLLECTION / 001" title="ATLASEN tasarım\nkonseptleri." intro="Koleksiyonun geliştirme aşamasındaki tasarımlarını keşfet. Bunlar henüz satışa sunulmuş ürünler değildir." />
+            hasActiveFilters ? <section className="catalog-state" role="status"><span className="state-index">CATALOG STATUS / 02</span><h2>Aramana uygun ürün bulunamadı.</h2><p>Arama veya filtreleri değiştirerek yeniden deneyebilirsin.</p></section> : <ConceptCollectionGrid eyebrow={conceptEyebrow} title={conceptTitle} audience={conceptAudience} intro="Koleksiyonun geliştirme aşamasındaki tasarımlarını keşfet. Bunlar henüz satışa sunulmuş ürünler değildir." />
           ) : (
             <>
               <div className="catalog-result-meta"><span>{result.pagination.total} ürün</span><span>Sayfa {result.pagination.page} / {Math.max(result.pagination.totalPages, 1)}</span></div>

@@ -4,13 +4,16 @@ type Props = {
   eyebrow?: string;
   title?: string;
   intro?: string;
+  audience?: 'UNISEX' | 'WOMENSWEAR';
 };
 
 export function ConceptCollectionGrid({
   eyebrow = 'COLLECTION 001 / DESIGN DEVELOPMENT',
   title = 'İlk tasarım\nçalışmaları.',
-  intro = 'ATLASEN’in imza kapsülü. Fiziksel numune, üretim ve kalite onayı tamamlanana kadar bu parçalar tasarım konsepti olarak sunulur.'
+  intro = 'ATLASEN’in imza kapsülü. Fiziksel numune, üretim ve kalite onayı tamamlanana kadar bu parçalar tasarım konsepti olarak sunulur.',
+  audience
 }: Props) {
+  const visibleConcepts = collection001Concepts.filter((piece) => !audience || piece.audience === audience);
   const [firstLine, secondLine = ''] = title.split('\n');
 
   return (
@@ -23,7 +26,7 @@ export function ConceptCollectionGrid({
         <p>{intro}</p>
       </div>
       <div className="concept-grid">
-        {collection001Concepts.map((piece, index) => (
+        {visibleConcepts.map((piece, index) => (
           <article className="concept-card" key={piece.code}>
             <div className="concept-card-art">
               <img src={piece.image} alt={piece.alt} loading="lazy" decoding="async" />
