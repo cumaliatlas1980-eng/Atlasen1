@@ -139,3 +139,13 @@
 .hero-art-campaign .hero-side-note{color:#f4f0e7;z-index:2}
 @media(max-width:800px){.hero-art-campaign{min-height:0;height:clamp(360px,112vw,560px)}.hero-campaign-image{object-position:52% center}.hero-campaign-caption{max-width:75%;line-height:1.7}}
 @media(prefers-reduced-motion:reduce){.hero-campaign-image{transition:none}.hero-art-campaign:hover .hero-campaign-image{transform:none}}
+
+/* Real editorial campaign imagery replaces the abstract garment placeholders. */
+.direction-visual-photo{background-size:cover;background-position:center 42%;background-color:#d5cfc2;min-height:240px;isolation:isolate;transition:filter .35s ease}
+.direction-card:hover .direction-visual-photo{filter:saturate(1.06) contrast(1.02)}
+.direction-art-caption{position:absolute;left:14px;right:14px;bottom:13px;color:#f7f3ea;font-size:7px;font-weight:600;letter-spacing:.17em;line-height:1.6;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.direction-visual-photo:after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.12);pointer-events:none}
+.direction-card{transition:transform .25s ease,border-color .25s ease}
+.direction-card:hover{transform:translateY(-3px);border-color:rgba(32,33,31,.38)}
+@media(max-width:800px){.direction-visual-photo{min-height:260px}}
+@media(prefers-reduced-motion:reduce){.direction-visual-photo,.direction-card{transition:none}.direction-card:hover{transform:none}}
