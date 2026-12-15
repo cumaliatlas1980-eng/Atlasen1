@@ -23,11 +23,32 @@ jobs:
       run:
         working-directory: atlasen-phase-05
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref }}
-          fetch-depth: 1
+      - name: Download source archive
+        shell: bash
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          COMMIT_SHA: ${{ github.sha }}
+          BRANCH_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          archive="${RUNNER_TEMP}/atlasen-source.tar.gz"
+          if ! curl --fail --silent --show-error --location \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${REPOSITORY}/tarball/${COMMIT_SHA}" \
+            --output "${archive}"; then
+            curl --fail --silent --show-error --location \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              -H "Accept: application/vnd.github+json" \
+              -H "X-GitHub-Api-Version: 2022-11-28" \
+              "https://api.github.com/repos/${REPOSITORY}/tarball/refs/heads/${BRANCH_NAME}" \
+              --output "${archive}"
+          fi
+          mkdir -p "${GITHUB_WORKSPACE}"
+          tar -xzf "${archive}" --strip-components=1 -C "${GITHUB_WORKSPACE}"
       - name: Install pnpm
         uses: pnpm/action-setup@v4
         with:
@@ -57,8 +78,32 @@ jobs:
       run:
         working-directory: atlasen-phase-05
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - name: Download source archive
+        shell: bash
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          COMMIT_SHA: ${{ github.sha }}
+          BRANCH_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          archive="${RUNNER_TEMP}/atlasen-source.tar.gz"
+          if ! curl --fail --silent --show-error --location \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${REPOSITORY}/tarball/${COMMIT_SHA}" \
+            --output "${archive}"; then
+            curl --fail --silent --show-error --location \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              -H "Accept: application/vnd.github+json" \
+              -H "X-GitHub-Api-Version: 2022-11-28" \
+              "https://api.github.com/repos/${REPOSITORY}/tarball/refs/heads/${BRANCH_NAME}" \
+              --output "${archive}"
+          fi
+          mkdir -p "${GITHUB_WORKSPACE}"
+          tar -xzf "${archive}" --strip-components=1 -C "${GITHUB_WORKSPACE}"
       - name: Install pnpm
         uses: pnpm/action-setup@v4
         with:
