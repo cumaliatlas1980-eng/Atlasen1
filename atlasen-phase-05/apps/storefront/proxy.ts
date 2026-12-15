@@ -15,12 +15,13 @@ function originFrom(value: string | undefined): string | null {
 export function proxy(request: NextRequest) {
   const nonce = randomBytes(18).toString('base64');
   const cdnOrigin = originFrom(process.env.CDN_URL);
+  const imageOrigins = [...new Set(['https://cdn.creativeclaw.co', cdnOrigin].filter((value): value is string => Boolean(value)))];
   const connectOrigin = originFrom(process.env.PUBLIC_API_URL);
   const csp = [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`,
     `style-src 'self' 'nonce-${nonce}'`,
-    `img-src 'self' data: blob:${cdnOrigin ? ` ${cdnOrigin}` : ''}`,
+    `img-src 'self' data: blob: ${imageOrigins.join(' ')}`,
     "font-src 'self' data:",
     `connect-src 'self'${connectOrigin ? ` ${connectOrigin}` : ''}`,
     "media-src 'self' blob:",
