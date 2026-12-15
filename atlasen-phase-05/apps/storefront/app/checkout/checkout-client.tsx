@@ -22,7 +22,7 @@ export function CheckoutClient({ apiBase }: { apiBase: string | null }) {
   const [postalCode, setPostalCode] = useState('');
 
   const load = useCallback(async (region = '', postal = '') => {
-    if (!apiBase) {
+    if (apiBase === null) {
       setMessage('API adresi yapılandırılmamış. Checkout bilgileri alınamıyor.');
       setBusy(false);
       return;
