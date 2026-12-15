@@ -20,16 +20,6 @@ export class SameOriginMutationGuard implements CanActivate {
     const requestProtocol = firstHeader(request.headers['x-forwarded-proto']) || request.protocol || '';
     const matchesRequestOrigin = isSameRequestOrigin(origin, requestHost, requestProtocol);
 
-    if (typeof origin === 'string' && requestHost && requestProtocol) {
-      try {
-        const supplied = new URL(origin);
-        matchesRequestOrigin = supplied.host.toLowerCase() === requestHost.toLowerCase()
-          && supplied.protocol === `${requestProtocol.replace(/:$/, '')}:`;
-      } catch {
-        matchesRequestOrigin = false;
-      }
-    }
-
     if (typeof origin !== 'string' || (!allowedOrigins.includes(origin) && !matchesRequestOrigin)) {
       throw new ForbiddenException('A trusted browser origin is required for this operation');
     }
