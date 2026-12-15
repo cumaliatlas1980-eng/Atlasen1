@@ -57,7 +57,7 @@ export function CookieConsent({ apiBase }: { apiBase: string | null }) {
     } finally {
       setLoading(false);
     }
-  }, [apiBase]);
+  }, [consentEndpoint]);
 
   useEffect(() => { void refresh(); }, [refresh]);
 
