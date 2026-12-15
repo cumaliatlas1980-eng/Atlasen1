@@ -69,33 +69,15 @@ function safeStartupError(error: unknown): string {
   const raw = error instanceof Error
     ? `${error.name}: ${error.message}${String.fromCharCode(10)}${error.stack ?? ''}`
     : String(error);
-  let sanitized = raw;
-  for (const scheme of ['postgres://', 'postgresql://']) {
-    let searchFrom = 0;
-    while (true) {
-      const schemeAt = sanitized.toLowerCase().indexOf(scheme, searchFrom);
-      if (schemeAt < 0) break;
-      const credentialsStart = schemeAt + scheme.length;
-      const atSign = sanitized.indexOf('@', credentialsStart);
-      const whitespace = sanitized.slice(credentialsStart).search(/\\s/);
-      const credentialsEnd = atSign >= 0 && (whitespace < 0 || atSign - credentialsStart < whitespace)
-        ? atSign
-        : -1;
-      if (credentialsEnd < 0) { searchFrom = credentialsStart; continue; }
-      sanitized = sanitized.slice(0, credentialsStart) + '[redacted]:[redacted]@' + sanitized.slice(credentialsEnd + 1);
-      searchFrom = credentialsStart + '[redacted]:[redacted]@'.length;
-    }
-  }
-  const lower = sanitized.toLowerCase();
-  let bearerAt = lower.indexOf('bearer ');
-  while (bearerAt >= 0) {
-    const tokenStart = bearerAt + 7;
-    let tokenEnd = tokenStart;
-    while (tokenEnd < sanitized.length && !' \\t\\r\\n\\\"\\\' ,;'.includes(sanitized[tokenEnd])) tokenEnd += 1;
-    sanitized = sanitized.slice(0, tokenStart) + '[redacted]' + sanitized.slice(tokenEnd);
-    bearerAt = sanitized.toLowerCase().indexOf('bearer ', tokenStart + 10);
-  }
-  return sanitized.slice(0, 12_000);
+  const redactedLines = raw.split(String.fromCharCode(10)).map((line) => {
+    const lower = line.toLowerCase();
+    const postgresAt = Math.max(lower.indexOf('postgres://'), lower.indexOf('postgresql://'));
+    if (postgresAt >= 0) return `${line.slice(0, postgresAt)}[database connection redacted]`;
+    if (lower.includes('bearer ')) return '[authorization header redacted]';
+    if (lower.includes('sk-') || lower.includes('phc_')) return '[credential-like content redacted]';
+    return line;
+  });
+  return redactedLines.join(String.fromCharCode(10)).slice(0, 12_000);
 }
 
 bootstrap().catch((error: unknown) => {
