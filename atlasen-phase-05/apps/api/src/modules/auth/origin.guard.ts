@@ -14,7 +14,7 @@ export class SameOriginMutationGuard implements CanActivate {
 
     const firstHeader = (value: string | string[] | undefined): string => {
       const raw = Array.isArray(value) ? value[0] : value;
-      return typeof raw === 'string' ? raw.split(',')[0].trim() : '';
+      return typeof raw === 'string' ? (raw.split(',').at(0)?.trim() ?? '') : '';
     };
     const requestHost = firstHeader(request.headers['x-forwarded-host']) || request.get('host') || '';
     const requestProtocol = firstHeader(request.headers['x-forwarded-proto']) || request.protocol || '';
