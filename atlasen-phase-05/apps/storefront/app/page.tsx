@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getProducts } from '../lib/catalog';
+import { designConcepts } from '../lib/concepts';
 import { formatMoneyMinor } from '../lib/format-money';
 
 export const dynamic = 'force-dynamic';
@@ -93,7 +94,7 @@ export default async function HomePage() {
       <section className="featured-section" aria-labelledby="featured-title">
         <div className="section-label"><span>SHOP THE COLLECTION</span><span>COLLECTION 001 / AVAILABLE DESIGNS</span></div>
         <div className="featured-heading"><h2 id="featured-title">Koleksiyonu<br /><i>keşfet.</i></h2><Link className="underlined-link" href="/products">Tüm koleksiyonu gör <span aria-hidden="true">↗</span></Link></div>
-        {!catalogAvailable ? <div className="featured-empty"><span className="eyebrow">COLLECTION STATUS / 001</span><h3>Koleksiyon şu anda yüklenemiyor.</h3><p>Ürün bilgileri geçici olarak alınamıyor. Lütfen kısa süre sonra yeniden deneyin.</p><Link className="underlined-link" href="/">Yeniden dene <span aria-hidden="true">↗</span></Link></div> : featured.length > 0 ? <div className="featured-grid">
+        {featured.length > 0 ? <div className="featured-grid">
           {featured.map((product, index) => {
             const variant = product.variants.find((item) => item.price !== null);
             const price = variant?.price;
@@ -105,7 +106,32 @@ export default async function HomePage() {
               </Link>
             </article>;
           })}
-        </div> : <div className="featured-empty"><span className="eyebrow">COLLECTION STATUS / 001</span><h3>İlk parçalar hazırlanıyor.</h3><p>Yayınlanmış ürünler kataloğa eklendiğinde burada gerçek ürün görselleri, açıklamaları ve fiyatları yer alacak. Henüz doğrulanmamış ürün veya stok bilgisi göstermiyoruz.</p><Link className="underlined-link" href="/products">Kataloğu görüntüle <span aria-hidden="true">↗</span></Link></div>}
+        </div> : (
+          <div className="concept-showcase">
+            <div className="featured-empty">
+              <span className="eyebrow">DESIGN CONCEPTS / NOT FOR SALE</span>
+              <h3>{catalogAvailable ? 'İlk koleksiyonun tasarım çalışmaları.' : 'ATLASEN tasarım arşivi.'}</h3>
+              <p>{catalogAvailable ? 'İlk koleksiyonun ürün geliştirme çalışmaları.' : 'Canlı ürün kataloğu şu anda yanıt vermiyor. Bu arşiv bağımsız tasarım konseptlerinden oluşur; fiyat, stok veya teslim tarihi iddiası taşımaz.'} Görseller ve ürün açıklamaları konsept aşamasındadır.</p>
+            </div>
+            <div className="concept-preview-grid">
+              {designConcepts.map((item) => (
+                <article className="concept-preview-card" key={item.slug}>
+                  <Link href={`/concepts/${encodeURIComponent(item.slug)}`}>
+                    <div className="concept-preview-media">
+                      <img src={item.image} alt={item.imageAlt} loading="lazy" decoding="async" />
+                      <span>DESIGN STUDY / NOT FOR SALE</span>
+                    </div>
+                    <div className="concept-preview-copy">
+                      <small>{item.category} / {item.code}</small>
+                      <div><h3>{item.name}</h3><span aria-hidden="true">↗</span></div>
+                      <p>{item.summary}</p>
+                    </div>
+                  </Link>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
       </section>
 
 <section className="direction-section" aria-labelledby="direction-title">
