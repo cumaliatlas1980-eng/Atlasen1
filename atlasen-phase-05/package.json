@@ -8,7 +8,7 @@
     "pnpm": ">=10.0.0"
   },
   "scripts": {
-    "build": "turbo run build",
+    "build": "corepack pnpm@10.24.0 --filter @atlasen/database db:generate && corepack pnpm@10.24.0 exec turbo run build",
     "dev": "turbo run dev --parallel",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
