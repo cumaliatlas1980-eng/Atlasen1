@@ -149,3 +149,10 @@
 .direction-card:hover{transform:translateY(-3px);border-color:rgba(32,33,31,.38)}
 @media(max-width:800px){.direction-visual-photo{min-height:260px}}
 @media(prefers-reduced-motion:reduce){.direction-visual-photo,.direction-card{transition:none}.direction-card:hover{transform:none}}
+
+
+/* Campaign CDN imagery: use actual <img> elements so CSP can permit image hosts without inline styles. */
+.direction-visual-photo{position:relative;isolation:isolate;overflow:hidden;background:#d5cfc2}
+.direction-image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%;z-index:0}
+.direction-visual-photo:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,21,18,.02) 35%,rgba(20,21,18,.58) 100%);pointer-events:none}
+.direction-art-caption{z-index:2}
