@@ -75,9 +75,9 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
   const page = safePage(first(params.page));
   const result = await getProducts({ ...filters, page, pageSize: 24 });
   const hasActiveFilters = ['q', 'size', 'color', 'material', 'minPrice', 'maxPrice'].some((key) => filters[key as keyof CatalogFilters] !== '');
-  const conceptAudience = filters.category === 'women' ? 'WOMENSWEAR' : filters.category === 'unisex' ? 'UNISEX' : undefined;
-  const conceptEyebrow = filters.category === 'women' ? 'WOMEN / COLLECTION 001' : filters.category === 'unisex' ? 'UNISEX / COLLECTION 001' : 'THE COLLECTION / 001';
-  const conceptTitle = filters.category === 'women' ? 'Kadın tasarım\\nkonseptleri.' : filters.category === 'unisex' ? 'Unisex tasarım\\nkonseptleri.' : 'ATLASEN tasarım\\nkonseptleri.';
+  const conceptAudience = filters.category === 'women' ? 'WOMENSWEAR' : filters.category === 'unisex' ? 'UNISEX' : filters.category === 'men' ? 'MENSWEAR' : undefined;
+  const conceptEyebrow = filters.category === 'women' ? 'WOMEN / COLLECTION 001' : filters.category === 'unisex' ? 'UNISEX / COLLECTION 001' : filters.category === 'men' ? 'MEN / COLLECTION 001' : 'THE COLLECTION / 001';
+  const conceptTitle = filters.category === 'women' ? 'Kadın tasarım\\nkonseptleri.' : filters.category === 'unisex' ? 'Unisex tasarım\\nkonseptleri.' : filters.category === 'men' ? 'Erkek tasarım\\nkonseptleri.' : 'ATLASEN tasarım\\nkonseptleri.';
 
   return (
     <main className="catalog-shell">

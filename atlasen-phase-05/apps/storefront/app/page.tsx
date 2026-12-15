@@ -1,119 +1,179 @@
+/* eslint-disable @next/next/no-img-element -- local, first-party SVG assets are served from the storefront origin. */
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { collection001Concepts } from '../lib/collection-001';
 import { getProducts } from '../lib/catalog';
 import { formatMoneyMinor } from '../lib/format-money';
-import { ConceptCollectionGrid } from '../components/collection/concept-collection-grid';
 
 export const dynamic = 'force-dynamic';
-
 export const metadata: Metadata = {
-  title: 'ATLASEN — Form, materyal, karakter',
-  description: 'Türkiye’den doğan ATLASEN; çağdaş klasik, lüks sokak giyimi ve mimari tasarım anlayışını gündelik parçalarla buluşturur.',
+  title: 'ATLASEN — Contemporary Fashion House',
+  description: 'Contemporary Classic × Luxury Streetwear × Wearable Art. ATLASEN Collection 001.',
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'ATLASEN — Form, materyal, karakter',
-    description: 'Mimari formdan ilham alan, gündelik hayata uyarlanan çağdaş giyim.',
+    title: 'ATLASEN — Form Follows Attitude',
+    description: 'Çağdaş klasik, lüks sokak giyimi ve giyilebilir sanat.',
     url: '/',
   },
 };
 
-const principles = [
-  { index: '01', title: 'Form', copy: 'Dengeli oranlar, güçlü siluetler ve hareket özgürlüğü. Tasarım yalnızca görünüş değil, kullanım biçimidir.' },
-  { index: '02', title: 'Materyal', copy: 'Doku, ağırlık ve katman. Her kumaş seçimi hissiyat, dayanım ve mevsim geçişleriyle birlikte düşünülür.' },
-  { index: '03', title: 'Karakter', copy: 'Kısa ömürlü trendlerin ötesinde; tek başına da, bir setin parçası olarak da güçlü duran tasarımlar.' },
+const categories = [
+  { title: 'Kadın', subtitle: 'CONTEMPORARY TAILORING', href: '/products?category=women', image: '/collection-001/sculpted-tailoring-blazer.svg', alt: 'ATLASEN kadın çağdaş terzilik konsepti' },
+  { title: 'Erkek', subtitle: 'MODERN EVERYDAY FORM', href: '/products?category=men', image: '/collection-001/menswear-overshirt.svg', alt: 'ATLASEN erkek modern overshirt konsepti' },
+  { title: 'Unisex', subtitle: 'SIGNATURE STREETWEAR', href: '/products?category=unisex', image: '/collection-001/anatomical-heart-hoodie.svg', alt: 'ATLASEN unisex Anatomical Heart hoodie konsepti' },
 ];
 
-const directions = [
-  { number: '01', title: 'Üst katman', copy: 'İmza hoodie ve mimari dış katmanlar.', tone: 'sand', image: 'https://cdn.creativeclaw.co/u/f54c0952/images/ca9f4c41-4028-48bc-8ad0-9cedfe767ef6.jpg', alt: 'ATLASEN Anatomical Heart fermuarlı hoodie tasarım konsepti' },
-  { number: '02', title: 'Kadın / Unisex', copy: 'Çağdaş terzilik ve zamansız günlük parçalar.', tone: 'sage', image: 'https://cdn.creativeclaw.co/u/f54c0952/images/e0e45cc5-3800-4154-b19d-27f78139f438.jpg', alt: 'ATLASEN kadın çağdaş terzilik kampanya konsepti' },
-  { number: '03', title: 'Alt katman', copy: 'Rahat oranlar, ergonomik çizgiler.', tone: 'blue', image: 'https://cdn.creativeclaw.co/u/f54c0952/images/b6b6dad7-cc3a-4c08-a1b5-b7d6d1439e59.jpg', alt: 'ATLASEN unisex mimari günlük giyim konsepti' },
-];
+const imageByCode: Record<string, string> = {
+  'AT-001-U': '/collection-001/anatomical-heart-hoodie.svg',
+  'AT-002-U': '/collection-001/star-map-heavy-tee.svg',
+  'AT-003-U': '/collection-001/architectural-panel-trouser.svg',
+  'AT-004-W': '/collection-001/sculpted-tailoring-blazer.svg',
+  'AT-005-M': '/collection-001/menswear-overshirt.svg',
+};
 
 export default async function HomePage() {
-  const catalog = await getProducts({ page: 1, pageSize: 4, sort: 'newest' });
-  const catalogAvailable = catalog.status === 'ok';
-  const featured = catalogAvailable ? catalog.products.slice(0, 4) : [];
+  let liveProducts: Awaited<ReturnType<typeof getProducts>>['products'] = [];
+  try {
+    const catalog = await getProducts({ page: 1, pageSize: 8, sort: 'newest' });
+    if (catalog.status === 'ok') liveProducts = catalog.products;
+  } catch {
+    // The editorial concept catalogue remains available when the live catalogue is offline.
+  }
 
   return (
-    <main className="site-shell">
-      <div className="utility-strip"><span>INDEPENDENT DESIGN · TÜRKİYE</span><span>FORM / MATERIAL / EVERYDAY LIFE</span></div>
-      <header className="site-header">
-        <Link className="wordmark" href="/" aria-label="ATLASEN ana sayfa">ATLASEN<span>®</span></Link>
-        <nav aria-label="Ana navigasyon" className="primary-nav">
-          <Link href="/products">Koleksiyon</Link><Link href="/products?category=women">Kadın</Link><Link href="/products?category=unisex">Unisex</Link><Link href="/about">Marka</Link>
+    <main className="shop-home">
+      <div className="shop-announcement">
+        <span>ATLASEN / INDEPENDENT FASHION HOUSE</span>
+        <span>COLLECTION 001 — THE ART OF CONTRAST</span>
+        <Link href="/about">Our point of view <span aria-hidden="true">↗</span></Link>
+      </div>
+
+      <header className="shop-header">
+        <Link className="shop-wordmark" href="/" aria-label="ATLASEN ana sayfa">ATLASEN<span>®</span></Link>
+        <nav className="shop-primary-nav" aria-label="Mağaza kategorileri">
+          <Link href="/products">Yeni</Link>
+          <Link href="/products?category=women">Kadın</Link>
+          <Link href="/products?category=men">Erkek</Link>
+          <Link href="/products?category=unisex">Unisex</Link>
+          <Link href="/about">Marka</Link>
         </nav>
-        <div className="header-actions"><Link href="/products">Keşfet</Link><Link href="/fit-guide">Kalıp</Link><Link href="/cart" aria-label="Sepet">Sepet</Link><Link href="/account" aria-label="Hesap">Hesap</Link></div>
-        <details className="mobile-menu"><summary aria-label="Menüyü aç">Menü <span aria-hidden="true">＋</span></summary><nav aria-label="Mobil navigasyon"><Link href="/products">Koleksiyon</Link><Link href="/products?category=women">Kadın</Link><Link href="/products?category=unisex">Unisex</Link><Link href="/about">Marka hakkında</Link><Link href="/fit-guide">Beden ve kalıp</Link><Link href="/contact">İletişim</Link><Link href="/help">Yardım merkezi</Link><Link href="/account">Hesabım</Link></nav></details>
+        <div className="shop-actions">
+          <Link href="/products" aria-label="Ürün ara">Ara</Link>
+          <Link href="/wishlist" aria-label="Favoriler">Favoriler</Link>
+          <Link href="/account" aria-label="Hesabım">Hesap</Link>
+          <Link href="/cart" aria-label="Sepet">Çanta</Link>
+        </div>
+        <details className="shop-mobile-menu">
+          <summary aria-label="Menüyü aç veya kapat"><span>MENÜ</span><span aria-hidden="true">＋</span></summary>
+          <nav aria-label="Mobil mağaza kategorileri">
+            <Link href="/products">Yeni gelenler</Link>
+            <Link href="/products?category=women">Kadın</Link>
+            <Link href="/products?category=men">Erkek</Link>
+            <Link href="/products?category=unisex">Unisex</Link>
+            <Link href="/about">ATLASEN hakkında</Link>
+            <Link href="/wishlist">Favoriler</Link>
+            <Link href="/account">Hesabım</Link>
+            <Link href="/cart">Sepet</Link>
+          </nav>
+        </details>
       </header>
 
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-copy">
-          <p className="eyebrow">COLLECTION 001 / DESIGNED IN TÜRKİYE</p>
-          <h1 id="hero-title">Giyilebilir<br /><em>bir</em> duruş.</h1>
-          <p className="hero-description">Çağdaş klasik ile lüks sokak giyiminin kesişimi. Mimari çizgiler, dengeli renkler ve her gün yeniden giyilmek için tasarlanan parçalar.</p>
-          <div className="hero-actions">
-            <Link className="underlined-link" href="/products">Koleksiyonu keşfet <span aria-hidden="true">↗</span></Link>
-            <Link className="quiet-link" href="/about">ATLASEN'in hikâyesi</Link>
+      <section className="shop-hero" aria-labelledby="shop-hero-title">
+        <img className="shop-hero-image" src="/collection-001/hero-editorial.svg" alt="ATLASEN Collection 001 için iki modelin yer aldığı mimari moda kampanyası konsepti" fetchPriority="high" width="1800" height="1200" />
+        <div className="shop-hero-overlay" />
+        <div className="shop-hero-content">
+          <p className="shop-eyebrow">COLLECTION 001 / DESIGNED IN TÜRKİYE</p>
+          <h1 id="shop-hero-title">Form follows<br /><i>attitude.</i></h1>
+          <p>Contemporary Classic × Luxury Streetwear × Wearable Art.</p>
+          <div className="shop-hero-actions">
+            <Link href="/products" className="shop-button shop-button-dark">Koleksiyonu keşfet <span aria-hidden="true">↗</span></Link>
+            <Link href="/about" className="shop-text-link">ATLASEN’in dünyası</Link>
           </div>
-          <div className="hero-color-note"><span>COLOR STUDY / 001</span><div className="hero-swatches" aria-label="Krem, adaçayı yeşili, derin mavi ve toprak tonları"><i className="swatch-cream" /><i className="swatch-sage" /><i className="swatch-blue" /><i className="swatch-clay" /></div></div>
         </div>
-        <div className="hero-art hero-art-campaign" aria-label="ATLASEN Collection 001 için kadın ve unisex çağdaş moda kampanya fotoğrafı">
-          <img className="hero-campaign-image" src="https://cdn.creativeclaw.co/u/f54c0952/images/71af7400-b9bf-4156-ab43-7a1566e0d7fd.jpg" alt="ATLASEN Collection 001 kadın ve unisex çağdaş klasik ve rafine sokak giyimi kampanya görünümü" fetchPriority="high" />
-          <div className="hero-campaign-shade" />
-          <span className="hero-campaign-kicker">ATLASEN / COLLECTION 001</span>
-          <span className="hero-campaign-caption">THE ART OF CONTRAST · FORM FOLLOWS ATTITUDE</span>
-          <span className="hero-index">01 — 04 / ATLASEN</span>
-          <span className="hero-side-note">FORM FOLLOWS ATTITUDE</span>
-        </div>
+        <div className="shop-hero-index"><span>ATLASEN / 001</span><span>FORM · MATERIAL · CHARACTER</span></div>
       </section>
 
-      <section className="collection-intro" aria-label="Koleksiyon yaklaşımı">
-        <p className="eyebrow">NOT JUST AN OUTFIT / A COMPLETE POINT OF VIEW</p>
-        <h2>Birlikte güçlü.<br /><i>Tek başına da tamam.</i></h2>
-        <p>Parçalar bir araya geldiğinde dengeli bir bütün oluşturur; ayrı ayrı kullanıldığında da kendi karakterini korur. Katmanlı, rahat ve dört mevsime uyarlanabilir bir gardırop fikri.</p>
-      </section>
-
-      <section className="direction-section" aria-labelledby="direction-title">
-        <div className="section-label"><span>THE WARDROBE SYSTEM</span><span>02 / DESIGN DIRECTIONS</span></div>
-        <div className="direction-heading"><h2 id="direction-title">Günlük hayatın<br /><i>farklı katmanları.</i></h2><p>Birbirini tamamlayan formlar, tekli kullanımda da güçlü bir ifade.</p></div>
-        <div className="direction-grid">
-          {directions.map((item) => <Link className={`direction-card direction-${item.tone} direction-garment-${item.number}`} href="/products" key={item.number}>
-            <span className="direction-number">{item.number} / ATLASEN</span><div className="direction-visual"><img className="direction-photo" src={item.image} alt={item.alt} loading="lazy" decoding="async" /><span className="direction-photo-shade" /></div>
-            <div className="direction-card-copy"><div><h3>{item.title}</h3><p>{item.copy}</p></div><span aria-hidden="true">↗</span></div>
-          </Link>)}
+      <section className="shop-category-section" aria-labelledby="shop-category-title">
+        <div className="shop-section-topline"><span>SHOP BY CATEGORY</span><span>01 / THE WARDROBE</span></div>
+        <div className="shop-section-heading">
+          <h2 id="shop-category-title">Kendi formunu<br /><i>bul.</i></h2>
+          <p>Farklı karakterler, aynı tasarım disiplini. Kadın, erkek ve unisex koleksiyonlarını keşfet.</p>
+        </div>
+        <div className="shop-category-grid">
+          {categories.map((category, index) => (
+            <Link className="shop-category-card" href={category.href} key={category.title}>
+              <div className="shop-category-image">
+                <img src={category.image} alt={category.alt} width="900" height="1125" loading="lazy" decoding="async" />
+                <span>0{index + 1} / ATLASEN</span>
+                <b aria-hidden="true">↗</b>
+              </div>
+              <div className="shop-category-meta"><h3>{category.title}</h3><span>{category.subtitle}</span></div>
+            </Link>
+          ))}
         </div>
       </section>
 
-      <section className="featured-section" aria-labelledby="featured-title">
-        <div className="section-label"><span>THE FIRST EDITION</span><span>03 / SELECTED PIECES</span></div>
-        <div className="featured-heading"><h2 id="featured-title">Seçili<br /><i>parçalar.</i></h2><Link className="underlined-link" href="/products">Tüm koleksiyonu gör <span aria-hidden="true">↗</span></Link></div>
-        {!catalogAvailable ? <div className="featured-empty"><span className="eyebrow">COLLECTION STATUS / 001</span><h3>Koleksiyon şu anda yüklenemiyor.</h3><p>Ürün bilgileri geçici olarak alınamıyor. Lütfen kısa süre sonra yeniden deneyin.</p><Link className="underlined-link" href="/">Yeniden dene <span aria-hidden="true">↗</span></Link></div> : featured.length > 0 ? <div className="featured-grid">
-          {featured.map((product, index) => {
+      <section className="shop-product-section" aria-labelledby="shop-product-title">
+        <div className="shop-section-topline"><span>THE FIRST EDITION</span><span>02 / COLLECTION 001</span></div>
+        <div className="shop-section-heading shop-product-heading">
+          <h2 id="shop-product-title">İlk seçki.</h2>
+          <Link href="/products" className="shop-inline-link">Tüm tasarımları gör <span aria-hidden="true">↗</span></Link>
+        </div>
+        <div className="shop-product-grid">
+          {liveProducts.length > 0 ? liveProducts.slice(0, 8).map((product) => {
             const variant = product.variants.find((item) => item.price !== null);
             const price = variant?.price;
-            return <article className="featured-card" key={product.id}>
-              <Link href={`/products/${encodeURIComponent(product.slug)}`} className="featured-card-link">
-                <div className="featured-art">{product.media[0]?.imageUrl ? <img src={product.media[0].imageUrl} alt={product.media[0].altText ?? product.name} loading="lazy" decoding="async" /> : <div className={`featured-placeholder featured-placeholder-${index % 4}`}><span>ATLASEN / OBJECT STUDY</span><strong>{product.name.slice(0, 1).toUpperCase()}</strong></div>}</div>
-                <div className="featured-meta"><h3>{product.name}</h3><span>{price ? formatMoneyMinor(price.amountMinor, price.currency, 'tr-TR') : 'Fiyat bilgisi yok'}</span></div>
-                {product.shortDescription ? <p>{product.shortDescription}</p> : null}
+            return (
+              <article className="shop-product-card" key={product.id}>
+                <Link href={`/products/${encodeURIComponent(product.slug)}`}>
+                  <div className="shop-product-image">
+                    {product.media[0]?.imageUrl
+                      ? <img src={product.media[0].imageUrl} alt={product.media[0].altText ?? product.name} width="900" height="1125" loading="lazy" decoding="async" />
+                      : <img src="/collection-001/object-study.svg" alt="" width="900" height="1125" loading="lazy" decoding="async" />}
+                  </div>
+                  <div className="shop-product-meta"><h3>{product.name}</h3><span>{price ? formatMoneyMinor(price.amountMinor, price.currency, 'tr-TR') : 'Fiyat açıklanacak'}</span></div>
+                  <p className="shop-product-state">ATLASEN / RELEASED PIECE</p>
+                </Link>
+              </article>
+            );
+          }) : collection001Concepts.map((piece) => (
+            <article className="shop-product-card" key={piece.code}>
+              <Link href={`/products?category=${piece.audience === 'WOMENSWEAR' ? 'women' : piece.audience === 'MENSWEAR' ? 'men' : 'unisex'}`}>
+                <div className="shop-product-image">
+                  <img src={imageByCode[piece.code] ?? '/collection-001/object-study.svg'} alt={piece.alt} width="900" height="1125" loading="lazy" decoding="async" />
+                  <span className="shop-concept-pill">DESIGN CONCEPT</span>
+                </div>
+                <div className="shop-product-meta"><h3>{piece.name}</h3><span>{piece.target}</span></div>
+                <p className="shop-product-state">DEVELOPMENT / 001 · {piece.code}</p>
               </Link>
-            </article>;
-          })}
-        </div> : <ConceptCollectionGrid />}
+            </article>
+          ))}
+        </div>
+        {!liveProducts.length && <p className="shop-concept-disclaimer">Bu seçki ürün geliştirme konseptlerinden oluşur; satışa açık stok, kesin materyal veya fiyat beyanı değildir.</p>}
       </section>
 
-      <section className="manifesto" id="point-of-view">
-        <div className="section-label"><span>THE ATLASEN POINT OF VIEW</span><span>04 / PHILOSOPHY</span></div>
-        <div className="manifesto-grid"><h2>Bugün için tasarla.<br /><i>Zamana bırak.</i></h2><div className="manifesto-copy"><p>Trendlerin hızından bağımsız, biçim ve işlev arasında kendi dengesini arayan parçalar.</p><p>ATLASEN'in yaklaşımı; tasarım, malzeme, üretim ve deneyimi tek bir bütün olarak ele alır. Her ürün, yalnızca nasıl göründüğüyle değil, nasıl üretildiği ve nasıl yaşlandığıyla da anlam kazanır.</p><Link className="text-arrow-link" href="/about">Tasarım yaklaşımımız <span aria-hidden="true">↗</span></Link></div></div>
+      <section className="shop-signature-banner" aria-labelledby="shop-signature-title">
+        <div className="shop-signature-art"><img src="/collection-001/anatomical-heart-hoodie.svg" alt="Anatomical Heart Zip Hoodie tasarım konsepti" width="900" height="1125" loading="lazy" /></div>
+        <div className="shop-signature-copy">
+          <p className="shop-eyebrow">SIGNATURE / THE ART OF CONTRAST</p>
+          <h2 id="shop-signature-title">Detayda<br /><i>karakter.</i></h2>
+          <p>Uzaktan sade. Yakından özgün. Giyildiğinde rahat. ATLASEN’in tasarım dili, formu ve işçiliği aynı çizgide buluşturur.</p>
+          <Link href="/products?category=unisex" className="shop-button shop-button-light">İmza tasarımları keşfet <span aria-hidden="true">↗</span></Link>
+        </div>
       </section>
 
-      <section className="principles" aria-label="Tasarım ilkeleri">
-        {principles.map((item) => <article className="principle" key={item.index}><span>{item.index}</span><h3>{item.title}</h3><p>{item.copy}</p></article>)}
+      <section className="shop-brand-note">
+        <p className="shop-eyebrow">ATLASEN / OUR DESIGN LANGUAGE</p>
+        <h2>Contemporary Classic<br /><i>meets</i> Luxury Streetwear.</h2>
+        <div><p>Giyilebilir konfor, mimari detaylar ve zamansız estetik. Her parçanın bir tasarım gerekçesi, her koleksiyonun kendine özgü bir karakteri var.</p><Link href="/about" className="shop-inline-link">Marka hikâyesi <span aria-hidden="true">↗</span></Link></div>
       </section>
 
-      <section className="journal-band" id="journal"><div><p className="eyebrow">OBJECT · MATERIAL · FORM</p><h2>Bir üründen fazlası.<br /><i>Bir bakış açısı.</i></h2></div><div className="journal-copy"><p>ATLASEN; tasarım kararlarını, materyal araştırmasını ve gündelik kullanım kültürünü bir araya getiren bağımsız bir marka yaklaşımıdır.</p><Link href="/about">Markayı tanı <span aria-hidden="true">↗</span></Link></div></section>
-
-      <footer className="site-footer"><Link className="footer-wordmark" href="/">ATLASEN</Link><div><span>Independent by design</span><span>Türkiye · 2026</span></div><nav aria-label="Alt navigasyon"><Link href="/about">Marka</Link><Link href="/contact">İletişim</Link><Link href="/products">Koleksiyon</Link><Link href="/fit-guide">Beden rehberi</Link><Link href="/care">Bakım</Link><Link href="/shipping">Kargo</Link><Link href="/returns">İade</Link><Link href="/help">Yardım</Link><Link href="/privacy">Gizlilik</Link></nav></footer>
+      <footer className="shop-footer">
+        <div className="shop-footer-main"><Link className="shop-wordmark" href="/">ATLASEN</Link><p>Independent by design.<br />Designed in Türkiye.</p></div>
+        <div className="shop-footer-column"><span>DISCOVER</span><Link href="/products">Koleksiyon</Link><Link href="/products?category=women">Kadın</Link><Link href="/products?category=men">Erkek</Link><Link href="/products?category=unisex">Unisex</Link><Link href="/about">Marka</Link></div>
+        <div className="shop-footer-column"><span>CLIENT CARE</span><Link href="/shipping">Kargo</Link><Link href="/returns">İade</Link><Link href="/help">Yardım</Link><Link href="/contact">İletişim</Link><Link href="/privacy">Gizlilik</Link></div>
+        <div className="shop-footer-bottom"><span>© ATLASEN 2026</span><span>FORM FOLLOWS ATTITUDE</span><button type="button" className="shop-footer-cookie" onClick={() => window.dispatchEvent(new CustomEvent('atlasen:open-cookie-preferences'))}>Çerez tercihleri</button></div>
+      </footer>
     </main>
   );
 }

@@ -6,13 +6,13 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { json, urlencoded, type Request } from 'express';
 import { AppModule } from './app.module';
 import { parseTrustedProxyHops } from './modules/auth/proxy-policy';
+import { getTrustedOrigins } from './modules/auth/origin.policy';
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule, { bufferLogs: true, bodyParser: false });
   const trustedProxyHops = parseTrustedProxyHops(process.env['TRUST_PROXY_HOPS']);
   app.getHttpAdapter().getInstance().set('trust proxy', trustedProxyHops);
-  const allowedOrigins = (process.env['CORS_ALLOWED_ORIGINS'] ?? 'http://localhost:3000,http://localhost:3001')
-    .split(',').map((origin) => origin.trim()).filter(Boolean);
+  const allowedOrigins = getTrustedOrigins();
 
   app.use(helmet({
     // The API does not render HTML; CSP belongs to the separately hosted Next.js apps.
@@ -34,7 +34,7 @@ async function bootstrap(): Promise<void> {
   app.setGlobalPrefix('api/v1');
   app.enableCors({
     origin: (origin: string | undefined, callback: (error: Error | null, allow?: boolean) => void) => {
-      if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+      if (!origin || allowedOrigins.has(origin)) return callback(null, true);
       return callback(new Error('Origin is not allowed by CORS'), false);
     },
     credentials: true,

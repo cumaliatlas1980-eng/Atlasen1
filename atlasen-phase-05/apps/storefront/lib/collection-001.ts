@@ -1,7 +1,7 @@
 export type CollectionConcept = {
   readonly code: string;
   readonly name: string;
-  readonly audience: 'UNISEX' | 'WOMENSWEAR';
+  readonly audience: 'UNISEX' | 'WOMENSWEAR' | 'MENSWEAR';
   readonly line: string;
   readonly image: string;
   readonly alt: string;
@@ -15,7 +15,7 @@ export const collection001Concepts: readonly CollectionConcept[] = [
     name: 'Anatomical Heart Zip Hoodie',
     audience: 'UNISEX',
     line: 'SIGNATURE / THE ART OF CONTRAST',
-    image: 'https://cdn.creativeclaw.co/u/f54c0952/images/ca9f4c41-4028-48bc-8ad0-9cedfe767ef6.jpg',
+    image: '/collection-001/anatomical-heart-hoodie.svg',
     alt: 'ATLASEN Anatomical Heart fermuarlı hoodie tasarım konsepti; siyah gövde, bordo kalp nakışı ve özel iç detay çalışması.',
     story: 'Çift katmanlı yüksek yaka, iki yönlü metal fermuar, bordo astar anlatısı ve anatomik nakış dili.',
     target: '350–420 GSM hedefi'
@@ -35,8 +35,8 @@ export const collection001Concepts: readonly CollectionConcept[] = [
     name: 'Architectural Panel Trouser',
     audience: 'UNISEX',
     line: 'MOVEMENT / CONSTRUCTION',
-    image: 'https://cdn.creativeclaw.co/u/f54c0952/images/b6b6dad7-cc3a-4c08-a1b5-b7d6d1439e59.jpg',
-    alt: 'ATLASEN unisex mimari kesimli günlük giyim kombin konsepti; rahat pantolon ve katmanlı üst.',
+    image: '/collection-001/architectural-panel-trouser.svg',
+    alt: 'ATLASEN mimari panel kesimli geniş paça pantolon tasarım konsepti.',
     story: 'Rahat geniş paça, ergonomik panel dikişleri ve günlük harekete uyum sağlayan dengeli oranlar.',
     target: '300–380 GSM hedefi'
   },
@@ -45,9 +45,19 @@ export const collection001Concepts: readonly CollectionConcept[] = [
     name: 'Sculpted Tailoring Blazer',
     audience: 'WOMENSWEAR',
     line: 'WOMEN / CONTEMPORARY TAILORING',
-    image: 'https://cdn.creativeclaw.co/u/f54c0952/images/e0e45cc5-3800-4154-b19d-27f78139f438.jpg',
-    alt: 'ATLASEN kadın koleksiyonu için çağdaş terzilik ve mimari silüet moda çekimi konsepti.',
+    image: '/collection-001/sculpted-tailoring-blazer.svg',
+    alt: 'ATLASEN kadın koleksiyonu için çağdaş terzilik ve mimari silüet moda konsepti.',
     story: 'Yapılandırılmış omuz, rafine bel oranı, özel astar ve gün boyu giyilebilir modern terzilik.',
+    target: 'Kumaş ve kalıp doğrulaması bekliyor'
+  },
+  {
+    code: 'AT-005-M',
+    name: 'Architectural Overshirt',
+    audience: 'MENSWEAR',
+    line: 'MEN / MODERN EVERYDAY FORM',
+    image: '/collection-001/menswear-overshirt.svg',
+    alt: 'ATLASEN erkek koleksiyonu için mimari overshirt tasarım konsepti.',
+    story: 'Net omuz çizgisi, sade cep geometrisi ve katmanlı kullanıma uygun rahat silüet.',
     target: 'Kumaş ve kalıp doğrulaması bekliyor'
   }
 ] as const;

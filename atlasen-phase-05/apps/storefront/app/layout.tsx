@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from 'next';
 import '@atlasen/design-system/index.css';
 import './site.css';
+import './fashion-store.css';
+import './fashion-store.css';
 import './products/catalog.css';
 import './cookie-consent.css';
 import './service-pages.css';
 import { CookieConsent } from './cookie-consent';
-import { getPublicApiOrigin } from '../lib/public-api';
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.STOREFRONT_URL ?? 'http://localhost:3000'),
@@ -19,5 +20,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#f2efe8' };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="tr"><body>{children}<CookieConsent apiBase={getPublicApiOrigin()} /></body></html>;
+  return <html lang="tr"><body>{children}<CookieConsent /></body></html>;
 }
