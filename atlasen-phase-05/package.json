@@ -24,7 +24,8 @@
     "db:status": "pnpm --filter @atlasen/database db:status",
     "verify:syntax": "node scripts/verify-source-syntax.cjs",
     "verify:policy-only": "bash scripts/verify-policy-only.sh",
-    "audit:inventory": "node scripts/audit-project.cjs"
+    "audit:inventory": "node scripts/audit-project.cjs",
+    "env:check": "node scripts/check-env.mjs"
   },
   "devDependencies": {
     "prettier": "^3.6.2",
