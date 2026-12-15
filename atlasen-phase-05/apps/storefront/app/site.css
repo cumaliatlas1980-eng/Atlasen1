@@ -125,3 +125,17 @@
 .direction-garment-03 .direction-shape-one{width:52%;height:82%;left:24%;top:9%;clip-path:polygon(12% 0,88% 0,82% 100%,56% 100%,50% 52%,44% 100%,18% 100%);filter:drop-shadow(12px 16px 14px rgba(40,42,38,.12))}
 .direction-garment-03 .direction-shape-three{width:52%;height:1px;left:24%;right:auto;top:20%;border:0;border-top:2px solid rgba(47,52,46,.32);border-radius:0;transform:none}
 .direction-garment-01 .direction-shape-two,.direction-garment-02 .direction-shape-two,.direction-garment-03 .direction-shape-two{width:70%;height:18%;left:15%;bottom:0;opacity:.55}
+
+
+/* Campaign photography layer — Collection 001 */
+.hero-art-campaign{isolation:isolate;background:#36362f;min-height:430px}
+.hero-campaign-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 36%;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.hero-art-campaign:hover .hero-campaign-image{transform:scale(1.025)}
+.hero-campaign-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,21,18,.22),transparent 36%,rgba(20,21,18,.52)),linear-gradient(90deg,rgba(20,21,18,.18),transparent 62%);pointer-events:none}
+.hero-campaign-kicker,.hero-campaign-caption{position:absolute;z-index:1;color:#f4f0e7;font-size:8px;letter-spacing:.18em;text-shadow:0 1px 12px rgba(0,0,0,.24)}
+.hero-campaign-kicker{left:7%;top:7%}
+.hero-campaign-caption{left:7%;bottom:7%}
+.hero-art-campaign .hero-index{color:#f4f0e7;z-index:2}
+.hero-art-campaign .hero-side-note{color:#f4f0e7;z-index:2}
+@media(max-width:800px){.hero-art-campaign{min-height:0;height:clamp(360px,112vw,560px)}.hero-campaign-image{object-position:52% center}.hero-campaign-caption{max-width:75%;line-height:1.7}}
+@media(prefers-reduced-motion:reduce){.hero-campaign-image{transition:none}.hero-art-campaign:hover .hero-campaign-image{transform:none}}
