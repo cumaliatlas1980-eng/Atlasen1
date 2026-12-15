@@ -1,15 +1,15 @@
 # ATLASEN project inventory and static review
 
-Generated: 2026-12-14T05:48:53.904Z
+Generated: 2026-12-15T09:03:47.747Z
 
 ## Scope and inventory
 
-- Files inventoried: **348**
-- Total text-file bytes: **1,524,133**
-- Source/config files: **256**
+- Files inventoried: **354**
+- Total text-file bytes: **1,562,741**
+- Source/config files: **258**
 - Test/spec files: **36**
-- Markdown documents: **62**
-- Storefront route page files: **20**
+- Markdown documents: **65**
+- Storefront route page files: **21**
 - API module directories detected: **16**
 
 ### File extensions
@@ -22,14 +22,15 @@ Generated: 2026-12-14T05:48:53.904Z
 | `.cts` | 1 |
 | `.example` | 1 |
 | `.json` | 18 |
-| `.md` | 62 |
+| `.md` | 65 |
 | `.prisma` | 1 |
 | `.ps1` | 1 |
 | `.sh` | 4 |
 | `.sql` | 19 |
+| `.svg` | 1 |
 | `.toml` | 1 |
-| `.ts` | 133 |
-| `.tsx` | 49 |
+| `.ts` | 134 |
+| `.tsx` | 50 |
 | `.yaml` | 2 |
 | `.yml` | 1 |
 | `[no extension]` | 4 |
@@ -59,6 +60,7 @@ This scan is a repository inventory and heuristic source review. Findings requir
 - `apps/storefront/app/care/page.tsx`
 - `apps/storefront/app/cart/page.tsx`
 - `apps/storefront/app/checkout/page.tsx`
+- `apps/storefront/app/concepts/[slug]/page.tsx`
 - `apps/storefront/app/contact/page.tsx`
 - `apps/storefront/app/designers/apply/page.tsx`
 - `apps/storefront/app/designers/dashboard/page.tsx`
