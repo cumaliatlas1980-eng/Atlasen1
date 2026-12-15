@@ -100,7 +100,7 @@ export function AccountResources({ apiBase }: { apiBase: string | null }) {
   const [message, setMessage] = useState('');
 
   const refresh = useCallback(async () => {
-    if (!apiBase) { setLoading(false); setMessage('Hesap API adresi yapılandırılmamış.'); return; }
+    if (apiBase === null) { setLoading(false); setMessage('Hesap API adresi yapılandırılmamış.'); return; }
     setLoading(true);
     try {
       const [addressResponse, orderResponse] = await Promise.all([
@@ -125,7 +125,7 @@ export function AccountResources({ apiBase }: { apiBase: string | null }) {
   useEffect(() => { void refresh(); }, [refresh]);
 
   async function toggleOrderTracking(orderId: string) {
-    if (!apiBase || trackingLoadingOrderId) return;
+    if (apiBase === null || trackingLoadingOrderId) return;
     if (expandedOrderId === orderId) { setExpandedOrderId(null); return; }
     setExpandedOrderId(orderId);
     setTrackingErrors((previous) => ({ ...previous, [orderId]: '' }));
@@ -147,7 +147,7 @@ export function AccountResources({ apiBase }: { apiBase: string | null }) {
 
   async function addAddress(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!apiBase || saving) return;
+    if (apiBase === null || saving) return;
     setSaving(true); setMessage('');
     try {
       const response = await fetch(`${apiBase}/api/v1/customers/me/addresses`, {
@@ -168,7 +168,7 @@ export function AccountResources({ apiBase }: { apiBase: string | null }) {
   }
 
   async function setDefault(addressId: string) {
-    if (!apiBase || saving) return;
+    if (apiBase === null || saving) return;
     setSaving(true); setMessage('');
     try {
       const response = await fetch(`${apiBase}/api/v1/customers/me/addresses/${encodeURIComponent(addressId)}`, {
@@ -183,7 +183,7 @@ export function AccountResources({ apiBase }: { apiBase: string | null }) {
   }
 
   async function deleteAddress(addressId: string) {
-    if (!apiBase || saving) return;
+    if (apiBase === null || saving) return;
     setSaving(true); setMessage('');
     try {
       const response = await fetch(`${apiBase}/api/v1/customers/me/addresses/${encodeURIComponent(addressId)}`, {
@@ -225,7 +225,7 @@ export function AccountResources({ apiBase }: { apiBase: string | null }) {
           <label className="account-address-wide">Adres satırı 2<input maxLength={255} value={form.addressLine2} onChange={(event: ChangeEvent<HTMLInputElement>) => updateField('addressLine2', event.target.value)} /></label>
         </div>
         <label className="account-default-checkbox"><input type="checkbox" checked={form.isDefault} onChange={(event: ChangeEvent<HTMLInputElement>) => updateField('isDefault', event.target.checked)} /> Varsayılan teslimat adresi yap</label>
-        <button type="submit" className="account-button" disabled={saving || loading || addresses.length >= 10 || !apiBase}>{saving ? 'Kaydediliyor…' : 'Adresi kaydet'}</button>
+        <button type="submit" className="account-button" disabled={saving || loading || addresses.length >= 10 || apiBase === null}>{saving ? 'Kaydediliyor…' : 'Adresi kaydet'}</button>
       </form>
     </div>
     <div className="account-resource-section">
