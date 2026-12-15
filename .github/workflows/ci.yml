@@ -1,0 +1,72 @@
+name: ATLASEN quality gate
+
+on:
+  push:
+    branches: [main, integration/staging]
+  pull_request:
+    branches: [main, integration/staging]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: atlasen-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Typecheck, policy tests and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: atlasen-phase-05
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.24.0
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install workspace dependencies
+        run: pnpm install --no-frozen-lockfile
+      - name: API cookie and origin policy tests
+        run: pnpm --filter @atlasen/api test:cookies
+      - name: Storefront unit tests
+        run: pnpm --filter @atlasen/storefront test:unit
+      - name: Workspace typecheck
+        run: pnpm typecheck
+      - name: Workspace lint
+        run: pnpm lint
+      - name: Production build
+        run: pnpm build
+
+  storefront-e2e:
+    name: Storefront browser regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: atlasen-phase-05
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.24.0
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install workspace dependencies
+        run: pnpm install --no-frozen-lockfile
+      - name: Install Chromium
+        run: pnpm --filter @atlasen/storefront exec playwright install --with-deps chromium
+      - name: Run browser regression tests
+        run: pnpm --filter @atlasen/storefront test:e2e
