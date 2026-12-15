@@ -48,7 +48,7 @@ export function AddToCart({ apiBase, variants }: { apiBase: string | null; varia
   const selectedIsWishlisted = !!selected && wishlistIds.includes(selected.id);
 
   useEffect(() => {
-    if (!apiBase) return;
+    if (apiBase === null) return;
     let active = true;
     void fetch(`${apiBase}/api/v1/wishlist`, { credentials: 'include', cache: 'no-store', headers: { accept: 'application/json' } })
       .then(async (response) => {
@@ -62,7 +62,7 @@ export function AddToCart({ apiBase, variants }: { apiBase: string | null; varia
   }, [apiBase]);
 
   async function add() {
-    if (!apiBase || !selected || !selected.price || busy) return;
+    if (apiBase === null || !selected || !selected.price || busy) return;
     setBusy(true);
     setMessage('');
     setAdded(false);
@@ -89,7 +89,7 @@ export function AddToCart({ apiBase, variants }: { apiBase: string | null; varia
   }
 
   async function toggleWishlist() {
-    if (!apiBase || !selected || wishlistBusy) return;
+    if (apiBase === null || !selected || wishlistBusy) return;
     setWishlistBusy(true);
     setWishlistMessage('');
     const removing = selectedIsWishlisted;
@@ -140,16 +140,16 @@ export function AddToCart({ apiBase, variants }: { apiBase: string | null; varia
       </label>
       {selected?.price ? <p className="cart-unit-price">{formatMoneyMinor(selected.price.amountMinor, selected.price.currency, 'tr-TR')} / adet</p>
         : <p className="cart-message">Bu varyant için Türkiye pazarında aktif fiyat yok; satın alma etkin değil.</p>}
-      <button type="button" className="cart-primary-button" onClick={add} disabled={busy || !apiBase || !selected?.price}>
+      <button type="button" className="cart-primary-button" onClick={add} disabled={busy || apiBase === null || !selected?.price}>
         {busy ? 'Sepete ekleniyor…' : 'Sepete ekle'}
       </button>
       {message ? <p className={added ? 'cart-message cart-message-success' : 'cart-message'} role="status">{message}</p> : null}
       {added ? <a className="cart-text-link" href="/cart">Sepeti görüntüle →</a> : null}
-      <button type="button" className="wishlist-toggle-button" onClick={toggleWishlist} disabled={wishlistBusy || !apiBase} aria-pressed={selectedIsWishlisted}>
+      <button type="button" className="wishlist-toggle-button" onClick={toggleWishlist} disabled={wishlistBusy || apiBase === null} aria-pressed={selectedIsWishlisted}>
         {wishlistBusy ? 'İşleniyor…' : selectedIsWishlisted ? '♥ Favorilerden çıkar' : '♡ Favorilere ekle'}
       </button>
       {wishlistMessage ? <p className="cart-message" role="status">{wishlistMessage} {wishlistMessage.includes('giriş yap') ? <a href="/account">Hesaba git</a> : null}</p> : null}
-      {!apiBase ? <p className="cart-message" role="alert">Sepet ve favori API adresi güvenli şekilde yapılandırılmamış.</p> : null}
+      {apiBase === null ? <p className="cart-message" role="alert">Sepet ve favori API adresi güvenli şekilde yapılandırılmamış.</p> : null}
     </div>
   );
 }
