@@ -20,7 +20,7 @@ All local provider settings live in one file: `SETUP-KIT/private-config/.env`. C
 ## Local setup
 
 1. Install Node.js using `.nvmrc` and enable a compatible pnpm 10 release.
-2. Copy `SETUP-KIT/private-config/.env.example` to `SETUP-KIT/private-config/.env`; replace only the local development values you need. Keep provider switches disabled until the related adapter and tests are complete.
+2. Run `pnpm env:init`. It creates `SETUP-KIT/private-config/.env` once and never overwrites an existing file. Then fill only the local values you need. Keep provider switches disabled until the related adapter and tests are complete.
 3. Install dependencies: `pnpm install`.
 4. Start services: `docker compose up -d postgres redis`.
 5. Generate Prisma client: `pnpm db:generate`.

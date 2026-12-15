@@ -4,7 +4,7 @@ Bu klasör ayar dosyasının şablonunu ve kullanım talimatını tutar. GitHub 
 
 ## Tek dosya
 
-1. Bu klasördeki `.env.example` dosyasını aynı klasöre `.env` adıyla kopyala.
+1. Monorepo kökünde `pnpm env:init` çalıştır. Komut `.env.example` dosyasını `.env` olarak bir kez kopyalar; mevcut `.env` dosyasını asla ezmez.
 2. Gerçek API anahtarlarını yalnızca kendi cihazındaki `SETUP-KIT/private-config/.env` dosyasına ekle.
 3. Dosya izinlerini mümkünse yalnızca kendi kullanıcı hesabına ver (Linux/macOS: `chmod 600 SETUP-KIT/private-config/.env`).
 4. Proje kökünden `pnpm env:check` çalıştır. Komut anahtar değerlerini yazdırmaz; yalnızca eksik/hatalı değişken adlarını raporlar.

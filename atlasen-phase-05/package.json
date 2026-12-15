@@ -25,7 +25,8 @@
     "verify:syntax": "node scripts/verify-source-syntax.cjs",
     "verify:policy-only": "bash scripts/verify-policy-only.sh",
     "audit:inventory": "node scripts/audit-project.cjs",
-    "env:check": "node scripts/check-env.cjs"
+    "env:check": "node scripts/check-env.cjs",
+    "env:init": "node scripts/init-env.cjs"
   },
   "devDependencies": {
     "prettier": "^3.6.2",
