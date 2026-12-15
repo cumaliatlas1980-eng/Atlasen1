@@ -42,7 +42,7 @@ export function AccountMembership({ apiBase }: { apiBase: string | null }) {
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState('');
   const refresh = useCallback(async () => {
-    if (!apiBase) { setLoading(false); setMessage('Üyelik servisi yapılandırılmamış.'); return; }
+    if (apiBase === null) { setLoading(false); setMessage('Üyelik servisi yapılandırılmamış.'); return; }
     setLoading(true);
     try {
       const response = await fetch(`${apiBase}/api/v1/customers/me/membership`, { credentials: 'include', cache: 'no-store' });
