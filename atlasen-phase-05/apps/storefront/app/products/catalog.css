@@ -13,3 +13,7 @@
 @media(max-width:700px){.catalog-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:440px){.catalog-toolbar{grid-template-columns:1fr}}
 .product-gallery{min-width:0}.product-gallery-main{aspect-ratio:4/5;background:#e2ddd2;position:relative;overflow:hidden}.product-gallery-main>img{display:block;width:100%;height:100%;object-fit:cover}.product-gallery-placeholder{width:100%;height:100%}.product-gallery-index{position:absolute;right:16px;bottom:16px;background:rgba(242,239,232,.82);padding:7px 9px;font-size:8px;letter-spacing:.12em}.product-gallery-thumbnails{display:flex;gap:8px;overflow-x:auto;padding-top:10px}.product-gallery-thumbnails button{width:64px;height:80px;padding:0;border:1px solid var(--atlasen-line);background:transparent;opacity:.62;flex:0 0 auto;cursor:pointer}.product-gallery-thumbnails button.is-active{border-color:var(--atlasen-ink);opacity:1}.product-gallery-thumbnails img{display:block;width:100%;height:100%;object-fit:cover}.product-detail-price{letter-spacing:.02em}
+
+/* Collection 001 concept cards inherit the shared storefront design system. */
+.concept-collection{margin-top:42px}
+.catalog-shell .concept-collection-heading{padding-top:32px}

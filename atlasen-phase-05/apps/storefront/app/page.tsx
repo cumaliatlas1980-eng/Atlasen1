@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getProducts } from '../lib/catalog';
 import { formatMoneyMinor } from '../lib/format-money';
+import { ConceptCollectionGrid } from '../components/collection/concept-collection-grid';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,9 +24,9 @@ const principles = [
 ];
 
 const directions = [
-  { number: '01', title: 'Üst katman', copy: 'Hoodie, sweatshirt ve dış katmanlar.', tone: 'sand' },
-  { number: '02', title: 'Günlük form', copy: 'Tişörtler ve zamansız temel parçalar.', tone: 'sage' },
-  { number: '03', title: 'Alt katman', copy: 'Rahat kalıplar ve dengeli pantolonlar.', tone: 'blue' },
+  { number: '01', title: 'Üst katman', copy: 'İmza hoodie ve mimari dış katmanlar.', tone: 'sand', image: 'https://cdn.creativeclaw.co/u/f54c0952/images/ca9f4c41-4028-48bc-8ad0-9cedfe767ef6.jpg', alt: 'ATLASEN Anatomical Heart fermuarlı hoodie tasarım konsepti' },
+  { number: '02', title: 'Kadın / Unisex', copy: 'Çağdaş terzilik ve zamansız günlük parçalar.', tone: 'sage', image: 'https://cdn.creativeclaw.co/u/f54c0952/images/e0e45cc5-3800-4154-b19d-27f78139f438.jpg', alt: 'ATLASEN kadın çağdaş terzilik kampanya konsepti' },
+  { number: '03', title: 'Alt katman', copy: 'Rahat oranlar, ergonomik çizgiler.', tone: 'blue', image: 'https://cdn.creativeclaw.co/u/f54c0952/images/b6b6dad7-cc3a-4c08-a1b5-b7d6d1439e59.jpg', alt: 'ATLASEN unisex mimari günlük giyim konsepti' },
 ];
 
 export default async function HomePage() {
@@ -39,10 +40,10 @@ export default async function HomePage() {
       <header className="site-header">
         <Link className="wordmark" href="/" aria-label="ATLASEN ana sayfa">ATLASEN<span>®</span></Link>
         <nav aria-label="Ana navigasyon" className="primary-nav">
-          <Link href="/products">Koleksiyon</Link><Link href="/about">Marka</Link><a href="#point-of-view">Tasarım dili</a><a href="#journal">Yaklaşım</a>
+          <Link href="/products">Koleksiyon</Link><Link href="/products?category=women">Kadın</Link><Link href="/products?category=unisex">Unisex</Link><Link href="/about">Marka</Link>
         </nav>
         <div className="header-actions"><Link href="/products">Keşfet</Link><Link href="/fit-guide">Kalıp</Link><Link href="/cart" aria-label="Sepet">Sepet</Link><Link href="/account" aria-label="Hesap">Hesap</Link></div>
-        <details className="mobile-menu"><summary aria-label="Menüyü aç">Menü <span aria-hidden="true">＋</span></summary><nav aria-label="Mobil navigasyon"><Link href="/products">Koleksiyon</Link><Link href="/about">Marka hakkında</Link><Link href="/fit-guide">Beden ve kalıp</Link><Link href="/contact">İletişim</Link><Link href="/help">Yardım merkezi</Link><Link href="/account">Hesabım</Link></nav></details>
+        <details className="mobile-menu"><summary aria-label="Menüyü aç">Menü <span aria-hidden="true">＋</span></summary><nav aria-label="Mobil navigasyon"><Link href="/products">Koleksiyon</Link><Link href="/products?category=women">Kadın</Link><Link href="/products?category=unisex">Unisex</Link><Link href="/about">Marka hakkında</Link><Link href="/fit-guide">Beden ve kalıp</Link><Link href="/contact">İletişim</Link><Link href="/help">Yardım merkezi</Link><Link href="/account">Hesabım</Link></nav></details>
       </header>
 
       <section className="hero" aria-labelledby="hero-title">
@@ -77,7 +78,7 @@ export default async function HomePage() {
         <div className="direction-heading"><h2 id="direction-title">Günlük hayatın<br /><i>farklı katmanları.</i></h2><p>Birbirini tamamlayan formlar, tekli kullanımda da güçlü bir ifade.</p></div>
         <div className="direction-grid">
           {directions.map((item) => <Link className={`direction-card direction-${item.tone} direction-garment-${item.number}`} href="/products" key={item.number}>
-            <span className="direction-number">{item.number} / ATLASEN</span><div className="direction-visual"><span className="direction-shape direction-shape-one" /><span className="direction-shape direction-shape-two" /><span className="direction-shape direction-shape-three" /></div>
+            <span className="direction-number">{item.number} / ATLASEN</span><div className="direction-visual"><img className="direction-photo" src={item.image} alt={item.alt} loading="lazy" decoding="async" /><span className="direction-photo-shade" /></div>
             <div className="direction-card-copy"><div><h3>{item.title}</h3><p>{item.copy}</p></div><span aria-hidden="true">↗</span></div>
           </Link>)}
         </div>
@@ -98,7 +99,7 @@ export default async function HomePage() {
               </Link>
             </article>;
           })}
-        </div> : <div className="featured-empty"><span className="eyebrow">COLLECTION STATUS / 001</span><h3>İlk parçalar hazırlanıyor.</h3><p>Yayınlanmış ürünler kataloğa eklendiğinde burada gerçek ürün görselleri, açıklamaları ve fiyatları yer alacak. Henüz doğrulanmamış ürün veya stok bilgisi göstermiyoruz.</p><Link className="underlined-link" href="/products">Kataloğu görüntüle <span aria-hidden="true">↗</span></Link></div>}
+        </div> : <ConceptCollectionGrid />}
       </section>
 
       <section className="manifesto" id="point-of-view">

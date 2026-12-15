@@ -139,3 +139,57 @@
 .hero-art-campaign .hero-side-note{color:#f4f0e7;z-index:2}
 @media(max-width:800px){.hero-art-campaign{min-height:0;height:clamp(360px,112vw,560px)}.hero-campaign-image{object-position:52% center}.hero-campaign-caption{max-width:75%;line-height:1.7}}
 @media(prefers-reduced-motion:reduce){.hero-campaign-image{transition:none}.hero-art-campaign:hover .hero-campaign-image{transform:none}}
+
+
+/* Fashion-store photography and concept capsule */
+.direction-visual{background:#d8d1c4;isolation:isolate}
+.direction-photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 35%;transition:transform 900ms cubic-bezier(.2,.7,.2,1)}
+.direction-photo-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,28,24,.05),transparent 52%,rgba(27,28,24,.20));pointer-events:none}
+.direction-card:hover .direction-photo{transform:scale(1.045)}
+.direction-card-copy{position:relative;z-index:1}
+.direction-card{border:0;padding:0;background:transparent}
+.direction-number{display:block;margin:0 0 12px}
+.direction-card-copy h3{font-family:var(--atlasen-font-serif);font-size:30px;letter-spacing:-.03em}
+.direction-card-copy p{max-width:260px}
+.concept-collection{padding:0 0 105px}
+.concept-collection-heading{display:grid;grid-template-columns:1.15fr .85fr;gap:9%;align-items:end;padding:32px 0 34px;border-top:1px solid var(--atlasen-line)}
+.concept-collection-heading .eyebrow{margin-bottom:22px}
+.concept-collection-heading h2{font:400 clamp(48px,7vw,82px)/.93 var(--atlasen-font-serif);letter-spacing:-.06em;margin:0}
+.concept-collection-heading h2 i{font-weight:400;color:var(--atlasen-accent)}
+.concept-collection-heading>p{max-width:390px;margin:0 0 8px;font-size:11px;line-height:1.9;color:var(--atlasen-muted)}
+.concept-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.concept-card{min-width:0}
+.concept-card-art{position:relative;overflow:hidden;aspect-ratio:4/5;background:#e2ddd2}
+.concept-card-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 34%;transition:transform 850ms cubic-bezier(.2,.7,.2,1)}
+.concept-card:hover .concept-card-art img{transform:scale(1.035)}
+.concept-card-index,.concept-card-state{position:absolute;z-index:1;font-size:7px;letter-spacing:.16em;color:#f8f5ee;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.concept-card-index{top:13px;left:13px}
+.concept-card-state{right:12px;bottom:13px;border:1px solid rgba(248,245,238,.58);padding:7px 8px;backdrop-filter:blur(8px);background:rgba(25,26,22,.18)}
+.concept-card-meta{padding:15px 2px 0}
+.concept-card-heading>span{font-size:7px;letter-spacing:.14em;color:var(--atlasen-accent)}
+.concept-card-heading h3{font:400 clamp(19px,2vw,27px)/1.05 var(--atlasen-font-serif);letter-spacing:-.02em;margin:9px 0}
+.concept-card-heading p{font-size:7px;letter-spacing:.13em;color:var(--atlasen-muted);text-transform:uppercase;margin:0}
+.concept-card-story{font-size:9px;line-height:1.75;color:var(--atlasen-ink-soft);min-height:48px;margin:13px 0}
+.concept-card-foot{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--atlasen-line);padding-top:10px}
+.concept-card-foot span{font-size:7px;letter-spacing:.1em;color:var(--atlasen-muted)}
+.concept-collection-note{max-width:750px;margin:28px 0 0;font-size:8px;line-height:1.8;color:var(--atlasen-muted)}
+.catalog-intro+.catalog-toolbar+.concept-collection{margin-top:0}
+@media(max-width:900px){
+ .concept-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
+ .concept-collection-heading{grid-template-columns:1fr;gap:18px}
+ .concept-collection-heading>p{max-width:540px}
+ .direction-grid{gap:12px}
+}
+@media(max-width:520px){
+ .concept-collection{padding-bottom:70px}
+ .concept-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px}
+ .concept-card-story{font-size:8px;min-height:0}
+ .concept-card-foot{display:block}
+ .concept-card-foot span{display:block;margin-top:5px}
+ .concept-card-heading h3{font-size:21px}
+ .direction-card-copy h3{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){
+ .direction-photo,.concept-card-art img{transition:none}
+ .direction-card:hover .direction-photo,.concept-card:hover .concept-card-art img{transform:none}
+}

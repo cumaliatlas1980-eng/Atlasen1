@@ -9,8 +9,8 @@ import { getPublicApiOrigin } from '../lib/public-api';
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.STOREFRONT_URL ?? 'http://localhost:3000'),
-  title: { default: 'ATLASEN — Form, material, meaning', template: '%s — ATLASEN' },
-  description: 'Mimari düşünce, çağdaş form ve zamansız karakterin kesişiminde bağımsız tasarım.',
+  title: { default: 'ATLASEN — Form Follows Attitude', template: '%s — ATLASEN' },
+  description: 'ATLASEN; çağdaş klasik, rafine lüks sokak giyimi ve mimari tasarımın kesişiminde özgün bir fashion house.',
   applicationName: 'ATLASEN',
   openGraph: { type: 'website', siteName: 'ATLASEN', title: 'ATLASEN — Form, material, meaning', description: 'Independent design from Türkiye.' },
   robots: { index: process.env.ROBOTS_INDEXING_ENABLED === 'true', follow: process.env.ROBOTS_INDEXING_ENABLED === 'true' },

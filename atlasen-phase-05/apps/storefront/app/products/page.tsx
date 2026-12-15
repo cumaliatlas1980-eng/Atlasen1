@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getProducts } from '../../lib/catalog';
 import { formatMoneyMinor } from '../../lib/format-money';
+import { ConceptCollectionGrid } from '../../components/collection/concept-collection-grid';
 
 export const metadata: Metadata = { title: 'Koleksiyon', description: 'ATLASEN çağdaş klasik ve lüks sokak giyimi koleksiyonu.', alternates: { canonical: '/products' } };
 export const dynamic = 'force-dynamic';
@@ -77,7 +78,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
 
   return (
     <main className="catalog-shell">
-      <header className="catalog-header"><Link className="catalog-wordmark" href="/">ATLASEN</Link><nav className="service-header-nav" aria-label="Mağaza navigasyonu"><Link className="catalog-back" href="/about">Marka</Link><Link className="catalog-back" href="/cart">Sepet</Link><Link className="catalog-back" href="/account">Hesap</Link><Link className="catalog-back" href="/">Ana sayfa</Link></nav></header>
+      <header className="catalog-header"><Link className="catalog-wordmark" href="/">ATLASEN</Link><nav className="service-header-nav" aria-label="Mağaza navigasyonu"><Link className="catalog-back" href="/products?category=women">Kadın</Link><Link className="catalog-back" href="/products?category=unisex">Unisex</Link><Link className="catalog-back" href="/about">Marka</Link><Link className="catalog-back" href="/cart">Sepet</Link><Link className="catalog-back" href="/account">Hesap</Link><Link className="catalog-back" href="/">Ana sayfa</Link></nav></header>
       <section className="catalog-intro"><p className="eyebrow">THE COLLECTION / 001</p><h1>Koleksiyonu<br /><i>keşfet.</i></h1><p>Yalnızca yayına alınmış, fiyatı ve ürün bilgileri doğrulanmış parçalar burada listelenir.</p></section>
       {result.status === 'unavailable' ? (
         <section className="catalog-state" role="status"><span className="state-index">SERVICE STATUS / 01</span><h2>Katalog servisine ulaşılamıyor.</h2><p>{result.message} Bu ekran örnek ürün veya sahte stok göstermemek üzere tasarlanmıştır.</p></section>
@@ -95,7 +96,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
             {hasActiveFilters && <Link className="catalog-clear-filters" href="/products">Filtreleri temizle</Link>}
           </form>
           {result.products.length === 0 ? (
-            <section className="catalog-state" role="status"><span className="state-index">CATALOG STATUS / 02</span><h2>{hasActiveFilters ? 'Aramana uygun ürün bulunamadı.' : 'İlk koleksiyon hazırlanıyor.'}</h2><p>{hasActiveFilters ? 'Arama veya filtreleri değiştirerek yeniden deneyebilirsin.' : 'Yayınlanmış ürün bulunmuyor. Ürünler yönetim ve katalog sistemine eklendiğinde burada görünecek.'}</p></section>
+            {hasActiveFilters ? <section className="catalog-state" role="status"><span className="state-index">CATALOG STATUS / 02</span><h2>Aramana uygun ürün bulunamadı.</h2><p>Arama veya filtreleri değiştirerek yeniden deneyebilirsin.</p></section> : <ConceptCollectionGrid eyebrow="THE COLLECTION / 001" title="ATLASEN tasarım\nkonseptleri." intro="Koleksiyonun geliştirme aşamasındaki tasarımlarını keşfet. Bunlar henüz satışa sunulmuş ürünler değildir." />}
           ) : (
             <>
               <div className="catalog-result-meta"><span>{result.pagination.total} ürün</span><span>Sayfa {result.pagination.page} / {Math.max(result.pagination.totalPages, 1)}</span></div>
