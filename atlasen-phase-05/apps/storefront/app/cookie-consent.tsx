@@ -80,7 +80,10 @@ export function CookieConsent() {
       setSettingsOpen(false);
       setMessage('Tercihlerin kaydedildi.');
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Tercihlerin kaydedilemedi.');
+      const reason = error instanceof Error ? error.message : '';
+      setMessage(reason && reason !== 'Failed to fetch'
+        ? reason
+        : 'Bağlantı kurulamadı. Tercihin kaydedilmedi; isteğe bağlı çerezler kapalı kalır. Bağlantı düzeldiğinde yeniden deneyebilirsin.');
     } finally {
       setSaving(false);
     }
