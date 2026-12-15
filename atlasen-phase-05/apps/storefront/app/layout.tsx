@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from 'next';
 import '@atlasen/design-system/index.css';
 import './site.css';
 import './fashion-store.css';
-import './fashion-store.css';
 import './products/catalog.css';
 import './cookie-consent.css';
 import './service-pages.css';

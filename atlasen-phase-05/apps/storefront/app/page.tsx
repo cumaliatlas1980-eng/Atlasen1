@@ -2,6 +2,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { collection001Concepts } from '../lib/collection-001';
+import type { PublicProduct } from '../lib/catalog';
 import { getProducts } from '../lib/catalog';
 import { formatMoneyMinor } from '../lib/format-money';
 
@@ -32,7 +33,7 @@ const imageByCode: Record<string, string> = {
 };
 
 export default async function HomePage() {
-  let liveProducts: Awaited<ReturnType<typeof getProducts>>['products'] = [];
+  let liveProducts: PublicProduct[] = [];
   try {
     const catalog = await getProducts({ page: 1, pageSize: 8, sort: 'newest' });
     if (catalog.status === 'ok') liveProducts = catalog.products;
@@ -172,7 +173,7 @@ export default async function HomePage() {
         <div className="shop-footer-main"><Link className="shop-wordmark" href="/">ATLASEN</Link><p>Independent by design.<br />Designed in Türkiye.</p></div>
         <div className="shop-footer-column"><span>DISCOVER</span><Link href="/products">Koleksiyon</Link><Link href="/products?category=women">Kadın</Link><Link href="/products?category=men">Erkek</Link><Link href="/products?category=unisex">Unisex</Link><Link href="/about">Marka</Link></div>
         <div className="shop-footer-column"><span>CLIENT CARE</span><Link href="/shipping">Kargo</Link><Link href="/returns">İade</Link><Link href="/help">Yardım</Link><Link href="/contact">İletişim</Link><Link href="/privacy">Gizlilik</Link></div>
-        <div className="shop-footer-bottom"><span>© ATLASEN 2026</span><span>FORM FOLLOWS ATTITUDE</span><button type="button" className="shop-footer-cookie" onClick={() => window.dispatchEvent(new CustomEvent('atlasen:open-cookie-preferences'))}>Çerez tercihleri</button></div>
+        <div className="shop-footer-bottom"><span>© ATLASEN 2026</span><span>FORM FOLLOWS ATTITUDE</span></div>
       </footer>
     </main>
   );

@@ -81,13 +81,13 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
 
   return (
     <main className="catalog-shell">
-      <header className="catalog-header"><Link className="catalog-wordmark" href="/">ATLASEN</Link><nav className="service-header-nav" aria-label="Mağaza navigasyonu"><Link className="catalog-back" href="/products?category=women">Kadın</Link><Link className="catalog-back" href="/products?category=unisex">Unisex</Link><Link className="catalog-back" href="/about">Marka</Link><Link className="catalog-back" href="/cart">Sepet</Link><Link className="catalog-back" href="/account">Hesap</Link><Link className="catalog-back" href="/">Ana sayfa</Link></nav></header>
+      <header className="catalog-header"><Link className="catalog-wordmark" href="/">ATLASEN</Link><nav className="service-header-nav" aria-label="Mağaza navigasyonu"><Link className="catalog-back" href="/products?category=women">Kadın</Link><Link className="catalog-back" href="/products?category=men">Erkek</Link><Link className="catalog-back" href="/products?category=unisex">Unisex</Link><Link className="catalog-back" href="/about">Marka</Link><Link className="catalog-back" href="/cart">Sepet</Link><Link className="catalog-back" href="/account">Hesap</Link><Link className="catalog-back" href="/">Ana sayfa</Link></nav></header>
       <section className="catalog-intro"><p className="eyebrow">THE COLLECTION / 001</p><h1>Koleksiyonu<br /><i>keşfet.</i></h1><p>Yalnızca yayına alınmış, fiyatı ve ürün bilgileri doğrulanmış parçalar burada listelenir.</p></section>
       {result.status === 'unavailable' ? (
         <section className="catalog-state" role="status"><span className="state-index">SERVICE STATUS / 01</span><h2>Katalog servisine ulaşılamıyor.</h2><p>{result.message} Bu ekran örnek ürün veya sahte stok göstermemek üzere tasarlanmıştır.</p></section>
       ) : (
         <>
-          <form className="catalog-toolbar" method="get" action="/products">
+          <form className="catalog-toolbar" method="get" action="/products"><input type="hidden" name="category" value={filters.category} />
             <label>Parça ara<input type="search" name="q" maxLength={100} defaultValue={filters.q} placeholder="Ürün adı" /></label>
             <label>Beden<input type="text" name="size" maxLength={32} defaultValue={filters.size} placeholder="Örn. M / 42" /></label>
             <label>Renk<input type="text" name="color" maxLength={32} defaultValue={filters.color} placeholder="Örn. Krem" /></label>

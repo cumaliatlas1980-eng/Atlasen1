@@ -40,12 +40,6 @@ export function CookieConsent() {
   const [message, setMessage] = useState('');
   const [policyVersion, setPolicyVersion] = useState('');
 
-  useEffect(() => {
-    const openPreferences = () => { setSettingsOpen(true); setVisible(true); };
-    window.addEventListener('atlasen:open-cookie-preferences', openPreferences);
-    return () => window.removeEventListener('atlasen:open-cookie-preferences', openPreferences);
-  }, []);
-
   const refresh = useCallback(async () => {
     setLoading(true);
     try {
