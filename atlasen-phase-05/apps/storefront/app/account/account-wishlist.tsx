@@ -29,7 +29,7 @@ export function AccountWishlist({ apiBase }: { apiBase: string | null }) {
   const [message, setMessage] = useState('');
 
   const refresh = useCallback(async () => {
-    if (!apiBase) { setLoading(false); setMessage('Favori servisi yapılandırılmamış.'); return; }
+    if (apiBase === null) { setLoading(false); setMessage('Favori servisi yapılandırılmamış.'); return; }
     setLoading(true);
     try {
       const response = await fetch(`${apiBase}/api/v1/wishlist`, { credentials: 'include', cache: 'no-store' });
@@ -46,7 +46,7 @@ export function AccountWishlist({ apiBase }: { apiBase: string | null }) {
   useEffect(() => { void refresh(); }, [refresh]);
 
   async function remove(item: PublicWishlistItem) {
-    if (!apiBase || removingId) return;
+    if (apiBase === null || removingId) return;
     setRemovingId(item.variantId);
     setMessage('');
     try {
