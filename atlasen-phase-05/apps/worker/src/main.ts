@@ -12,6 +12,9 @@ function integerFromEnv(name: string, fallback: number, max: number): number {
   return value;
 }
 
+// Load the single local integration file; process/Vercel variables take precedence.
+dotenv.config({ path: resolve(process.cwd(), 'SETUP-KIT/private-config/.env'), override: false });
+dotenv.config({ path: resolve(process.cwd(), '../../SETUP-KIT/private-config/.env'), override: false });
 dotenv.config({ path: resolve(process.cwd(), '.env'), override: false });
 dotenv.config({ path: resolve(process.cwd(), '../../.env'), override: false });
 

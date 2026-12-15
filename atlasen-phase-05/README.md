@@ -13,16 +13,20 @@ ATLASEN is being developed as an original, single-brand premium commerce platfor
 - Redis 8 for queues/caching in local Compose configuration.
 - TypeScript strict mode.
 
+## Single-file integration configuration
+
+All local provider settings live in one file: `SETUP-KIT/private-config/.env`. Copy it from `.env.example`; do not create separate provider-specific secret files. The file is Git-ignored and is never baked into production containers. Vercel Preview and Production use their own Environment Variables; the local file is not uploaded automatically.
+
 ## Local setup
 
 1. Install Node.js using `.nvmrc` and enable a compatible pnpm 10 release.
-2. Copy `.env.example` to `.env`; replace every local placeholder with unique local-only values.
+2. Copy `SETUP-KIT/private-config/.env.example` to `SETUP-KIT/private-config/.env`; replace only the local development values you need. Keep provider switches disabled until the related adapter and tests are complete.
 3. Install dependencies: `pnpm install`.
 4. Start services: `docker compose up -d postgres redis`.
 5. Generate Prisma client: `pnpm db:generate`.
 6. Validate schema: `pnpm db:validate`.
 7. Create a development migration after reviewing the schema: `pnpm db:migrate`.
-8. Start applications: `pnpm dev`.
+8. Validate local configuration with `pnpm env:check`, then start applications: `pnpm dev`.
 
 Applications: storefront `:3000`, admin `:3001`, API `:4000`. Local development requires Docker and valid environment variables. Never reuse local credentials in staging or production.
 
