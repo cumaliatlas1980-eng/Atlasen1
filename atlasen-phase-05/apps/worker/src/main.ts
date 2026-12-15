@@ -16,7 +16,7 @@ dotenv.config({ path: resolve(process.cwd(), '.env'), override: false });
 dotenv.config({ path: resolve(process.cwd(), '../../.env'), override: false });
 
 async function main(): Promise<void> {
-  const connectionString = process.env.WORKER_DATABASE_URL ?? process.env.DATABASE_URL;
+  const connectionString = process.env['WORKER_DATABASE_URL'] ?? process.env['DATABASE_URL'];
   if (!connectionString) throw new Error('WORKER_DATABASE_URL or DATABASE_URL must be configured');
 
   const pool = new Pool({
