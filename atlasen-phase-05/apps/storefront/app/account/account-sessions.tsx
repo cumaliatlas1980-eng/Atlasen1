@@ -49,7 +49,7 @@ export function AccountSessions({ apiBase }: { apiBase: string | null }) {
   const [message, setMessage] = useState('');
 
   const refresh = useCallback(async () => {
-    if (!apiBase) { setLoading(false); setMessage('Oturum servisi yapılandırılmamış.'); return; }
+    if (apiBase === null) { setLoading(false); setMessage('Oturum servisi yapılandırılmamış.'); return; }
     setLoading(true);
     try {
       const response = await fetch(`${apiBase}/api/v1/auth/sessions`, { credentials: 'include', cache: 'no-store' });
@@ -65,7 +65,7 @@ export function AccountSessions({ apiBase }: { apiBase: string | null }) {
   useEffect(() => { void refresh(); }, [refresh]);
 
   async function revoke(session: AccountSession) {
-    if (!apiBase || busyId) return;
+    if (apiBase === null || busyId) return;
     setBusyId(session.id); setMessage('');
     try {
       const response = await fetch(`${apiBase}/api/v1/auth/sessions/${encodeURIComponent(session.id)}`, {
