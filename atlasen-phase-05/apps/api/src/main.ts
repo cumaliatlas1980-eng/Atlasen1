@@ -5,7 +5,7 @@ import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { json, urlencoded, type Request } from 'express';
 import { AppModule } from './app.module';
-import { parseTrustedProxyHops } from './modules/auth/proxy-policy';
+import { isSameRequestOrigin, parseTrustedProxyHops } from './modules/auth/proxy-policy';
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule, { bufferLogs: true, bodyParser: false });
@@ -32,6 +32,26 @@ async function bootstrap(): Promise<void> {
   }));
   app.use(urlencoded({ extended: false, limit: '32kb', parameterLimit: 100 }));
   app.setGlobalPrefix('api/v1');
+  // Same-origin browser requests do not need CORS headers. Hide only a request
+  // Origin that matches the effective host/protocol from the CORS middleware,
+  // then restore it before route guards run. Cross-origin requests still use
+  // the explicit allowlist below; the mutation guard independently revalidates
+  // the restored Origin.
+  const sameOriginRequests = new WeakMap<Request, string>();
+  const firstForwardedValue = (value: string | string[] | undefined): string => {
+    const raw = Array.isArray(value) ? value[0] : value;
+    return typeof raw === 'string' ? (raw.split(',').at(0)?.trim() ?? '') : '';
+  };
+  app.use((request: Request, _response, next) => {
+    const origin = request.headers.origin;
+    const host = firstForwardedValue(request.headers['x-forwarded-host']) || request.get('host') || '';
+    const protocol = firstForwardedValue(request.headers['x-forwarded-proto']) || request.protocol || '';
+    if (isSameRequestOrigin(origin, host, protocol)) {
+      sameOriginRequests.set(request, origin as string);
+      delete request.headers.origin;
+    }
+    next();
+  });
   app.enableCors({
     origin: (origin: string | undefined, callback: (error: Error | null, allow?: boolean) => void) => {
       if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
@@ -41,6 +61,14 @@ async function bootstrap(): Promise<void> {
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization', 'Idempotency-Key', 'X-Request-Id'],
     maxAge: 600,
+  });
+  app.use((request: Request, _response, next) => {
+    const originalOrigin = sameOriginRequests.get(request);
+    if (originalOrigin) {
+      request.headers.origin = originalOrigin;
+      sameOriginRequests.delete(request);
+    }
+    next();
   });
   app.useGlobalPipes(new ValidationPipe({
     whitelist: true,

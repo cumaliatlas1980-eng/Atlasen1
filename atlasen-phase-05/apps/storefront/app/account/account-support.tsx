@@ -86,7 +86,7 @@ export function AccountSupport({ apiBase }: { apiBase: string | null }) {
   const selectedTicket = useMemo(() => tickets.find((ticket) => ticket.id === selectedId) ?? null, [tickets, selectedId]);
 
   const refresh = useCallback(async (preferredId?: string) => {
-    if (!apiBase) { setLoading(false); setMessage('Destek servisi yapılandırılmamış.'); return; }
+    if (apiBase === null) { setLoading(false); setMessage('Destek servisi yapılandırılmamış.'); return; }
     setLoading(true);
     try {
       const response = await fetch(`${apiBase}/api/v1/customers/me/support`, {
@@ -108,7 +108,7 @@ export function AccountSupport({ apiBase }: { apiBase: string | null }) {
   }, [apiBase]);
 
   const loadDetail = useCallback(async (ticketId: string) => {
-    if (!apiBase) return;
+    if (apiBase === null) return;
     setSelectedId(ticketId);
     setDetail(null);
     setMessage('');
@@ -131,7 +131,7 @@ export function AccountSupport({ apiBase }: { apiBase: string | null }) {
 
   async function createTicket(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!apiBase || saving) return;
+    if (apiBase === null || saving) return;
     const cleanSubject = subject.trim();
     const cleanBody = body.trim();
     if (!cleanSubject || cleanSubject.length > MAX_SUBJECT_LENGTH || !cleanBody || cleanBody.length > MAX_BODY_LENGTH) {
@@ -159,7 +159,7 @@ export function AccountSupport({ apiBase }: { apiBase: string | null }) {
 
   async function sendReply(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!apiBase || !detail || saving || ['RESOLVED', 'CLOSED'].includes(detail.status)) return;
+    if (apiBase === null || !detail || saving || ['RESOLVED', 'CLOSED'].includes(detail.status)) return;
     const cleanReply = reply.trim();
     if (!cleanReply || cleanReply.length > MAX_BODY_LENGTH) { setMessage('Mesajını kontrol et.'); return; }
     setSaving(true); setMessage('');

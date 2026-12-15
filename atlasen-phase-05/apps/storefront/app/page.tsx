@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getProducts } from '../lib/catalog';
+import { designConcepts } from '../lib/concepts';
 import { formatMoneyMinor } from '../lib/format-money';
 
 export const dynamic = 'force-dynamic';
@@ -63,10 +64,10 @@ export default async function HomePage() {
       <header className="site-header">
         <Link className="wordmark" href="/" aria-label="ATLASEN ana sayfa">ATLASEN<span>®</span></Link>
         <nav aria-label="Ana navigasyon" className="primary-nav">
-          <Link href="/products">Koleksiyon</Link><Link href="/about">Marka</Link><a href="#point-of-view">Tasarım dili</a><a href="#journal">Yaklaşım</a>
+          <Link href="/products?sort=newest">Yeni Gelenler</Link><Link href="/products?category=women">Kadın</Link><Link href="/products?category=unisex">Unisex</Link><Link href="/about">ATLASEN</Link>
         </nav>
         <div className="header-actions"><Link href="/products">Keşfet</Link><Link href="/fit-guide">Kalıp</Link><Link href="/cart" aria-label="Sepet">Sepet</Link><Link href="/account" aria-label="Hesap">Hesap</Link></div>
-        <details className="mobile-menu"><summary aria-label="Menüyü aç">Menü <span aria-hidden="true">＋</span></summary><nav aria-label="Mobil navigasyon"><Link href="/products">Koleksiyon</Link><Link href="/about">Marka hakkında</Link><Link href="/fit-guide">Beden ve kalıp</Link><Link href="/contact">İletişim</Link><Link href="/help">Yardım merkezi</Link><Link href="/account">Hesabım</Link></nav></details>
+        <details className="mobile-menu"><summary aria-label="Menüyü aç">Menü <span aria-hidden="true">＋</span></summary><nav aria-label="Mobil navigasyon"><Link href="/products?sort=newest">Yeni Gelenler</Link><Link href="/products?category=women">Kadın</Link><Link href="/products?category=unisex">Unisex</Link><Link href="/products">Tüm Koleksiyon</Link><Link href="/about">ATLASEN hakkında</Link><Link href="/fit-guide">Beden ve kalıp</Link><Link href="/contact">İletişim</Link><Link href="/help">Yardım merkezi</Link><Link href="/account">Hesabım</Link></nav></details>
       </header>
 
       <section className="hero" aria-labelledby="hero-title">
@@ -90,29 +91,10 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="collection-intro" aria-label="Koleksiyon yaklaşımı">
-        <p className="eyebrow">NOT JUST AN OUTFIT / A COMPLETE POINT OF VIEW</p>
-        <h2>Birlikte güçlü.<br /><i>Tek başına da tamam.</i></h2>
-        <p>Parçalar bir araya geldiğinde dengeli bir bütün oluşturur; ayrı ayrı kullanıldığında da kendi karakterini korur. Katmanlı, rahat ve dört mevsime uyarlanabilir bir gardırop fikri.</p>
-      </section>
-
-      <section className="direction-section" aria-labelledby="direction-title">
-        <div className="section-label"><span>THE WARDROBE SYSTEM</span><span>02 / DESIGN DIRECTIONS</span></div>
-        <div className="direction-heading"><h2 id="direction-title">Günlük hayatın<br /><i>farklı katmanları.</i></h2><p>Birbirini tamamlayan formlar, tekli kullanımda da güçlü bir ifade.</p></div>
-        <div className="direction-grid">
-          {directions.map((item) => <Link className={`direction-card direction-${item.tone} direction-garment-${item.number}`} href="/products" key={item.number}>
-            <span className="direction-number">{item.number} / ATLASEN</span><div className="direction-visual direction-visual-photo" role="img" aria-label={item.alt} style={{ backgroundImage: `linear-gradient(180deg, rgba(20, 21, 18, .02) 35%, rgba(20, 21, 18, .58) 100%), url("${item.image}")` }}>
-              <span className="direction-art-caption">{item.caption}</span>
-            </div>
-            <div className="direction-card-copy"><div><h3>{item.title}</h3><p>{item.copy}</p></div><span aria-hidden="true">↗</span></div>
-          </Link>)}
-        </div>
-      </section>
-
       <section className="featured-section" aria-labelledby="featured-title">
-        <div className="section-label"><span>THE FIRST EDITION</span><span>03 / SELECTED PIECES</span></div>
-        <div className="featured-heading"><h2 id="featured-title">Seçili<br /><i>parçalar.</i></h2><Link className="underlined-link" href="/products">Tüm koleksiyonu gör <span aria-hidden="true">↗</span></Link></div>
-        {!catalogAvailable ? <div className="featured-empty"><span className="eyebrow">COLLECTION STATUS / 001</span><h3>Koleksiyon şu anda yüklenemiyor.</h3><p>Ürün bilgileri geçici olarak alınamıyor. Lütfen kısa süre sonra yeniden deneyin.</p><Link className="underlined-link" href="/">Yeniden dene <span aria-hidden="true">↗</span></Link></div> : featured.length > 0 ? <div className="featured-grid">
+        <div className="section-label"><span>SHOP THE COLLECTION</span><span>COLLECTION 001 / AVAILABLE DESIGNS</span></div>
+        <div className="featured-heading"><h2 id="featured-title">Koleksiyonu<br /><i>keşfet.</i></h2><Link className="underlined-link" href="/products">Tüm koleksiyonu gör <span aria-hidden="true">↗</span></Link></div>
+        {featured.length > 0 ? <div className="featured-grid">
           {featured.map((product, index) => {
             const variant = product.variants.find((item) => item.price !== null);
             const price = variant?.price;
@@ -124,7 +106,51 @@ export default async function HomePage() {
               </Link>
             </article>;
           })}
-        </div> : <div className="featured-empty"><span className="eyebrow">COLLECTION STATUS / 001</span><h3>İlk parçalar hazırlanıyor.</h3><p>Yayınlanmış ürünler kataloğa eklendiğinde burada gerçek ürün görselleri, açıklamaları ve fiyatları yer alacak. Henüz doğrulanmamış ürün veya stok bilgisi göstermiyoruz.</p><Link className="underlined-link" href="/products">Kataloğu görüntüle <span aria-hidden="true">↗</span></Link></div>}
+        </div> : (
+          <div className="concept-showcase">
+            <div className="featured-empty">
+              <span className="eyebrow">DESIGN CONCEPTS / NOT FOR SALE</span>
+              <h3>{catalogAvailable ? 'İlk koleksiyonun tasarım çalışmaları.' : 'ATLASEN tasarım arşivi.'}</h3>
+              <p>{catalogAvailable ? 'İlk koleksiyonun ürün geliştirme çalışmaları.' : 'Canlı ürün kataloğu şu anda yanıt vermiyor. Bu arşiv bağımsız tasarım konseptlerinden oluşur; fiyat, stok veya teslim tarihi iddiası taşımaz.'} Görseller ve ürün açıklamaları konsept aşamasındadır.</p>
+            </div>
+            <div className="concept-preview-grid">
+              {designConcepts.map((item) => (
+                <article className="concept-preview-card" key={item.slug}>
+                  <Link href={`/concepts/${encodeURIComponent(item.slug)}`}>
+                    <div className="concept-preview-media">
+                      <img src={item.image} alt={item.imageAlt} loading="lazy" decoding="async" />
+                      <span>DESIGN STUDY / NOT FOR SALE</span>
+                    </div>
+                    <div className="concept-preview-copy">
+                      <small>{item.category} / {item.code}</small>
+                      <div><h3>{item.name}</h3><span aria-hidden="true">↗</span></div>
+                      <p>{item.summary}</p>
+                    </div>
+                  </Link>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
+      </section>
+
+<section className="direction-section" aria-labelledby="direction-title">
+        <div className="section-label"><span>THE WARDROBE SYSTEM</span><span>02 / DESIGN DIRECTIONS</span></div>
+        <div className="direction-heading"><h2 id="direction-title">Günlük hayatın<br /><i>farklı katmanları.</i></h2><p>Birbirini tamamlayan formlar, tekli kullanımda da güçlü bir ifade.</p></div>
+        <div className="direction-grid">
+          {directions.map((item) => <Link className={`direction-card direction-${item.tone} direction-garment-${item.number}`} href="/products" key={item.number}>
+            <span className="direction-number">{item.number} / ATLASEN</span><div className="direction-visual direction-visual-photo"><img className="direction-image" src={item.image} alt={item.alt} loading="lazy" decoding="async" />
+              <span className="direction-art-caption">{item.caption}</span>
+            </div>
+            <div className="direction-card-copy"><div><h3>{item.title}</h3><p>{item.copy}</p></div><span aria-hidden="true">↗</span></div>
+          </Link>)}
+        </div>
+      </section>
+
+<section className="collection-intro" aria-label="Koleksiyon yaklaşımı">
+        <p className="eyebrow">NOT JUST AN OUTFIT / A COMPLETE POINT OF VIEW</p>
+        <h2>Birlikte güçlü.<br /><i>Tek başına da tamam.</i></h2>
+        <p>Parçalar bir araya geldiğinde dengeli bir bütün oluşturur; ayrı ayrı kullanıldığında da kendi karakterini korur. Katmanlı, rahat ve dört mevsime uyarlanabilir bir gardırop fikri.</p>
       </section>
 
       <section className="manifesto" id="point-of-view">

@@ -27,10 +27,10 @@ export function AccountClient({ apiBase }: { apiBase: string | null }) {
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(true);
   const [submitting, setSubmitting] = useState(false);
-  const [message, setMessage] = useState(apiBase ? '' : 'Kimlik doğrulama servisi yapılandırılmamış.');
+  const [message, setMessage] = useState(apiBase !== null ? '' : 'Kimlik doğrulama servisi yapılandırılmamış.');
 
   const refreshSession = useCallback(async () => {
-    if (!apiBase) { setBusy(false); setUser(null); return; }
+    if (apiBase === null) { setBusy(false); setUser(null); return; }
     setBusy(true);
     try {
       const response = await fetch(`${apiBase}/api/v1/auth/me`, { credentials: 'include', cache: 'no-store' });
@@ -51,7 +51,7 @@ export function AccountClient({ apiBase }: { apiBase: string | null }) {
     event.preventDefault();
     setSubmitting(true);
     setMessage('');
-    if (!apiBase) { setMessage('Kimlik doğrulama servisi yapılandırılmamış.'); setSubmitting(false); return; }
+    if (apiBase === null) { setMessage('Kimlik doğrulama servisi yapılandırılmamış.'); setSubmitting(false); return; }
     try {
       const response = await fetch(`${apiBase}/api/v1/auth/login`, {
         method: 'POST',
@@ -76,7 +76,7 @@ export function AccountClient({ apiBase }: { apiBase: string | null }) {
   async function logout() {
     setSubmitting(true);
     setMessage('');
-    if (!apiBase) { setMessage('Kimlik doğrulama servisi yapılandırılmamış.'); setSubmitting(false); return; }
+    if (apiBase === null) { setMessage('Kimlik doğrulama servisi yapılandırılmamış.'); setSubmitting(false); return; }
     try {
       const response = await fetch(`${apiBase}/api/v1/auth/logout`, {
         method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: '{}',

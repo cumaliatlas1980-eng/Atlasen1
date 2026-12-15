@@ -2,6 +2,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getProducts } from '../../lib/catalog';
+import { designConcepts } from '../../lib/concepts';
 import { formatMoneyMinor } from '../../lib/format-money';
 
 export const metadata: Metadata = { title: 'Koleksiyon', description: 'ATLASEN çağdaş klasik ve lüks sokak giyimi koleksiyonu.', alternates: { canonical: '/products' } };
@@ -74,13 +75,40 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
   const page = safePage(first(params.page));
   const result = await getProducts({ ...filters, page, pageSize: 24 });
   const hasActiveFilters = Object.entries(filters).some(([key, value]) => key !== 'sort' && value !== '');
+  const conceptFiltersCompatible = !filters.size && !filters.color && !filters.material && !filters.minPrice && !filters.maxPrice;
+  const conceptResults = conceptFiltersCompatible ? designConcepts.filter((item) => {
+    const category = item.category.toLowerCase();
+    const categoryMatches = !filters.category
+      || (filters.category === 'women' && category === 'womenswear')
+      || (filters.category === 'unisex' && category === 'unisex')
+      || (filters.category === 'men' && category === 'menswear');
+    const query = filters.q.toLocaleLowerCase('tr-TR');
+    const queryMatches = !query || `${item.name} ${item.summary} ${item.story} ${item.code}`.toLocaleLowerCase('tr-TR').includes(query);
+    return categoryMatches && queryMatches;
+  }) : [];
+  const showConceptArchive = conceptResults.length > 0 && (
+    result.status === 'unavailable' || (result.status === 'ok' && result.products.length === 0)
+  );
 
   return (
     <main className="catalog-shell">
       <header className="catalog-header"><Link className="catalog-wordmark" href="/">ATLASEN</Link><nav className="service-header-nav" aria-label="Mağaza navigasyonu"><Link className="catalog-back" href="/about">Marka</Link><Link className="catalog-back" href="/cart">Sepet</Link><Link className="catalog-back" href="/account">Hesap</Link><Link className="catalog-back" href="/">Ana sayfa</Link></nav></header>
       <section className="catalog-intro"><p className="eyebrow">THE COLLECTION / 001</p><h1>Koleksiyonu<br /><i>keşfet.</i></h1><p>Yalnızca yayına alınmış, fiyatı ve ürün bilgileri doğrulanmış parçalar burada listelenir.</p></section>
       {result.status === 'unavailable' ? (
-        <section className="catalog-state" role="status"><span className="state-index">SERVICE STATUS / 01</span><h2>Katalog servisine ulaşılamıyor.</h2><p>{result.message} Bu ekran örnek ürün veya sahte stok göstermemek üzere tasarlanmıştır.</p></section>
+        <>
+          <section className="catalog-state" role="status"><span className="state-index">SERVICE STATUS / 01</span><h2>Katalog servisine ulaşılamıyor.</h2><p>{result.message} Aşağıdaki arşiv, satıştaki ürünleri değil, ATLASEN tasarım geliştirme konseptlerini gösterir.</p></section>
+          {showConceptArchive ? <section className="catalog-concept-archive" aria-labelledby="concept-archive-title">
+            <div className="catalog-concept-heading"><div><span>DESIGN ARCHIVE / NOT FOR SALE</span><h2 id="concept-archive-title">Tasarım <em>konseptleri.</em></h2></div><p>Numune, malzeme, ölçü ve fiyat doğrulaması tamamlanmamış tasarım çalışmalarıdır. Sipariş veya stok anlamına gelmez.</p></div>
+            <div className="concept-preview-grid">
+              {conceptResults.map((item) => <article className="concept-preview-card" key={item.slug}>
+                <Link href={`/concepts/${encodeURIComponent(item.slug)}`}>
+                  <div className="concept-preview-media"><img src={item.image} alt={item.imageAlt} loading="lazy" decoding="async" /><span>DESIGN STUDY / NOT FOR SALE</span></div>
+                  <div className="concept-preview-copy"><small>{item.category} / {item.code}</small><div><h3>{item.name}</h3><span aria-hidden="true">↗</span></div><p>{item.summary}</p></div>
+                </Link>
+              </article>)}
+            </div>
+          </section> : null}
+        </>
       ) : (
         <>
           <form className="catalog-toolbar" method="get" action="/products">
@@ -95,7 +123,20 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
             {hasActiveFilters && <Link className="catalog-clear-filters" href="/products">Filtreleri temizle</Link>}
           </form>
           {result.products.length === 0 ? (
-            <section className="catalog-state" role="status"><span className="state-index">CATALOG STATUS / 02</span><h2>{hasActiveFilters ? 'Aramana uygun ürün bulunamadı.' : 'İlk koleksiyon hazırlanıyor.'}</h2><p>{hasActiveFilters ? 'Arama veya filtreleri değiştirerek yeniden deneyebilirsin.' : 'Yayınlanmış ürün bulunmuyor. Ürünler yönetim ve katalog sistemine eklendiğinde burada görünecek.'}</p></section>
+            <>
+              <section className="catalog-state" role="status"><span className="state-index">CATALOG STATUS / 02</span><h2>{hasActiveFilters ? 'Aramana uygun yayınlanmış ürün bulunamadı.' : 'Satışa açık ürün bulunmuyor.'}</h2><p>{hasActiveFilters ? 'Arama veya filtreleri değiştirerek yeniden deneyebilirsin.' : 'Yayınlanmış, fiyatı ve stoğu doğrulanmış ürün bulunmuyor. Aşağıdaki tasarım arşivi satış listesi değildir.'}</p></section>
+              {showConceptArchive ? <section className="catalog-concept-archive" aria-labelledby="concept-archive-title">
+                <div className="catalog-concept-heading"><div><span>DESIGN ARCHIVE / NOT FOR SALE</span><h2 id="concept-archive-title">Tasarım <em>konseptleri.</em></h2></div><p>Numune, malzeme, ölçü ve fiyat doğrulaması tamamlanmamış tasarım çalışmalarıdır. Sipariş veya stok anlamına gelmez.</p></div>
+                <div className="concept-preview-grid">
+                  {conceptResults.map((item) => <article className="concept-preview-card" key={item.slug}>
+                    <Link href={`/concepts/${encodeURIComponent(item.slug)}`}>
+                      <div className="concept-preview-media"><img src={item.image} alt={item.imageAlt} loading="lazy" decoding="async" /><span>DESIGN STUDY / NOT FOR SALE</span></div>
+                      <div className="concept-preview-copy"><small>{item.category} / {item.code}</small><div><h3>{item.name}</h3><span aria-hidden="true">↗</span></div><p>{item.summary}</p></div>
+                    </Link>
+                  </article>)}
+                </div>
+              </section> : null}
+            </>
           ) : (
             <>
               <div className="catalog-result-meta"><span>{result.pagination.total} ürün</span><span>Sayfa {result.pagination.page} / {Math.max(result.pagination.totalPages, 1)}</span></div>

@@ -76,7 +76,7 @@ export function CartClient({ apiBase }: { apiBase: string | null }) {
   const [message, setMessage] = useState('');
 
   const loadCart = useCallback(async () => {
-    if (!apiBase) { setBusy(false); setMessage('Sepet API adresi yapılandırılmamış.'); return; }
+    if (apiBase === null) { setBusy(false); setMessage('Sepet API adresi yapılandırılmamış.'); return; }
     setBusy(true);
     try {
       const response = await fetch(`${apiBase}/api/v1/cart`, { credentials: 'include', cache: 'no-store', headers: { accept: 'application/json' } });
@@ -93,7 +93,7 @@ export function CartClient({ apiBase }: { apiBase: string | null }) {
   useEffect(() => { void loadCart(); }, [loadCart]);
 
   async function changeQuantity(variantId: string, quantity: number) {
-    if (!apiBase || quantity < 1 || quantity > 10) return;
+    if (apiBase === null || quantity < 1 || quantity > 10) return;
     setWorkingId(variantId);
     setMessage('');
     try {
@@ -113,7 +113,7 @@ export function CartClient({ apiBase }: { apiBase: string | null }) {
   }
 
   async function removeItem(variantId: string) {
-    if (!apiBase) return;
+    if (apiBase === null) return;
     setWorkingId(variantId);
     setMessage('');
     try {
@@ -128,7 +128,7 @@ export function CartClient({ apiBase }: { apiBase: string | null }) {
   }
 
   async function clearCart() {
-    if (!apiBase) return;
+    if (apiBase === null) return;
     setWorkingId('all');
     setMessage('');
     try {

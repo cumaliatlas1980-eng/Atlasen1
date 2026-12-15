@@ -12,12 +12,12 @@
           "env": "API_INTERNAL_URL"
         }
       ],
-      "installCommand": "cd ../.. && corepack enable && corepack prepare pnpm@10.24.0 --activate && pnpm install --no-frozen-lockfile"
+      "installCommand": "cd ../.. && corepack pnpm@10.24.0 install --no-frozen-lockfile"
     },
     "admin": {
       "root": "apps/admin",
       "framework": "nextjs",
-      "installCommand": "cd ../.. && corepack enable && corepack prepare pnpm@10.24.0 --activate && pnpm install --no-frozen-lockfile"
+      "installCommand": "cd ../.. && corepack pnpm@10.24.0 install --no-frozen-lockfile"
     },
     "api": {
       "root": ".",

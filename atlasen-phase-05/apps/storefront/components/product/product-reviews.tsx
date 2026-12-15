@@ -39,7 +39,7 @@ export function ProductReviews({ apiBase, productId }: { apiBase: string | null;
   const [message, setMessage] = useState('');
 
   const refresh = useCallback(async (nextPage: number) => {
-    if (!apiBase) { setLoading(false); setMessage('Değerlendirme servisi yapılandırılmamış.'); return; }
+    if (apiBase === null) { setLoading(false); setMessage('Değerlendirme servisi yapılandırılmamış.'); return; }
     setLoading(true); setMessage('');
     try {
       const response = await fetch(`${apiBase}/api/v1/products/${encodeURIComponent(productId)}/reviews?page=${nextPage}&pageSize=10`, {

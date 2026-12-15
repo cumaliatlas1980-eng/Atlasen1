@@ -37,17 +37,12 @@ export function CookieConsent({ apiBase }: { apiBase: string | null }) {
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
   const [policyVersion, setPolicyVersion] = useState('');
+  const consentEndpoint = apiBase ? `${apiBase}/api/v1/consent` : '/api/v1/consent';
 
   const refresh = useCallback(async () => {
-    if (!apiBase) {
-      setVisible(true);
-      setMessage('Tercih servisi yapılandırılmamış. Zorunlu olmayan izleme araçları etkinleştirilmez.');
-      setLoading(false);
-      return;
-    }
     setLoading(true);
     try {
-      const response = await fetch(`${apiBase}/api/v1/consent`, {
+      const response = await fetch(consentEndpoint, {
         credentials: 'include', cache: 'no-store', headers: { accept: 'application/json' },
       });
       const payload = response.ok ? await readConsent(response) : null;
@@ -62,16 +57,16 @@ export function CookieConsent({ apiBase }: { apiBase: string | null }) {
     } finally {
       setLoading(false);
     }
-  }, [apiBase]);
+  }, [consentEndpoint]);
 
   useEffect(() => { void refresh(); }, [refresh]);
 
   async function save(next: Preferences) {
-    if (!apiBase || saving || loading) return;
+    if (saving || loading) return;
     setSaving(true);
     setMessage('');
     try {
-      const response = await fetch(`${apiBase}/api/v1/consent`, {
+      const response = await fetch(consentEndpoint, {
         method: 'PUT', credentials: 'include', cache: 'no-store',
         headers: { 'content-type': 'application/json', accept: 'application/json' },
         body: JSON.stringify(next),
@@ -108,16 +103,16 @@ export function CookieConsent({ apiBase }: { apiBase: string | null }) {
 
       <div className="cookie-consent-options">
         <div className="cookie-consent-option"><div><strong>Zorunlu</strong><small>Oturum, güvenlik ve sepet gibi temel işlevler.</small></div><span className="cookie-consent-always">HER ZAMAN AÇIK</span></div>
-        <label className="cookie-consent-option"><span><strong>Analitik</strong><small>Site kullanımını ölçmek için; yalnızca onay sonrası.</small></span><input type="checkbox" checked={preferences.analytics} onChange={(event: ChangeEvent<HTMLInputElement>) => setPreference('analytics', event.target.checked)} disabled={saving || !apiBase} /></label>
-        <label className="cookie-consent-option"><span><strong>Kişiselleştirme</strong><small>İçerik ve ürün keşif deneyimini uyarlamak için.</small></span><input type="checkbox" checked={preferences.personalization} onChange={(event: ChangeEvent<HTMLInputElement>) => setPreference('personalization', event.target.checked)} disabled={saving || !apiBase} /></label>
-        <label className="cookie-consent-option"><span><strong>Pazarlama</strong><small>Reklam ve kampanya ölçümü için; yalnızca onay sonrası.</small></span><input type="checkbox" checked={preferences.marketing} onChange={(event: ChangeEvent<HTMLInputElement>) => setPreference('marketing', event.target.checked)} disabled={saving || !apiBase} /></label>
+        <label className="cookie-consent-option"><span><strong>Analitik</strong><small>Site kullanımını ölçmek için; yalnızca onay sonrası.</small></span><input type="checkbox" checked={preferences.analytics} onChange={(event: ChangeEvent<HTMLInputElement>) => setPreference('analytics', event.target.checked)} disabled={saving} /></label>
+        <label className="cookie-consent-option"><span><strong>Kişiselleştirme</strong><small>İçerik ve ürün keşif deneyimini uyarlamak için.</small></span><input type="checkbox" checked={preferences.personalization} onChange={(event: ChangeEvent<HTMLInputElement>) => setPreference('personalization', event.target.checked)} disabled={saving} /></label>
+        <label className="cookie-consent-option"><span><strong>Pazarlama</strong><small>Reklam ve kampanya ölçümü için; yalnızca onay sonrası.</small></span><input type="checkbox" checked={preferences.marketing} onChange={(event: ChangeEvent<HTMLInputElement>) => setPreference('marketing', event.target.checked)} disabled={saving} /></label>
       </div>
 
       {message ? <p className="cookie-consent-message" role="status">{message}</p> : null}
       <div className="cookie-consent-actions">
-        <button type="button" className="cookie-button cookie-button-primary" onClick={() => void save({ analytics: true, personalization: true, marketing: true })} disabled={saving || loading || !apiBase}>{saving ? 'Kaydediliyor…' : 'Tümünü kabul et'}</button>
-        <button type="button" className="cookie-button" onClick={() => void save(DEFAULTS)} disabled={saving || loading || !apiBase}>Yalnızca zorunlu</button>
-        <button type="button" className="cookie-button" onClick={() => void save(preferences)} disabled={saving || loading || !apiBase}>Seçimlerimi kaydet</button>
+        <button type="button" className="cookie-button cookie-button-primary" onClick={() => void save({ analytics: true, personalization: true, marketing: true })} disabled={saving || loading}>{saving ? 'Kaydediliyor…' : 'Tümünü kabul et'}</button>
+        <button type="button" className="cookie-button" onClick={() => void save(DEFAULTS)} disabled={saving || loading}>Yalnızca zorunlu</button>
+        <button type="button" className="cookie-button" onClick={() => void save(preferences)} disabled={saving || loading}>Seçimlerimi kaydet</button>
         {settingsOpen && !visible ? <button type="button" className="cookie-button cookie-button-close" onClick={() => setSettingsOpen(false)} disabled={saving}>Kapat</button> : null}
       </div>
       <div className="cookie-consent-foot"><a href="/privacy">Gizlilik bilgileri</a><span>{policyVersion || 'Tercih politikası taslak sürüm'}</span></div>
